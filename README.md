@@ -17,7 +17,7 @@
 
 - **Redesign menyeluruh** untuk 40+ halaman showcase: atoms, typography, buttons, grid, timeline, hero sections, modal & form, tabs, accordions, error pages, sponsors, about, dashboard, gallery, profile, login, form wizard, dan halaman demo library vendor.
 - **Tema terang & gelap** dengan token warna konsisten dan preferensi tersimpan di browser.
-- **Dwibahasa Indonesia / Inggris** dengan kamus terpusat dan penerjemahan konten halaman.
+- **Dua bahasa Indonesia / Inggris** dengan kamus terpusat dan penerjemahan konten halaman.
 - **CSS per halaman yang ter-scope** (`ui-*.css`) sehingga gaya halaman tidak saling merusak.
 - **Halaman Manajemen Data** (`/data-management`): tabel pohon 3 level (perusahaan → cabang → produk), CRUD dengan modal dan validasi, grafik interaktif, filter/pencarian, pagination yang persisten, scroll horizontal, serta impor/ekspor CSV, XLSX, dan PDF.
 - **Header modular** (`SiteHeader`), sidebar kiri desktop/mobile, pencarian, mega menu, dan FAB mobile.
