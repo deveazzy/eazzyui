@@ -5,16 +5,16 @@
     <div class="p-4 border-b border-gray-200 flex items-center justify-between sidebar-header">
         <div class="flex items-center space-x-3 overflow-hidden">
             <div class="relative shrink-0">
-                <img src="https://placehold.co/40x40/2563EB/ffffff?text=EZ" alt="EazZy Project Logo" class="w-10 h-10 rounded-full object-cover">
+                <img src="/assets/images/logo-40.png" srcset="/assets/images/logo-40.png 1x, /assets/images/logo-80.png 2x" width="40" height="40" alt="EazZy Studio Logo" class="w-10 h-10 rounded-full object-cover">
                 <span class="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-green-500 ring-1 ring-white"></span>
             </div>
             <div class="sidebar-text whitespace-nowrap">
-                <h3 class="font-semibold text-gray-800">EazZy Project</h3>
+                <h3 class="font-semibold text-gray-800">EazZy Studio</h3>
                 <p class="text-xs text-gray-500">Online</p>
             </div>
         </div>
         <!-- Tombol Tutup Sidebar (Hanya terlihat di mobile saat sidebar dibuka oleh tombol mobile utama) -->
-        <button id="sidebar-close-btn" class="md:hidden p-1 rounded-full hover:bg-gray-100 text-gray-600 shrink-0">
+        <button id="sidebar-close-btn" type="button" aria-label="Tutup sidebar" class="md:hidden p-1 rounded-full hover:bg-gray-100 text-gray-600 shrink-0">
             <i data-lucide="x" class="w-5 h-5"></i>
         </button>
     </div>
@@ -26,7 +26,7 @@
 
     <!-- Tombol Toggle Sidebar Desktop -->
     <div class="mt-auto p-4 border-t border-gray-200">
-        <button id="desktop-sidebar-toggle-btn" class="w-full flex items-center justify-center p-2 rounded-lg bg-blue-900 text-white hover:bg-blue-800 transition-colors duration-300 shadow-md">
+        <button id="desktop-sidebar-toggle-btn" type="button" aria-label="Buka atau ciutkan sidebar" aria-pressed="false" class="w-full flex items-center justify-center p-2 rounded-lg bg-blue-900 text-white hover:bg-blue-800 transition-colors duration-300 shadow-md">
             <i data-lucide="chevron-left" class="w-5 h-5 transition-transform duration-300"></i>
         </button>
     </div>
@@ -40,7 +40,7 @@
     </div>
 
     <!-- Tombol Utama FAB (Windows Icon) -->
-    <button id="mobile-fab-toggle-btn" class="relative w-20 h-20 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg transition-all duration-300 ease-in-out shrink-0">
+    <button id="mobile-fab-toggle-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="relative w-20 h-20 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg transition-all duration-300 ease-in-out shrink-0">
         <i data-lucide="app-window" class="w-10 h-10"></i> 
     </button>
 </div>
@@ -48,7 +48,7 @@
 <!-- Avatar Tetap di Pojok Kanan Bawah (Mobile Only) -->
 <div id="mobile-avatar-fixed" class="fixed bottom-6 right-6 z-50 hidden md:hidden transition-all duration-300 opacity-100 translate-x-0">
     <div class="relative">
-        <img src="https://placehold.co/56x56/2563EB/ffffff?text=EZ" alt="EazZy Project Logo" class="w-14 h-14 rounded-full object-cover shadow-md">
+        <img src="/assets/images/logo-56.png" srcset="/assets/images/logo-56.png 1x, /assets/images/logo-112.png 2x" width="56" height="56" alt="EazZy Studio Logo" class="w-14 h-14 rounded-full object-cover shadow-md">
         <span class="absolute bottom-0 right-0 block h-3 w-3 rounded-full bg-green-500 ring-1 ring-white"></span>
     </div>
 </div>

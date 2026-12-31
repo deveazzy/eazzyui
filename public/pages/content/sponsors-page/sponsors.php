@@ -1,154 +1,522 @@
-<main class="flex-1 container mx-auto p-4 md:p-8 lg:p-10">
-    <div class="bg-white p-6 md:p-8 lg:p-10 rounded-lg shadow-xl max-w-7xl mx-auto">
+<?php
+final class SponsorsPage
+{
+    private const STATS = [
+        [
+            'icon' => 'layers',
+            'value' => 'Permanen',
+            'label' => 'Pengakuan merek di produk',
+            'accent' => 'bg-sky-50 text-sky-600 ring-sky-200',
+        ],
+        [
+            'icon' => 'link',
+            'value' => 'Dofollow',
+            'label' => 'Backlink permanen ke situs Anda',
+            'accent' => 'bg-indigo-50 text-indigo-600 ring-indigo-200',
+        ],
+        [
+            'icon' => 'trophy',
+            'value' => 'Top 5 & 20',
+            'label' => 'Tingkat eksposur sponsor',
+            'accent' => 'bg-amber-50 text-amber-600 ring-amber-200',
+        ],
+        [
+            'icon' => 'globe',
+            'value' => 'Global',
+            'label' => 'Jangkauan komunitas pengembang',
+            'accent' => 'bg-emerald-50 text-emerald-600 ring-emerald-200',
+        ],
+    ];
 
-        <div class="flex flex-col md:flex-row items-center md:space-x-4 mb-8 md:mb-8 text-center md:text-left">
-            <div class="bg-blue-100 text-blue-600 p-4 rounded-full mb-4 md:mb-0">
-                <i data-lucide="handshake" class="w-10 h-10 md:w-12 md:h-12"></i>
+    private const BENEFITS = [
+        [
+            'icon' => 'badge-check',
+            'title' => 'Pengakuan Permanen di Produk (Inti)',
+            'text' => 'Logo dan nama merek Anda akan terintegrasi secara permanen di inti setiap produk digital EazZy Studio (aplikasi, template, dll.), menjamin visibilitas permanen selama platform kami beroperasi.',
+            'accent' => 'bg-sky-50 text-sky-600',
+        ],
+        [
+            'icon' => 'link',
+            'title' => 'Backlink Dofollow Permanen',
+            'text' => 'Setiap penempatan logo akan disertai dengan backlink Dofollow permanen ke situs web Anda, meningkatkan otoritas SEO Anda.',
+            'accent' => 'bg-indigo-50 text-indigo-600',
+        ],
+        [
+            'icon' => 'heart-handshake',
+            'title' => 'Dampak Nyata',
+            'text' => 'Kontribusi Anda secara langsung mendukung inovasi dan pengembangan berkelanjutan yang bermanfaat bagi komunitas global.',
+            'accent' => 'bg-emerald-50 text-emerald-600',
+        ],
+        [
+            'icon' => 'handshake',
+            'title' => 'Kemitraan Sejati',
+            'text' => 'Bangun hubungan yang kuat dan saling menguntungkan dengan tim kami dan komunitas pengembang yang dinamis.',
+            'accent' => 'bg-amber-50 text-amber-600',
+        ],
+    ];
+
+    private const TIERS = [
+        [
+            'icon' => 'award',
+            'badge' => 'Paling Premium',
+            'title' => 'Top 5 Sponsors (Sponsor Utama)',
+            'intro' => 'Para sponsor dengan kontribusi terbesar akan mendapatkan penempatan logo paling premium:',
+            'tone' => 'border-amber-200 bg-gradient-to-b from-amber-50 to-white',
+            'icon_tone' => 'bg-amber-100 text-amber-700 ring-amber-200',
+            'badge_tone' => 'bg-amber-100 text-amber-800',
+            'title_tone' => 'text-amber-900',
+            'check_tone' => 'text-amber-600',
+            'items' => [
+                [
+                    'title' => 'Penempatan Logo Eksklusif di Footer Situs',
+                    'text' => 'Logo merek Anda akan ditempatkan secara permanen di bagian footer situs kami, terlihat di setiap halaman.',
+                ],
+                [
+                    'title' => 'Visibilitas Premium di Beranda',
+                    'text' => 'Logo merek Anda akan ditampilkan di bagian khusus halaman utama situs EazZy Studio.',
+                ],
+                [
+                    'title' => 'Sorotan Merek Khusus',
+                    'text' => 'Merek Anda akan ditampilkan dalam sorotan khusus.',
+                ],
+                [
+                    'title' => 'Pengakuan Luas',
+                    'text' => 'Merek Anda akan diakui dalam semua komunikasi dan materi promosi kami.',
+                ],
+            ],
+        ],
+        [
+            'icon' => 'trophy',
+            'badge' => 'Eksposur Tinggi',
+            'title' => 'Top 20 Sponsors (Sponsor Unggulan)',
+            'intro' => 'Sponsor dengan kontribusi signifikan akan mendapatkan eksposur berikut:',
+            'tone' => 'border-sky-200 bg-gradient-to-b from-sky-50 to-white',
+            'icon_tone' => 'bg-sky-100 text-sky-700 ring-sky-200',
+            'badge_tone' => 'bg-sky-100 text-sky-800',
+            'title_tone' => 'text-sky-900',
+            'check_tone' => 'text-sky-600',
+            'items' => [
+                [
+                    'title' => 'Eksposur Dinamis di Beranda',
+                    'text' => 'Logo merek Anda akan ditampilkan dalam slider khusus di halaman utama situs kami.',
+                ],
+                [
+                    'title' => 'Profil Lengkap di Halaman Sponsors',
+                    'text' => 'Logo dan profil merek Anda akan ditampilkan di halaman ini.',
+                ],
+            ],
+        ],
+        [
+            'icon' => 'gem',
+            'badge' => 'Untuk Semua',
+            'title' => 'Semua Sponsors (Pendukung Utama)',
+            'intro' => 'Setiap sponsor, tanpa memandang besaran kontribusi, adalah bagian penting dari kesuksesan kami dan akan mendapatkan:',
+            'tone' => 'border-emerald-200 bg-gradient-to-b from-emerald-50 to-white',
+            'icon_tone' => 'bg-emerald-100 text-emerald-700 ring-emerald-200',
+            'badge_tone' => 'bg-emerald-100 text-emerald-800',
+            'title_tone' => 'text-emerald-900',
+            'check_tone' => 'text-emerald-600',
+            'items' => [
+                [
+                    'title' => 'Tampil di Halaman Sponsors',
+                    'text' => 'Logo dan profil merek Anda akan ditampilkan di halaman ini.',
+                ],
+                [
+                    'title' => 'Pengakuan Permanen di Produk',
+                    'text' => 'Logo dan nama merek Anda terintegrasi secara permanen di inti setiap produk digital EazZy Studio yang kami kembangkan.',
+                ],
+                [
+                    'title' => 'Backlink Dofollow Permanen',
+                    'text' => 'Setiap penempatan logo akan disertai dengan backlink Dofollow permanen ke situs web Anda.',
+                ],
+            ],
+        ],
+    ];
+
+    private const STEPS = [
+        [
+            'number' => '01',
+            'icon' => 'mail',
+            'title' => 'Hubungi Kami',
+            'text' => 'Kirimkan email kepada kami di deveazzy@gmail.com dengan subjek "Kemitraan Sponsor". Jelaskan visi Anda dan bagaimana Anda ingin berkontribusi.',
+            'accent' => 'bg-sky-50 text-sky-600 ring-sky-200',
+        ],
+        [
+            'number' => '02',
+            'icon' => 'message-square',
+            'title' => 'Diskusi & Kesepakatan',
+            'text' => 'Tim kami akan menghubungi Anda untuk mendiskusikan detail lebih lanjut mengenai kontribusi Anda dan bagaimana kami dapat memaksimalkan pengakuan merek Anda secara permanen.',
+            'accent' => 'bg-indigo-50 text-indigo-600 ring-indigo-200',
+        ],
+        [
+            'number' => '03',
+            'icon' => 'clipboard-check',
+            'title' => 'Aktivasi Kemitraan Permanen',
+            'text' => 'Setelah kesepakatan, merek Anda akan segera diintegrasikan ke dalam produk-produk kami, memulai kemitraan permanen yang saling menguntungkan.',
+            'accent' => 'bg-emerald-50 text-emerald-600 ring-emerald-200',
+        ],
+    ];
+
+    public function render(): void
+    {
+        ?>
+        <main class="ez-sponsors flex-1 bg-slate-50">
+            <div class="container mx-auto max-w-6xl px-4 py-6 sm:px-6 md:py-10 lg:px-8">
+                <?php $this->renderHero(); ?>
+                <?php $this->renderStats(); ?>
+                <?php /* $this->renderBenefits(); */ ?>
+                <?php /* $this->renderTiers(); */ ?>
+                <?php /* $this->renderSteps(); */ ?>
+                <?php /* $this->renderSupporters(); */ ?>
+                <?php $this->renderDonation(); ?>
+                <?php $this->renderCta(); ?>
             </div>
-            <div>
-                <h1 class="text-4xl md:text-4xl font-bold text-gray-800 leading-tight">
-                    Sponsors
-                </h1>
-                <p class="text-lg md:text-xl text-gray-500 mt-1">
-                    Dukung misi kami dan dapatkan pengakuan permanen untuk merek Anda.
-                </p>
-            </div>
-        </div>
-        
-        <?php //include 'pages/content/sponsors-page/for-home.php'; ?>
+        </main>
+        <script src="/assets/vendor/splide/splide.min.js" defer></script>
+        <?php
+    }
 
-        <div class="accordion-container" data-accordion-group="sponsor-details">
+    private function renderHero(): void
+    {
+        ?>
+        <section class="ez-sponsors-hero relative overflow-hidden rounded-[2rem] border border-slate-800/80 bg-slate-950 text-white shadow-2xl shadow-slate-900/15" aria-labelledby="sponsors-title">
+            <div class="ez-sponsors-grid pointer-events-none absolute inset-0 opacity-25"></div>
+            <div class="ez-sponsors-glow ez-sponsors-glow-blue pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full text-sky-500"></div>
+            <div class="ez-sponsors-glow ez-sponsors-glow-indigo pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full text-indigo-500"></div>
+            <div class="ez-sponsors-glow ez-sponsors-glow-amber pointer-events-none absolute right-1/3 top-0 h-56 w-56 rounded-full text-amber-400"></div>
 
-            <div class="accordion-item bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
-                <button class="accordion-header flex justify-between items-center w-full p-4 md:p-6 text-left font-bold text-xl md:text-2xl text-gray-700 bg-gray-50 hover:bg-gray-100 transition-colors duration-200">
-                    <span class="flex items-center"><i data-lucide="award" class="w-6 h-6 mr-3 text-yellow-600"></i>Kemitraan Jangka Panjang</span>
-                    <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-200"></i>
-                </button>
-                <div class="accordion-content border-t border-gray-200 p-4 md:p-6">
-                    <p class="text-gray-600 leading-relaxed text-base md:text-lg mb-4 text-justify">
-                        EazZy Project berkomitmen untuk menyediakan solusi pengembangan perangkat lunak yang inovatif dan mudah diakses bagi semua. Kami percaya pada kekuatan kolaborasi dan ingin membangun kemitraan jangka panjang dengan mereka yang memiliki visi serupa.
+            <div class="relative z-10 px-5 py-8 sm:px-10 sm:py-12 lg:px-14">
+                <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-slate-400 sm:text-sm">
+                    <a href="/" class="transition-colors hover:text-white">Beranda</a>
+                    <i data-lucide="chevron-right" class="h-3.5 w-3.5" aria-hidden="true"></i>
+                    <span class="text-slate-200">Sponsors</span>
+                </nav>
+
+                <div class="mx-auto mt-8 flex max-w-3xl flex-col items-center text-center sm:mt-10">
+                    <p class="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-4 py-1.5 text-xs font-medium text-sky-200">
+                        <span class="flex h-2 w-2 rounded-full bg-amber-400"></span>
+                        EazZy Studio &bull; Sponsorship &amp; Donasi
                     </p>
-                    <p class="text-gray-600 leading-relaxed text-base md:text-lg mb-4 text-justify">
-                        Jadilah bagian dari perjalanan inovasi kami dengan <strong class="bg-blue-100 text-blue-800 px-1 py-0.5 rounded">menjadi mitra sponsor</strong>. Sebagai komitmen kami, merek Anda akan kami <strong class="bg-blue-100 text-blue-800 px-1 py-0.5 rounded">integrasikan secara permanen di seluruh produk digital yang kami ciptakan</strong>, <strong class="bg-blue-100 text-blue-800 px-1 py-0.5 rounded">memastikan visibilitas yang berkelanjutan bagi Anda</strong>.
+
+                    <span class="mt-7 flex h-20 w-20 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-300 ring-1 ring-sky-400/30">
+                        <i data-lucide="handshake" class="h-10 w-10" aria-hidden="true"></i>
+                    </span>
+
+                    <h1 id="sponsors-title" class="ez-sponsors-hero-title mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">Sponsors</h1>
+                    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                        Dukung misi kami dan dapatkan pengakuan permanen untuk merek Anda.
                     </p>
-                    <ul class="list-disc list-inside space-y-3 text-gray-600 text-base md:text-lg text-justify">
-                        <li><strong class="bg-blue-100 text-blue-800 px-1 py-0.5 rounded">Pengakuan Permanen di Produk (Inti):</strong> Logo dan nama merek Anda akan terintegrasi secara permanen di inti setiap produk digital EazZy Project (aplikasi, template, dll.), menjamin visibilitas permanen selama platform kami beroperasi.</li>
-                        <li><strong class="bg-blue-100 text-blue-800 px-1 py-0.5 rounded">Backlink Dofollow Permanen:</strong> Setiap penempatan logo akan disertai dengan backlink Dofollow permanen ke situs web Anda, meningkatkan otoritas SEO Anda.</li>
-                        <li><strong class="bg-blue-100 text-blue-800 px-1 py-0.5 rounded">Dampak Nyata:</strong> Kontribusi Anda secara langsung mendukung inovasi dan pengembangan berkelanjutan yang bermanfaat bagi komunitas global.</li>
-                        <li><strong class="bg-blue-100 text-blue-800 px-1 py-0.5 rounded">Kemitraan Sejati:</strong> Bangun hubungan yang kuat dan saling menguntungkan dengan tim kami dan komunitas pengembang yang dinamis.</li>
+
+                    <div class="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
+                        <a href="mailto:deveazzy@gmail.com?subject=Kemitraan%20Sponsor" class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber-300">
+                            Jadi Mitra Sponsor <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i>
+                        </a>
+                        <a href="#dukungan" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/70 px-6 py-3 text-sm font-semibold text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-800 hover:text-white">
+                            <i data-lucide="gift" class="h-4 w-4" aria-hidden="true"></i> Dukung via Donasi
+                        </a>
+                        <button type="button" class="ez-sponsors-copy-btn inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white" data-sponsor-copy-email data-copy-value="deveazzy@gmail.com">
+                            <i data-lucide="copy" class="h-4 w-4" aria-hidden="true"></i><span data-copy-label>Salin Email</span>
+                        </button>
+                    </div>
+
+                    <ul class="mt-7 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-300">
+                        <li class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+                            <i data-lucide="award" class="h-3.5 w-3.5 text-amber-300" aria-hidden="true"></i> Pengakuan Permanen
+                        </li>
+                        <li class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+                            <i data-lucide="link" class="h-3.5 w-3.5 text-amber-300" aria-hidden="true"></i> Backlink Dofollow
+                        </li>
+                        <li class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+                            <i data-lucide="globe" class="h-3.5 w-3.5 text-amber-300" aria-hidden="true"></i> Komunitas Global
+                        </li>
                     </ul>
                 </div>
             </div>
+        </section>
+        <?php
+    }
 
-            <div class="accordion-item bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden mt-4">
-                <button class="accordion-header flex justify-between items-center w-full p-4 md:p-6 text-left font-bold text-xl md:text-2xl text-gray-700 bg-gray-50 hover:bg-gray-100 transition-colors duration-200">
-                     <span class="flex items-center"><i data-lucide="gem" class="w-6 h-6 mr-3 text-green-600"></i>Tingkat Pengakuan & Visibilitas</span>
-                    <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-200"></i>
-                </button>
-                <div class="accordion-content border-t border-gray-200 p-4 md:p-6">
-                    <p class="text-gray-600 leading-relaxed text-base md:text-lg mb-8">
-                        Meskipun kontribusi Anda fleksibel, tingkat pengakuan merek Anda akan disesuaikan dengan total kontribusi, memberikan eksposur maksimal di lokasi strategis.
+    private function renderStats(): void
+    {
+        ?>
+        <section class="mt-6" aria-label="Ringkasan keuntungan sponsor">
+            <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <?php foreach (self::STATS as $stat): ?>
+                    <li class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ring-1 <?= self::e($stat['accent']) ?>">
+                            <i data-lucide="<?= self::e($stat['icon']) ?>" class="h-5 w-5" aria-hidden="true"></i>
+                        </span>
+                        <span class="min-w-0">
+                            <span class="block text-base font-bold tracking-tight text-slate-900"><?= self::e($stat['value']) ?></span>
+                            <span class="mt-0.5 block text-xs leading-relaxed text-slate-500"><?= self::e($stat['label']) ?></span>
+                        </span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </section>
+        <?php
+    }
+
+    private function renderBenefits(): void
+    {
+        ?>
+        <section class="mt-8" id="keunggulan" aria-labelledby="sponsors-benefits-title">
+            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8 lg:p-10">
+                <header class="max-w-3xl">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-sky-600">Kemitraan Jangka Panjang</p>
+                    <h2 id="sponsors-benefits-title" class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Kenapa Menjadi Sponsor?</h2>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        EazZy Studio berkomitmen untuk menyediakan solusi pengembangan perangkat lunak yang inovatif dan mudah diakses bagi semua. Kami percaya pada kekuatan kolaborasi dan ingin membangun kemitraan jangka panjang dengan mereka yang memiliki visi serupa.
                     </p>
-                    <div class="space-y-8">
-                        <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-200 shadow-md">
-                            <div class="flex items-center mb-4">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="award" class="lucide lucide-award w-8 h-8 text-yellow-600 mr-3"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg>
-                                <h3 class="text-xl font-bold text-yellow-800">Top 5 Sponsors (Sponsor Utama)</h3>
-                            </div>
-                            <p class="text-gray-700 mb-4">Para sponsor dengan kontribusi terbesar akan mendapatkan penempatan logo paling premium:</p>
-                            <ul class="text-sm text-gray-600 space-y-2">
-                                <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-green-500 mr-2 shrink-0 mt-0.5"><path d="M20 6 9 17l-5-5"></path></svg><span><strong class="bg-blue-100 text-blue-800">Penempatan Logo Eksklusif di Footer Situs:</strong> Logo merek Anda akan ditempatkan secara permanen di bagian footer situs kami, terlihat di setiap halaman.</span></li>
-                                <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-green-500 mr-2 shrink-0 mt-0.5"><path d="M20 6 9 17l-5-5"></path></svg><span><strong class="bg-blue-100 text-blue-800">Visibilitas Premium di Beranda:</strong> Logo merek Anda akan ditampilkan di bagian khusus halaman utama situs EazZy Project.</span></li>
-                                <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-green-500 mr-2 shrink-0 mt-0.5"><path d="M20 6 9 17l-5-5"></path></svg><span><strong class="bg-blue-100 text-blue-800">Sorotan Merek Khusus:</strong> Merek Anda akan ditampilkan dalam sorotan khusus.</span></li>
-                                <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-green-500 mr-2 shrink-0 mt-0.5"><path d="M20 6 9 17l-5-5"></path></svg><span><strong class="bg-blue-100 text-blue-800">Pengakuan Luas:</strong> Merek Anda akan diakui dalam semua komunikasi dan materi promosi kami.</span></li>
-                            </ul>
-                        </div>
-                        <div class="bg-blue-50 p-6 rounded-lg border border-blue-200 shadow-md">
-                            <div class="flex items-center mb-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trophy" class="lucide lucide-trophy w-8 h-8 text-blue-600 mr-3"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"></path><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"></path><path d="M18 9h1.5a1 1 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"></path><path d="M6 9H4.5a1 1 0 0 1 0-5H6"></path></svg><h3 class="text-xl font-bold text-blue-800">Top 20 Sponsors (Sponsor Unggulan)</h3></div>
-                            <p class="text-gray-700 mb-4">Sponsor dengan kontribusi signifikan akan mendapatkan eksposur berikut:</p>
-                            <ul class="text-sm text-gray-600 space-y-2">
-                                <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-green-500 mr-2 shrink-0 mt-0.5"><path d="M20 6 9 17l-5-5"></path></svg><span><strong class="bg-blue-100 text-blue-800">Eksposur Dinamis di Beranda:</strong> Logo merek Anda akan ditampilkan dalam slider khusus di halaman utama situs kami.</span></li>
-                                <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-green-500 mr-2 shrink-0 mt-0.5"><path d="M20 6 9 17l-5-5"></path></svg><span><strong class="bg-blue-100 text-blue-800">Profil Lengkap di Halaman Sponsors:</strong> Logo dan profil merek Anda akan ditampilkan di halaman ini.</span></li>
-                            </ul>
-                        </div>
-                        <div class="bg-green-50 p-6 rounded-lg border border-green-200 shadow-md">
-                            <div class="flex items-center mb-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="gem" class="lucide lucide-gem w-8 h-8 text-green-600 mr-3"><path d="M6 3h12l4 6-10 13L2 9Z"></path><path d="M11 3 8 9l4 13 4-13-3-6"></path><path d="M2 9h20"></path></svg><h3 class="text-xl font-bold text-green-800">Semua Sponsors (Pendukung Utama)</h3></div>
-                            <p class="text-gray-700 mb-4">Setiap sponsor, tanpa memandang besaran kontribusi, adalah bagian penting dari kesuksesan kami dan akan mendapatkan:</p>
-                            <ul class="text-sm text-gray-600 space-y-2">
-                                <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-green-500 mr-2 shrink-0 mt-0.5"><path d="M20 6 9 17l-5-5"></path></svg><span><strong class="bg-blue-100 text-blue-800">Tampil di Halaman Sponsors:</strong> Logo dan profil merek Anda akan ditampilkan di halaman ini.</span></li>
-                                <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-green-500 mr-2 shrink-0 mt-0.5"><path d="M20 6 9 17l-5-5"></path></svg><span><strong class="bg-blue-100 text-blue-800">Pengakuan Permanen di Produk:</strong> Logo dan nama merek Anda terintegrasi secara permanen di inti setiap produk digital EazZy Project yang kami kembangkan.</span></li>
-                                <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-green-500 mr-2 shrink-0 mt-0.5"><path d="M20 6 9 17l-5-5"></path></svg><span><strong class="bg-blue-100 text-blue-800">Backlink Dofollow Permanen:</strong> Setiap penempatan logo akan disertai dengan backlink Dofollow permanen ke situs web Anda.</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        Jadilah bagian dari perjalanan inovasi kami dengan <strong class="rounded bg-sky-100 px-1 py-0.5 text-sky-800">menjadi mitra sponsor</strong>. Sebagai komitmen kami, merek Anda akan kami <strong class="rounded bg-sky-100 px-1 py-0.5 text-sky-800">integrasikan secara permanen di seluruh produk digital yang kami ciptakan</strong>, <strong class="rounded bg-sky-100 px-1 py-0.5 text-sky-800">memastikan visibilitas yang berkelanjutan bagi Anda</strong>.
+                    </p>
+                </header>
 
-            <div class="accordion-item bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden mt-4">
-                <button class="accordion-header flex justify-between items-center w-full p-4 md:p-6 text-left font-bold text-xl md:text-2xl text-gray-700 bg-gray-50 hover:bg-gray-100 transition-colors duration-200">
-                    <span class="flex items-center"><i data-lucide="help-circle" class="w-6 h-6 mr-3 text-blue-600"></i>Cara Menjadi Sponsor</span>
-                    <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-200"></i>
-                </button>
-                <div class="accordion-content border-t border-gray-200 p-4 md:p-6">
-                     <p class="text-gray-600 leading-relaxed text-base md:text-lg mb-8 max-w-2xl">
+                <ul class="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <?php foreach (self::BENEFITS as $benefit): ?>
+                        <li class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-200 hover:bg-white hover:shadow-md">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl <?= self::e($benefit['accent']) ?>">
+                                <i data-lucide="<?= self::e($benefit['icon']) ?>" class="h-5 w-5" aria-hidden="true"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <h3 class="text-sm font-semibold text-slate-900 sm:text-base"><?= self::e($benefit['title']) ?></h3>
+                                <p class="mt-1.5 text-sm leading-relaxed text-slate-600"><?= self::e($benefit['text']) ?></p>
+                            </div>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </article>
+        </section>
+        <?php
+    }
+
+    private function renderTiers(): void
+    {
+        ?>
+        <section class="mt-8" id="tingkat" aria-labelledby="sponsors-tiers-title">
+            <header class="mx-auto max-w-3xl text-center">
+                <p class="text-xs font-semibold uppercase tracking-wider text-sky-600">Tingkat Pengakuan</p>
+                <h2 id="sponsors-tiers-title" class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Tingkat Pengakuan &amp; Visibilitas</h2>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                    Meskipun kontribusi Anda fleksibel, tingkat pengakuan merek Anda akan disesuaikan dengan total kontribusi, memberikan eksposur maksimal di lokasi strategis.
+                </p>
+            </header>
+
+            <ul class="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-3">
+                <?php foreach (self::TIERS as $tier): ?>
+                    <li>
+                        <article class="flex h-full flex-col rounded-2xl border p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg <?= self::e($tier['tone']) ?>">
+                            <div class="flex items-start justify-between gap-3">
+                                <span class="flex h-12 w-12 items-center justify-center rounded-xl ring-1 <?= self::e($tier['icon_tone']) ?>">
+                                    <i data-lucide="<?= self::e($tier['icon']) ?>" class="h-6 w-6" aria-hidden="true"></i>
+                                </span>
+                                <span class="rounded-full px-2.5 py-1 text-[11px] font-semibold <?= self::e($tier['badge_tone']) ?>"><?= self::e($tier['badge']) ?></span>
+                            </div>
+                            <h3 class="mt-4 text-lg font-bold tracking-tight <?= self::e($tier['title_tone']) ?>"><?= self::e($tier['title']) ?></h3>
+                            <p class="mt-2 text-sm leading-relaxed text-slate-600"><?= self::e($tier['intro']) ?></p>
+                            <ul class="mt-4 space-y-3 border-t border-slate-900/5 pt-4">
+                                <?php foreach ($tier['items'] as $item): ?>
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 <?= self::e($tier['check_tone']) ?>" aria-hidden="true"></i>
+                                        <span class="text-sm leading-relaxed text-slate-600"><strong class="font-semibold text-slate-900"><?= self::e($item['title']) ?>:</strong> <?= self::e($item['text']) ?></span>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </article>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </section>
+        <?php
+    }
+
+    private function renderSteps(): void
+    {
+        ?>
+        <section class="mt-8" id="cara" aria-labelledby="sponsors-steps-title">
+            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8 lg:p-10">
+                <header class="max-w-3xl">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-sky-600">Langkah Bergabung</p>
+                    <h2 id="sponsors-steps-title" class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Cara Menjadi Sponsor</h2>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
                         Tertarik untuk menjalin kemitraan permanen dan mendukung misi kami? Prosesnya mudah dan transparan.
                     </p>
-                    <div class="space-y-6">
-                        <div class="flex items-start bg-gray-50 p-6 rounded-lg border border-gray-200 shadow-sm"><div class="bg-blue-100 p-3 rounded-full mr-4 shrink-0"><i data-lucide="mail" class="w-6 h-6 text-blue-600"></i></div><div><h3 class="font-semibold text-lg text-gray-800 mb-2">1. Hubungi Kami</h3><p class="text-gray-600">Kirimkan email kepada kami di <a href="mailto:deveazzy@gmail.com" class="text-blue-600 hover:underline">deveazzy@gmail.com</a> dengan subjek "Kemitraan Sponsor". Jelaskan visi Anda dan bagaimana Anda ingin berkontribusi.</p></div></div>
-                        <div class="flex items-start bg-gray-50 p-6 rounded-lg border border-gray-200 shadow-sm"><div class="bg-blue-100 p-3 rounded-full mr-4 shrink-0"><i data-lucide="message-square" class="w-6 h-6 text-blue-600"></i></div><div><h3 class="font-semibold text-lg text-gray-800 mb-2">2. Diskusi & Kesepakatan</h3><p class="text-gray-600">Tim kami akan menghubungi Anda untuk mendiskusikan detail lebih lanjut mengenai kontribusi Anda dan bagaimana kami dapat memaksimalkan pengakuan merek Anda secara permanen.</p></div></div>
-                        <div class="flex items-start bg-gray-50 p-6 rounded-lg border border-gray-200 shadow-sm"><div class="bg-blue-100 p-3 rounded-full mr-4 shrink-0"><i data-lucide="check-circle" class="w-6 h-6 text-blue-600"></i></div><div><h3 class="font-semibold text-lg text-gray-800 mb-2">3. Aktivasi Kemitraan Permanen</h3><p class="text-gray-600">Setelah kesepakatan, merek Anda akan segera diintegrasikan ke dalam produk-produk kami, memulai kemitraan permanen yang saling menguntungkan.</p></div></div>
-                    </div>
-                </div>
-            </div>
+                </header>
 
-            <div class="accordion-item bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden mt-4">
-                <button class="accordion-header flex justify-between items-center w-full p-4 md:p-6 text-left font-bold text-xl md:text-2xl text-gray-700 bg-gray-50 hover:bg-gray-100 transition-colors duration-200">
-                    <span class="flex items-center"><i data-lucide="gift" class="w-6 h-6 mr-3 text-red-600"></i>Dukungan Melalui Donasi</span>
-                    <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-200"></i>
-                </button>
-                <div class="accordion-content border-t border-gray-200 p-4 md:p-6">
-                    <p class="text-gray-600 leading-relaxed text-base md:text-lg mb-8 text-justify">
-                        Selain kemitraan sponsor, kami juga membuka kesempatan bagi individu atau organisasi yang ingin memberikan dukungan dalam bentuk donasi. Setiap kontribusi, berapapun nilainya, sangat berarti bagi kami untuk terus berinovasi dan menyediakan produk gratis berkualitas.
-                    </p>
-                    <div class="space-y-6">
-                        <div class="flex items-start bg-gray-50 p-6 rounded-lg border border-gray-200 shadow-sm">
-                            <div class="bg-red-100 p-3 rounded-full mr-4 shrink-0"><i data-lucide="coffee" class="w-6 h-6 text-red-600"></i></div>
-                            <div>
-                                <h3 class="font-semibold text-lg text-gray-800 mb-2">Platform Donasi Online</h3>
-                                <p class="text-gray-600">Anda dapat memberikan donasi secara mudah dan cepat melalui platform berikut:</p>
-                                <div class="mt-4 flex space-x-4">
-                                    <a href="https://saweria.co/eazzyproject" class="text-red-600 hover:underline font-semibold">Dukung via Saweria</a>
-                                    <a href="https://trakteer.id/eazzyproject/tip" class="text-green-600 hover:underline font-semibold">Traktir di Trakteer</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex items-start bg-gray-50 p-6 rounded-lg border border-gray-200 shadow-sm">
-                            <div class="bg-blue-100 p-3 rounded-full mr-4 shrink-0"><i data-lucide="dollar-sign" class="w-6 h-6 text-blue-700"></i></div>
-                            <div>
-                                <h3 class="font-semibold text-lg text-gray-800 mb-2">PayPal</h3>
-                                <p class="text-gray-600">Donasi juga dapat dikirimkan melalui PayPal ke alamat email atau tautan berikut:</p>
-                                <ul class="text-gray-700 mt-2 list-none">
-                                    <li><strong>Email:</strong> <a href="mailto:deveazzy@gmail.com" class="text-blue-600 hover:underline">deveazzy@gmail.com</a></li>
-                                    <li><strong>Tautan Langsung:</strong> <a href="https://www.paypal.me/eazzyproject" class="text-blue-600 hover:underline">paypal.me/eazzyproject</a></li>
+                <ol class="mt-7 grid grid-cols-1 gap-4 md:grid-cols-3">
+                    <?php foreach (self::STEPS as $step): ?>
+                        <li class="relative flex h-full flex-col rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-200 hover:bg-white hover:shadow-md sm:p-6">
+                            <span class="flex items-center justify-between gap-3">
+                                <span class="flex h-11 w-11 items-center justify-center rounded-xl ring-1 <?= self::e($step['accent']) ?>">
+                                    <i data-lucide="<?= self::e($step['icon']) ?>" class="h-5 w-5" aria-hidden="true"></i>
+                                </span>
+                                <span class="text-2xl font-extrabold tracking-tight text-slate-200"><?= self::e($step['number']) ?></span>
+                            </span>
+                            <h3 class="mt-4 text-base font-semibold text-slate-900"><?= self::e($step['title']) ?></h3>
+                            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                                <?php if ($step['number'] === '01'): ?>
+                                    Kirimkan email kepada kami di <a href="mailto:deveazzy@gmail.com" class="font-semibold text-sky-600 underline decoration-sky-300 underline-offset-2 transition-colors hover:text-sky-700">deveazzy@gmail.com</a> dengan subjek "Kemitraan Sponsor". Jelaskan visi Anda dan bagaimana Anda ingin berkontribusi.
+                                <?php else: ?>
+                                    <?= self::e($step['text']) ?>
+                                <?php endif; ?>
+                            </p>
+                        </li>
+                    <?php endforeach; ?>
+                </ol>
+            </article>
+        </section>
+        <?php
+    }
+
+    private function renderSupporters(): void
+    {
+        ?>
+        <section class="mt-8" id="pendukung" aria-labelledby="sponsors-supporters-title">
+            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8 lg:p-10">
+                <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div class="max-w-2xl">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-sky-600">Pendukung Saat Ini</p>
+                        <h2 id="sponsors-supporters-title" class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Mereka yang Mendukung EazZy Studio</h2>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                            Daftar pendukung di bawah ini dirender langsung dari data sponsor resmi situs.
+                        </p>
+                    </div>
+                    <span class="inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-slate-600">
+                        <i data-lucide="sparkles" class="h-3.5 w-3.5 text-amber-500" aria-hidden="true"></i> Terverifikasi
+                    </span>
+                </header>
+
+                <div id="sponsorShowcase" data-sponsor-showcase class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <article class="flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                        <img src="/assets/images/logo.svg" alt="EazZy Studio Logo" width="56" height="56" class="h-14 w-14 rounded-xl bg-white object-contain p-1.5 shadow-sm" loading="lazy">
+                        <span class="min-w-0">
+                            <span class="block text-base font-semibold text-slate-900">EazZy Studio</span>
+                            <span class="mt-1 block text-xs leading-relaxed text-slate-500">Merancang dan membangun solusi digital yang powerful,</span>
+                        </span>
+                    </article>
+                </div>
+            </article>
+        </section>
+        <?php
+    }
+
+    private function renderDonation(): void
+    {
+        ?>
+        <section class="mt-8" id="dukungan" aria-labelledby="sponsors-donation-title">
+            <header class="mx-auto max-w-3xl text-center">
+                <p class="text-xs font-semibold uppercase tracking-wider text-sky-600">Dukung Karya Kami</p>
+                <h2 id="sponsors-donation-title" class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Dukung Lewat Donasi</h2>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                    Dukung karya yang bermanfaat. Setiap donasi &mdash; sekecil apa pun &mdash; membantu kami terus membangun produk gratis yang berkualitas, terbuka, dan bermanfaat untuk banyak orang. Tanpa dukungan Anda, inovasi ini tidak bisa berjalan.
+                </p>
+            </header>
+
+            <div class="ez-sponsors-accordion accordion-container mt-7" data-accordion-group="sponsor-details">
+                <div class="accordion-item overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <h3>
+                        <button type="button" id="sponsorDonationHeader" class="accordion-header flex w-full items-center justify-between gap-3 p-5 text-left transition-colors duration-200 hover:bg-slate-50 sm:p-6" aria-expanded="false" aria-controls="sponsorDonationPanel">
+                            <span class="flex min-w-0 items-center gap-3">
+                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+                                    <i data-lucide="gift" class="h-5 w-5" aria-hidden="true"></i>
+                                </span>
+                                <span class="min-w-0">
+                                    <span class="block text-base font-bold text-slate-900 sm:text-lg">Dukungan Melalui Donasi</span>
+                                    <span class="mt-0.5 block text-xs text-slate-500">Saweria, Trakteer, dan PayPal</span>
+                                </span>
+                            </span>
+                            <i data-lucide="chevron-down" class="ez-sponsors-chevron lucide-chevron-down h-5 w-5 shrink-0 rotate-0 text-slate-500 transition-transform duration-200" aria-hidden="true"></i>
+                        </button>
+                    </h3>
+
+                    <div id="sponsorDonationPanel" class="accordion-content hidden border-t border-slate-200 p-5 sm:p-6" role="region" aria-labelledby="sponsorDonationHeader">
+                        <p class="max-w-3xl text-sm leading-relaxed text-slate-600">
+                            Pilih platform donasi yang paling nyaman untuk Anda. Setiap kontribusi membantu kami terus menghadirkan produk digital gratis yang berkualitas.
+                        </p>
+
+                        <ul class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+                            <li class="flex h-full flex-col rounded-2xl border border-red-200 bg-red-50 p-5">
+                                <span class="flex items-center gap-3">
+                                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 text-red-600">
+                                        <i data-lucide="coffee" class="h-5 w-5" aria-hidden="true"></i>
+                                    </span>
+                                    <span class="text-sm font-bold text-red-900">Saweria</span>
+                                </span>
+                                <p class="mt-3 text-sm leading-relaxed text-red-900/70">Dukung melalui platform donasi online Saweria dengan proses mudah dan cepat.</p>
+                                <a href="https://saweria.co/eazzyproject" target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-red-700 transition-colors hover:text-red-900">
+                                    Dukung via Saweria <i data-lucide="arrow-up-right" class="h-4 w-4" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                            <li class="flex h-full flex-col rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+                                <span class="flex items-center gap-3">
+                                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
+                                        <i data-lucide="gift" class="h-5 w-5" aria-hidden="true"></i>
+                                    </span>
+                                    <span class="text-sm font-bold text-emerald-900">Trakteer</span>
+                                </span>
+                                <p class="mt-3 text-sm leading-relaxed text-emerald-900/70">Traktir kreator di Trakteer untuk mendukung pengembangan produk gratis.</p>
+                                <a href="https://trakteer.id/eazzyproject/tip" target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-emerald-700 transition-colors hover:text-emerald-900">
+                                    Traktir di Trakteer <i data-lucide="arrow-up-right" class="h-4 w-4" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                            <li class="flex h-full flex-col rounded-2xl border border-sky-200 bg-sky-50 p-5">
+                                <span class="flex items-center gap-3">
+                                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-600">
+                                        <i data-lucide="dollar-sign" class="h-5 w-5" aria-hidden="true"></i>
+                                    </span>
+                                    <span class="text-sm font-bold text-sky-900">PayPal</span>
+                                </span>
+                                <p class="mt-3 text-sm leading-relaxed text-sky-900/70">Donasi juga dapat dikirimkan melalui PayPal ke alamat email atau tautan berikut:</p>
+                                <ul class="mt-3 space-y-1 text-xs text-sky-900/80">
+                                    <li><strong>Email:</strong> <a href="mailto:deveazzy@gmail.com" class="font-semibold text-sky-700 underline decoration-sky-300 underline-offset-2 hover:text-sky-900">deveazzy@gmail.com</a></li>
+                                    <li><strong>Tautan:</strong> <a href="https://www.paypal.me/eazzyproject" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-700 underline decoration-sky-300 underline-offset-2 hover:text-sky-900">paypal.me/eazzyproject</a></li>
                                 </ul>
-                            </div>
-                        </div>
-                        <!-- <div class="flex items-start bg-gray-50 p-6 rounded-lg border border-gray-200 shadow-sm">
-                            <div class="bg-gray-200 p-3 rounded-full mr-4 shrink-0"><i data-lucide="github" class="w-6 h-6 text-gray-800"></i></div>
-                            <div>
-                                <h3 class="font-semibold text-lg text-gray-800 mb-2">GitHub Sponsors</h3>
-                                <p class="text-gray-600">Dukung kami langsung melalui platform GitHub:</p>
-                                <div class="mt-4">
-                                    <a href="https://github.com/sponsors/eazzyproject" class="text-blue-600 hover:underline font-semibold">Dukung via Github</a>
-                                </div>
-                            </div>
-                        </div> -->
+                                <a href="https://www.paypal.me/eazzyproject" target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-sky-700 transition-colors hover:text-sky-900">
+                                    Buka PayPal <i data-lucide="arrow-up-right" class="h-4 w-4" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
+        </section>
+        <?php
+    }
 
-        </div>
-    </div>
-</main>
+    private function renderCta(): void
+    {
+        ?>
+        <section class="mt-8" aria-labelledby="sponsors-cta-title">
+            <article class="relative overflow-hidden rounded-[2rem] border border-indigo-400/20 bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 p-6 text-white shadow-xl shadow-indigo-900/15 sm:p-8 lg:p-10">
+                <div class="ez-sponsors-grid pointer-events-none absolute inset-0 opacity-15"></div>
+                <div class="relative z-10 flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
+                    <div class="max-w-2xl">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-sky-200">Jadi Bagian dari Perjalanan</p>
+                        <h2 id="sponsors-cta-title" class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Siap Menjadi Mitra Sponsor Kami?</h2>
+                        <p class="mt-3 text-sm leading-relaxed text-blue-100 sm:text-base">
+                            Hubungi kami untuk mendiskusikan kemitraan permanen, atau dukung misi kami melalui donasi.
+                        </p>
+                    </div>
+                    <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap lg:shrink-0">
+                        <a href="mailto:deveazzy@gmail.com?subject=Kemitraan%20Sponsor" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-indigo-700 shadow-lg shadow-indigo-950/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-sky-50">
+                            <i data-lucide="mail" class="h-4 w-4" aria-hidden="true"></i> Hubungi Kami
+                        </a>
+                        <a href="#dukungan" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20">
+                            <i data-lucide="gift" class="h-4 w-4" aria-hidden="true"></i> Dukung via Donasi
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </section>
+        <?php
+    }
 
-<script src="/assets/vendor/splide/splide.min.js" defer></script>
+    private static function e(string $value): string
+    {
+        return htmlspecialchars($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+}
+
+(new SponsorsPage())->render();
+?>

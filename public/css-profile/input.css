@@ -1,0 +1,9 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./custom.css";
+
+@source "../pages/content/advanced-page/profile.php";
+@source "../pages/content/advanced-page/profile/header-profile.php";
+@source "../pages/content/advanced-page/profile/tabs-profile.php";
+@source "../pages/content/advanced-page/profile/modal-profile.php";
+@source "../js/advanced-js/profile.js";

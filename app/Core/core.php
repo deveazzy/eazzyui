@@ -4,7 +4,7 @@ require_once __DIR__ . '/../../vendor/autoload.php';
 
 use Dotenv\Dotenv;
 $dotenv = Dotenv::createImmutable(__DIR__ . '/../../');
-$dotenv->load();
+$dotenv->safeLoad();
 
 $requestUri = $_SERVER['REQUEST_URI'];
 $path = strtok($requestUri, '?');
@@ -15,6 +15,16 @@ $page = (!empty($segments[0])) ? htmlspecialchars($segments[0]) : 'home';
 $layout = 'default';
 if (isset($segments[1])) {
     $layout = htmlspecialchars($segments[1]);
+}
+
+if ($page === 'advanced-table') {
+    $legacyQuery = $_SERVER['QUERY_STRING'] ?? '';
+    $redirectPath = '/data-management';
+    if ($layout === 'sidebar-left') {
+        $redirectPath .= '/sidebar-left';
+    }
+    header('Location: ' . $redirectPath . ($legacyQuery !== '' ? '?' . $legacyQuery : ''), true, 301);
+    exit;
 }
 
 if ($page === 'redis-test' && isset($_GET['clear_cache'])) {
@@ -45,7 +55,7 @@ $allowed_pages = [
     'flatpickr', 'apexcharts', 'animate-style',
     'tabulator', 'splide', 'redis-test', 'modal-form',
     'blank-content', 'nprogress', 'grid', 'example-table', 
-    'advanced-table', 'xlsx', 'luxon', 'jspdf',
+    'advanced-table', 'data-management', 'xlsx', 'luxon', 'jspdf',
     'qr-code-styling', 'pickr', 'login', 'form-wizard',
     'accordions', 'sponsors', 'tinymce', 'timeline',
     'gallery', 'masonry', 'imagesloaded', 'hero-sections',
@@ -53,7 +63,7 @@ $allowed_pages = [
 ];
 
 $pages_using_advanced_js = [
-    'advanced-table', 'login', 'form-wizard', 'gallery', 'profile'
+    'advanced-table', 'data-management', 'login', 'form-wizard', 'gallery', 'profile'
 ];
 
 $js_to_load_path = '';

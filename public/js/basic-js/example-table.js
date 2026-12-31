@@ -1,6 +1,6 @@
 /**
- * @author    [EazZy Project]
- * @copyright Copyright (c) [2025] [EazZy Project]
+ * @author    [EazZy Studio]
+ * @copyright Copyright (c) [2025] [EazZy Studio]
  * @license   https://opensource.org/licenses/MIT MIT License
  * @path      public/js/example-table.js
  *
@@ -9,7 +9,6 @@
  */
 
 // --- Impor Modul ---
-// import { createIcons, icons } from "/assets/vendor/lucide/lucide.js";
 import {
   Tabulator,
   FormatModule,
@@ -31,7 +30,84 @@ import { exportToCsv, exportToXlsx } from "../modules/export/export-excel.js";
 import { exportToPdf } from "../modules/export/export-pdf.js";
 import { printTable } from "../modules/print/print-table.js";
 
+const EXAMPLE_TABLE_TEXT = {
+  id: {
+    alert: "Aksi '{action}' untuk ID: {id}",
+    tabulator: {
+      groups: { item: "item", items: "item" },
+      columns: {},
+      data: { loading: "Memuat", error: "Galat" },
+      pagination: {
+        page_size: "Ukuran Halaman",
+        page_title: "Tampilkan Halaman",
+        first: "Awal",
+        first_title: "Halaman Pertama",
+        last: "Akhir",
+        last_title: "Halaman Terakhir",
+        prev: "Sebelumnya",
+        prev_title: "Halaman Sebelumnya",
+        next: "Berikutnya",
+        next_title: "Halaman Berikutnya",
+        all: "Semua",
+        counter: { showing: "Menampilkan", of: "dari", rows: "baris", pages: "halaman" },
+      },
+      headerFilters: { default: "saring kolom...", columns: {} },
+    },
+  },
+  en: {
+    alert: "Action '{action}' for ID: {id}",
+    tabulator: {
+      groups: { item: "item", items: "items" },
+      columns: {},
+      data: { loading: "Loading", error: "Error" },
+      pagination: {
+        page_size: "Page Size",
+        page_title: "Show Page",
+        first: "First",
+        first_title: "First Page",
+        last: "Last",
+        last_title: "Last Page",
+        prev: "Prev",
+        prev_title: "Prev Page",
+        next: "Next",
+        next_title: "Next Page",
+        all: "All",
+        counter: { showing: "Showing", of: "of", rows: "rows", pages: "pages" },
+      },
+      headerFilters: { default: "filter column...", columns: {} },
+    },
+  },
+};
+
+class ExampleTableLocale {
+  constructor() {
+    this.lang = this.detectLanguage();
+  }
+
+  detectLanguage() {
+    return (document.documentElement.lang || "id").toLowerCase().startsWith("en") ? "en" : "id";
+  }
+
+  setLanguage(lang) {
+    this.lang = lang === "en" ? "en" : "id";
+  }
+
+  tabulatorLangs() {
+    return {
+      id: EXAMPLE_TABLE_TEXT.id.tabulator,
+      en: EXAMPLE_TABLE_TEXT.en.tabulator,
+    };
+  }
+
+  alert(action, id) {
+    return EXAMPLE_TABLE_TEXT[this.lang].alert
+      .replace("{action}", action)
+      .replace("{id}", id);
+  }
+}
+
 document.addEventListener("DOMContentLoaded", function () {
+  const locale = new ExampleTableLocale();
   // --- Registrasi Modul Tabulator ---
   Tabulator.registerModule([
     FormatModule,
@@ -61,27 +137,23 @@ document.addEventListener("DOMContentLoaded", function () {
     popupTitle.textContent = `Aksi untuk: ${name}`;
     popupActions.innerHTML = `
         <button data-action="read" class="w-full flex items-center gap-3 px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100 rounded-md">
-            <i data-lucide='eye'></i><span>Lihat Detail</span>
+            <i data-lucide='eye' class='w-4 h-4'></i><span>Lihat Detail</span>
         </button>
         <button data-action="update" class="w-full flex items-center gap-3 px-4 py-2 text-sm text-left text-blue-600 hover:bg-blue-50 rounded-md">
-            <i data-lucide='edit-3'></i><span>Ubah Data</span>
+            <i data-lucide='edit-3' class='w-4 h-4'></i><span>Ubah Data</span>
         </button>
         <button data-action="delete" class="w-full flex items-center gap-3 px-4 py-2 text-sm text-left text-red-600 hover:bg-red-50 rounded-md">
-            <i data-lucide='trash-2'></i><span>Hapus Data</span>
+            <i data-lucide='trash-2' class='w-4 h-4'></i><span>Hapus Data</span>
         </button>
     `;
     popupActions.querySelectorAll("button").forEach((button) => {
       button.addEventListener("click", () => {
         const action = button.dataset.action;
-        alert(`Aksi '${action.toUpperCase()}' untuk ID: ${id}`);
+        alert(locale.alert(action.toUpperCase(), id));
         closeActionPopup();
       });
     });
-    createIcons({
-      icons,
-      attrs: { class: "w-4 h-4" },
-      container: popupActions,
-    });
+    window.lucide?.createIcons();
     popup.classList.remove("hidden");
   };
   const closeActionPopup = () => popup.classList.add("hidden");
@@ -114,9 +186,7 @@ document.addEventListener("DOMContentLoaded", function () {
       e.stopPropagation();
       openActionPopup(cell.getRow().getData());
     });
-    onRendered(() =>
-      createIcons({ icons, attrs: { class: "w-5 h-5" }, container: button })
-    );
+    onRendered(() => window.lucide?.createIcons());
     return button;
   };
 
@@ -128,6 +198,8 @@ document.addEventListener("DOMContentLoaded", function () {
     height: "400px",
     data: tableData,
     layout: "fitColumns",
+    locale: locale.lang,
+    langs: locale.tabulatorLangs(),
     dataTree: true,
     dataTreeStartExpanded: false,
     pagination: "local",
@@ -149,16 +221,12 @@ document.addEventListener("DOMContentLoaded", function () {
         "text-blue-600",
         "cursor-pointer"
       );
-      btn.innerHTML = "<i data-lucide='plus'></i>"; // Ikon plus
+      btn.innerHTML = "<i data-lucide='plus' class='w-4 h-4'></i>"; // Ikon plus
       btn.onclick = function () {
         toggle();
       }; // Fungsi toggle bawaan Tabulator
       // Pastikan ikon Lucide dibuat setelah elemen ditambahkan ke DOM
-      setTimeout(
-        () =>
-          createIcons({ icons, attrs: { class: "w-5 h-5" }, container: btn }),
-        0
-      );
+      setTimeout(() => window.lucide?.createIcons(), 0);
       return btn;
     },
     rowFormatter: function (row) {
@@ -295,5 +363,13 @@ document.addEventListener("DOMContentLoaded", function () {
     .getElementById("export-pdf-btn")
     .addEventListener("click", () => exportToPdf(table));
 
-  table.on("renderComplete", () => lucide.createIcons());
+  table.on("renderComplete", () => window.lucide?.createIcons());
+
+  document.addEventListener("eaz:languagechange", (event) => {
+    const nextLang = event?.detail?.lang;
+    locale.setLanguage(nextLang === "en" ? "en" : nextLang === "id" ? "id" : locale.detectLanguage());
+    if (typeof table.setLocale === "function") {
+      table.setLocale(locale.lang);
+    }
+  });
 });

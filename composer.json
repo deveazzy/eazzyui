@@ -1,5 +1,10 @@
 {
+    "name": "deveazzy/eazzy-ui",
+    "description": "EazZy UI v2 — design system dan UI kit open source di atas Tailwind CSS untuk halaman web PHP.",
+    "type": "project",
+    "license": "MIT",
     "require": {
+        "php": ">=8.1",
         "vlucas/phpdotenv": "^5.6"
     }
 }

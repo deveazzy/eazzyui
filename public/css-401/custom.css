@@ -1,0 +1,118 @@
+.ez-401 {
+  background-color: #f8fafc;
+}
+
+.ez-401 .hidden,
+.ez-401 [hidden] {
+  display: none !important;
+}
+
+.ez-401-grid {
+  background-image:
+    linear-gradient(to right, #1e293b 1px, transparent 1px),
+    linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+}
+
+.ez-401-glow-amber {
+  background: radial-gradient(circle at center, rgba(245, 158, 11, 0.4), transparent 68%);
+  filter: blur(12px);
+}
+
+.ez-401-glow-cyan {
+  background: radial-gradient(circle at center, rgba(34, 211, 238, 0.3), transparent 68%);
+  filter: blur(12px);
+}
+
+.ez-401-gradient-text {
+  background-image: linear-gradient(90deg, #fde68a 0%, #fbbf24 45%, #fb923c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ez-401 button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.ez-401 a:focus-visible,
+.ez-401 button:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+.ez-401-copy-btn.is-copied {
+  border-color: #10b981;
+  background-color: #059669;
+  color: #ffffff;
+}
+
+.ez-401-back-btn:disabled,
+.ez-401-copy-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ez-401-toast-region {
+  position: fixed;
+  top: 5.5rem;
+  right: 1rem;
+  z-index: 1300;
+  display: flex;
+  width: min(22rem, calc(100vw - 2rem));
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.ez-401-toast {
+  margin: 0;
+  border-left: 4px solid #f59e0b;
+  border-radius: 0.875rem;
+  background-color: #0f172a;
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #f8fafc;
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.55);
+  pointer-events: auto;
+  animation: ez-401-toast-in 0.25s ease-out;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ez-401-toast.is-success {
+  border-left-color: #10b981;
+}
+
+.ez-401-toast.is-error {
+  border-left-color: #ef4444;
+}
+
+.ez-401-toast.is-leaving {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+@keyframes ez-401-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ez-401 *,
+  .ez-401 *::before,
+  .ez-401 *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

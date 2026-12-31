@@ -1,0 +1,118 @@
+.ez-sponsors {
+  flex: 1 1 0%;
+  min-width: 0;
+  background-color: #f8fafc;
+}
+
+.ez-sponsors .hidden,
+.ez-sponsors [hidden] {
+  display: none !important;
+}
+
+.ez-sponsors-grid {
+  background-image:
+    linear-gradient(to right, #1e293b 1px, transparent 1px),
+    linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+}
+
+.ez-sponsors-glow {
+  background: radial-gradient(circle at center, currentColor, transparent 68%);
+  opacity: 0.38;
+  filter: blur(12px);
+}
+
+.ez-sponsors-hero-title {
+  background-image: linear-gradient(90deg, #f8fafc 0%, #bae6fd 45%, #fde68a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ez-sponsors section[id] {
+  scroll-margin-top: 10.5rem;
+}
+
+.ez-sponsors button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.ez-sponsors a:focus-visible,
+.ez-sponsors button:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+.ez-sponsors-copy-btn.is-copied {
+  border-color: #10b981;
+  background-color: #059669;
+  color: #ffffff;
+}
+
+.ez-sponsors-chevron {
+  transition: transform 0.2s ease, rotate 0.2s ease;
+}
+
+.ez-sponsors-toast-region {
+  position: fixed;
+  top: 5.5rem;
+  right: 1rem;
+  z-index: 1300;
+  display: flex;
+  width: min(22rem, calc(100vw - 2rem));
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.ez-sponsors-toast {
+  margin: 0;
+  border-left: 4px solid #0ea5e9;
+  border-radius: 0.875rem;
+  background-color: #0f172a;
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #f8fafc;
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.55);
+  pointer-events: auto;
+  animation: ez-sponsors-toast-in 0.25s ease-out;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ez-sponsors-toast.is-success {
+  border-left-color: #10b981;
+}
+
+.ez-sponsors-toast.is-error {
+  border-left-color: #ef4444;
+}
+
+.ez-sponsors-toast.is-leaving {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+@keyframes ez-sponsors-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ez-sponsors *,
+  .ez-sponsors *::before,
+  .ez-sponsors *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

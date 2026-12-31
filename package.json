@@ -1,17 +1,33 @@
 {
-  "name": "mirror",
-  "version": "1.0.0",
-  "description": "",
-  "main": "tailwind.config.js",
+  "name": "eazzy-ui",
+  "version": "2.0.0",
+  "description": "EazZy UI v2 — design system dan UI kit open source di atas Tailwind CSS untuk halaman web PHP yang modern, ringan, dan dwibahasa.",
+  "license": "MIT",
+  "author": "EazZy Studio (https://eaz-zy.site)",
+  "homepage": "https://ui.eaz-zy.site",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deveazzy/eazzyui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/deveazzy/eazzyui/issues"
+  },
+  "keywords": [
+    "eazzy-ui",
+    "design-system",
+    "ui-kit",
+    "tailwindcss",
+    "php",
+    "javascript",
+    "open-source",
+    "indonesia"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build:wpk": "webpack",
+    "lint:php": "find app public -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l",
+    "check:js": "find public/js -name '*.js' -not -path '*/vendor/*' -print0 | xargs -0 -I{} sh -c 'node --input-type=module --check < \"$1\"' _ {}",
     "build:css": "npx @tailwindcss/cli -i ./public/css/input.css -o ./public/css/style.css --minify",
     "watch:css": "npx @tailwindcss/cli -i ./public/css/input.css -o ./public/css/style.css --watch"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "@simonwep/pickr": "^1.9.1",
     "@splidejs/splide": "^4.1.4",

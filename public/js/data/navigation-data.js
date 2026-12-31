@@ -1,7 +1,7 @@
 /**
  * @path    public/js/navigation-data.js
- * @author  [EazZy Project]
- * @copyright Copyright (c) [2025] [EazZy Project]
+ * @author  [EazZy Studio]
+ * @copyright Copyright (c) [2025] [EazZy Studio]
  */
 
 const globalNavigationData = [
@@ -359,10 +359,10 @@ const globalNavigationData = [
             group: "Halaman",
           },
           {
-            id: "advanced-table",
-            label: "Nested Table",
+            id: "data-management",
+            label: "Manajemen Data",
             icon: "table-2",
-            page: "advanced-table",
+            page: "data-management",
             layout: "",
             group: "Tabel & Data",
           },
@@ -760,10 +760,10 @@ const sidebarNavigationData = [
         group: "Halaman",
       },
       {
-        id: "advanced-table",
-        label: "Nested Table",
+        id: "data-management",
+        label: "Manajemen Data",
         icon: "table-2",
-        page: "advanced-table",
+        page: "data-management",
         layout: "sidebar-left",
         group: "Tabel & Data",
       },

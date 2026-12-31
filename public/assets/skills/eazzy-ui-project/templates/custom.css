@@ -1,0 +1,186 @@
+/* CSS halaman starter — scope ke .ez-starter (ganti sesuai nama halaman).
+   Build:
+     npx @tailwindcss/cli@4.1.11 -i css-starter/input.css -o /tmp/starter-raw.css --minify
+     python3 scripts/scope-css.py /tmp/starter-raw.css css/ui-starter.css .ez-starter
+*/
+.ez-starter {
+  --ez-st-accent: #2563eb;
+  --ez-st-accent-strong: #1d4ed8;
+  --ez-st-accent-soft: #eff6ff;
+  --ez-st-accent-border: #bfdbfe;
+  --ez-st-accent-ring: rgba(37, 99, 235, 0.2);
+  --ez-st-gradient: linear-gradient(90deg, #60a5fa 0%, #818cf8 50%, #38bdf8 100%);
+  --ez-st-surface: #ffffff;
+  --ez-st-surface-soft: #f8fafc;
+  --ez-st-surface-raised: #f1f5f9;
+  --ez-st-border: #e2e8f0;
+  --ez-st-border-strong: #cbd5e1;
+  --ez-st-text: #0f172a;
+  --ez-st-text-body: #334155;
+  --ez-st-text-soft: #475569;
+  --ez-st-text-muted: #64748b;
+  background-color: var(--ez-st-surface-soft);
+}
+
+html[data-theme="dark"] .ez-starter {
+  --ez-st-accent: #60a5fa;
+  --ez-st-accent-strong: #93c5fd;
+  --ez-st-accent-soft: rgba(37, 99, 235, 0.2);
+  --ez-st-accent-border: rgba(96, 165, 250, 0.35);
+  --ez-st-accent-ring: rgba(96, 165, 250, 0.25);
+  --ez-st-surface: #0f172a;
+  --ez-st-surface-soft: #0b1220;
+  --ez-st-surface-raised: #111c33;
+  --ez-st-border: #1e293b;
+  --ez-st-border-strong: #334155;
+  --ez-st-text: #e2e8f0;
+  --ez-st-text-body: #cbd5e1;
+  --ez-st-text-soft: #cbd5e1;
+  --ez-st-text-muted: #94a3b8;
+  background-color: var(--ez-st-surface-soft);
+}
+
+.ez-starter .ez-st-hero-grid {
+  background-image:
+    linear-gradient(to right, #334155 1px, transparent 1px),
+    linear-gradient(to bottom, #334155 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+}
+
+.ez-starter .ez-st-glow-blue {
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.45), transparent 68%);
+  filter: blur(12px);
+}
+
+.ez-starter .ez-st-glow-violet {
+  background: radial-gradient(circle at center, rgba(129, 140, 248, 0.35), transparent 68%);
+  filter: blur(12px);
+}
+
+.ez-starter .ez-st-gradient-text {
+  display: block;
+  background-image: var(--ez-st-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ez-starter .ez-st-hero-stat {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ez-starter .ez-st-hero-stat:hover {
+  border-color: rgba(96, 165, 250, 0.35);
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+.ez-starter .ez-st-section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.ez-starter .ez-st-section-title {
+  margin: 0;
+  flex-shrink: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ez-st-text-muted);
+}
+
+.ez-starter .ez-st-section-line {
+  display: block;
+  height: 1px;
+  flex: 1;
+  background-color: var(--ez-st-border);
+}
+
+.ez-starter .ez-st-section-desc {
+  margin: 0;
+  max-width: 48rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ez-st-text-soft);
+}
+
+.ez-starter .ez-st-panel {
+  border-color: var(--ez-st-border);
+  background-color: var(--ez-st-surface);
+}
+
+.ez-starter .ez-st-panel-head {
+  border-color: var(--ez-st-border);
+}
+
+.ez-starter .ez-st-features {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .ez-starter .ez-st-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ez-starter .ez-st-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ez-starter .ez-st-feature {
+  border: 1px solid var(--ez-st-border);
+  border-radius: 1rem;
+  background-color: var(--ez-st-surface);
+  padding: 1.25rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ez-starter .ez-st-feature:hover {
+  transform: translateY(-2px);
+  border-color: var(--ez-st-accent-border);
+  box-shadow: 0 10px 25px -12px rgba(37, 99, 235, 0.35);
+}
+
+.ez-starter .ez-st-feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  width: 2.75rem;
+  border-radius: 0.75rem;
+  color: #ffffff;
+  box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.45);
+}
+
+.ez-starter .ez-st-feature-icon--blue { background-color: #2563eb; }
+.ez-starter .ez-st-feature-icon--indigo { background-color: #4f46e5; }
+.ez-starter .ez-st-feature-icon--sky { background-color: #0ea5e9; }
+.ez-starter .ez-st-feature-icon--emerald { background-color: #059669; }
+.ez-starter .ez-st-feature-icon--amber { background-color: #d97706; }
+.ez-starter .ez-st-feature-icon--rose { background-color: #e11d48; }
+
+.ez-starter .ez-st-feature-title {
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ez-st-text);
+}
+
+.ez-starter .ez-st-feature-text {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--ez-st-text-soft);
+}
+
+.ez-starter .ez-st-footnote {
+  border-color: var(--ez-st-border);
+  color: var(--ez-st-text-muted);
+}

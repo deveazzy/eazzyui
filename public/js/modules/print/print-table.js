@@ -1,6 +1,6 @@
 /**
- * @author    [EazZy Project]
- * @copyright Copyright (c) [2025] [EazZy Project]
+ * @author    [EazZy Studio]
+ * @copyright Copyright (c) [2025] [EazZy Studio]
  * @license   https://opensource.org/licenses/MIT MIT License
  * @path      public/js/modules/print/print-table.js
  *

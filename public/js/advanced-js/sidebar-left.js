@@ -1,11 +1,11 @@
 /*
- * @author    [EazZy Project]
- * @copyright Copyright (c) [2025] [EazZy Project]
+ * @author    [EazZy Studio]
+ * @copyright Copyright (c) [2025] [EazZy Studio]
  * @license   https://opensource.org/licenses/MIT MIT License
  */
 
 // import { createIcons, icons } from "/assets/vendor/lucide/lucide.js";
-import { sidebarNavigationData } from "../data/navigation-data.js";
+import { sidebarNavigationData } from "../data/navigation-data.js?v=20261231-1";
 
 document.addEventListener("DOMContentLoaded", () => {
   const sidebarDesktop = document.getElementById("sidebar-left-desktop");
@@ -236,60 +236,130 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentMobileMenuLevel = sidebarNavigationData;
   let mobileMenuHistory = [];
 
-  const calculateCirclePositions = (numItems, radius) => {
-    const positions = [];
+  const calculateRadialLayout = (numItems) => {
+    const itemSize = 72; // .mobile-fab-item.level-1-item
+    const gap = 4;
+    const margin = 8;
+    const fabBottomOffset = 24; // #mobile-fab-menu bottom: 1.5rem
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
     const angleStep = Math.PI / (numItems + 1);
+    const sinHalfStep = Math.sin(angleStep / 2);
+    const sinStep = Math.sin(angleStep);
 
+    if (sinHalfStep <= 0 || sinStep <= 0) return null;
+
+    const minRadiusForChord = (itemSize + gap) / (2 * sinHalfStep);
+    const minRadiusForBottom = Math.max(
+      0,
+      (itemSize / 2 + margin - fabBottomOffset) / sinStep
+    );
+    const anchorY = viewportHeight - fabBottomOffset;
+    const maxRadiusForWidth = viewportWidth / 2 - margin - itemSize / 2;
+    const maxRadiusForHeight = (anchorY - margin - itemSize / 2) / sinStep;
+    const radius = Math.max(minRadiusForChord, minRadiusForBottom);
+    const maxRadius = Math.min(maxRadiusForWidth, maxRadiusForHeight);
+
+    if (!Number.isFinite(radius) || radius > maxRadius) return null;
+
+    const positions = [];
     for (let i = 0; i < numItems; i++) {
       const angle = Math.PI - (i + 1) * angleStep;
-      const x = radius * Math.cos(angle);
-      const y = radius * Math.sin(angle);
-      positions.push({ x: x, y: y });
+      positions.push({
+        x: radius * Math.cos(angle),
+        y: radius * Math.sin(angle),
+      });
     }
-    return positions;
+    return { mode: "radial", radius, positions };
+  };
+
+  const buildMobileFabLayout = (menuLevel, totalItems) => {
+    // Level 1 keeps the radial FAB fan when it fits the viewport.
+    // Sub-menus (level 2 & 3) use a scrollable grid panel so any number
+    // of items stays separated and never overlaps.
+    if (menuLevel === 0) {
+      const radial = calculateRadialLayout(totalItems);
+      if (radial) return radial;
+    }
+    return { mode: "panel", positions: null };
+  };
+
+  const applyFabItemPosition = (
+    element,
+    layout,
+    index,
+    animationDelay = 0
+  ) => {
+    element.style.opacity = "1";
+    element.style.pointerEvents = "auto";
+
+    if (layout.mode === "panel") {
+      element.style.transform = "none";
+      element.style.transition = `opacity 0.25s ease-out ${animationDelay}s, transform 0.25s ease-out ${animationDelay}s`;
+      return;
+    }
+
+    const pos = layout.positions[index];
+    element.style.transform = `translate(calc(-50% + ${pos.x}px), calc(-50% - ${pos.y}px))`;
+    element.style.transition = `all 0.3s ease-out ${animationDelay}s`;
   };
 
   const renderMobileFabMenuItems = (menuItems) => {
     if (!mobileMenuItemsContainer) return;
 
+    const isPanelTransition =
+      mobileMenuItemsContainer.classList.contains("is-panel");
     Array.from(mobileMenuItemsContainer.children).forEach((child) => {
       child.style.opacity = "0";
-      const currentTransform = child.style.transform
-        .replace(/scale\((.*?)\)/, "")
-        .trim();
-      child.style.transform = `${currentTransform} scale(0.5)`;
-      child.style.transition = "all 0.2s ease-out";
       child.style.pointerEvents = "none";
+      if (isPanelTransition) {
+        child.style.transform = "scale(0.85)";
+      } else {
+        const currentTransform = child.style.transform
+          .replace(/scale\((.*?)\)/, "")
+          .trim();
+        child.style.transform = `${currentTransform} scale(0.5)`;
+      }
+      child.style.transition = "all 0.2s ease-out";
     });
 
     setTimeout(() => {
+      const menuLevel = mobileMenuHistory.length;
+      const hasBackButton = menuLevel > 0;
+      const totalItems = menuItems.length + (hasBackButton ? 1 : 0);
+      const layout = buildMobileFabLayout(menuLevel, totalItems);
+      const isPanel = layout.mode === "panel";
+
       mobileMenuItemsContainer.innerHTML = "";
-
-      const isThirdLevel = mobileMenuHistory.length === 2;
-      const radius = isThirdLevel ? 140 : 140;
-
-      const numItems = menuItems.length;
-      const hasBackButton = mobileMenuHistory.length > 0;
-
-      const positions = calculateCirclePositions(
-        numItems + (hasBackButton ? 1 : 0),
-        radius
-      );
+      mobileMenuItemsContainer.classList.toggle("is-panel", isPanel);
+      if (isPanel) {
+        const maxColumns = menuLevel === 0 ? 3 : 4;
+        mobileMenuItemsContainer.style.setProperty(
+          "--fab-cols",
+          String(Math.max(1, Math.min(maxColumns, totalItems)))
+        );
+        mobileMenuItemsContainer.style.setProperty(
+          "--fab-cell",
+          menuLevel === 0 ? "4.5rem" : "3.5rem"
+        );
+      } else {
+        mobileMenuItemsContainer.style.removeProperty("--fab-cols");
+        mobileMenuItemsContainer.style.removeProperty("--fab-cell");
+      }
 
       let currentItemIndex = 0;
 
       if (hasBackButton) {
         const backButton = document.createElement("button");
+        backButton.type = "button";
+        backButton.setAttribute("aria-label", "Kembali");
+        backButton.title = "Kembali";
         const backButtonSizeClass =
-          mobileMenuHistory.length === 1 ? "level-2-item" : "level-3-item";
+          menuLevel === 1 ? "level-2-item" : "level-3-item";
         backButton.className = `mobile-fab-item mobile-fab-back-btn bg-gray-500 text-white rounded-full shadow-md flex items-center justify-center ${backButtonSizeClass}`;
         backButton.innerHTML = `<i data-lucide="arrow-left"></i>`;
 
-        const pos = positions[currentItemIndex++];
-        backButton.style.transform = `translate(calc(-50% + ${pos.x}px), calc(-50% - ${pos.y}px))`;
-        backButton.style.opacity = "1";
-        backButton.style.transition = `all 0.3s ease-out`;
-        backButton.style.pointerEvents = "auto";
+        applyFabItemPosition(backButton, layout, currentItemIndex++, 0);
 
         mobileMenuItemsContainer.appendChild(backButton);
 
@@ -304,14 +374,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       menuItems.forEach((item, i) => {
         const fabItem = document.createElement(item.page ? "a" : "button");
+        if (!item.page) fabItem.type = "button";
         fabItem.id = `fab-item-${item.id}`;
+        fabItem.setAttribute("aria-label", item.label || "Menu");
+        fabItem.title = item.label || "";
 
         let sizeClass = "";
-        if (mobileMenuHistory.length === 0) {
+        if (menuLevel === 0) {
           sizeClass = "level-1-item";
-        } else if (mobileMenuHistory.length === 1) {
+        } else if (menuLevel === 1) {
           sizeClass = "level-2-item";
-        } else if (mobileMenuHistory.length === 2) {
+        } else if (menuLevel === 2) {
           sizeClass = "level-3-item";
         }
 
@@ -320,11 +393,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }`;
         fabItem.innerHTML = `<i data-lucide="${item.icon}"></i>`;
 
-        const pos = positions[currentItemIndex++];
-        fabItem.style.transform = `translate(calc(-50% + ${pos.x}px), calc(-50% - ${pos.y}px))`;
-        fabItem.style.opacity = "1";
-        fabItem.style.transition = `all 0.3s ease-out ${i * 0.05}s`;
-        fabItem.style.pointerEvents = "auto";
+        applyFabItemPosition(
+          fabItem,
+          layout,
+          currentItemIndex++,
+          i * (isPanel ? 0.02 : 0.05)
+        );
 
         mobileMenuItemsContainer.appendChild(fabItem);
 
@@ -392,6 +466,9 @@ document.addEventListener("DOMContentLoaded", () => {
           mobileFabAvatarFixed.classList.add("opacity-100", "scale-100");
         }
         mobileMenuItemsContainer.innerHTML = "";
+        mobileMenuItemsContainer.classList.remove("is-panel");
+        mobileMenuItemsContainer.style.removeProperty("--fab-cols");
+        mobileMenuItemsContainer.style.removeProperty("--fab-cell");
         mobileMenuHistory = [];
         currentMobileMenuLevel = sidebarNavigationData;
       }

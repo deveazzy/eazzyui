@@ -1,0 +1,6 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./custom.css";
+
+@source "../pages/content/advanced-page/advanced-table.php";
+@source "../js/advanced-js/advanced-table.js";

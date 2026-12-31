@@ -1,11 +1,11 @@
 /*
- * @author    [EazZy Project]
- * @copyright Copyright (c) [2025] [EazZy Project]
+ * @author    [EazZy Studio]
+ * @copyright Copyright (c) [2025] [EazZy Studio]
  * @license   https://opensource.org/licenses/MIT MIT License
  */
 
 /**
- * Data sponsor global untuk EazZy Project.
+ * Data sponsor global untuk EazZy Studio.
  * Data ini akan digunakan untuk menampilkan logo dan informasi sponsor
  * di berbagai bagian situs (footer, slider beranda, halaman sponsor).
  *
@@ -20,9 +20,9 @@
  */
 const sponsorData = [
   {
-    name: "EazZy Project",
-    logoUrl: "/assets/images/logo.png", // Ganti dengan URL logo asli
-    websiteUrl: "https://eazzy-project.com/",
+    name: "EazZy Studio",
+    logoUrl: "/assets/images/logo.svg", // Ganti dengan URL logo asli
+    websiteUrl: "https://eaz-zy.site/",
     description: "Merancang dan membangun solusi digital yang powerful,",
     contributionRank: 1, // Contoh: Top 5
   },

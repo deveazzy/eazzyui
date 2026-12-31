@@ -1,0 +1,546 @@
+.ez-nprogress {
+  --ez-np-accent: #2563eb;
+  --ez-np-accent-strong: #1d4ed8;
+  --ez-np-accent-soft: #eff6ff;
+  --ez-np-accent-border: #bfdbfe;
+  --ez-np-accent-ring: rgba(37, 99, 235, 0.2);
+  --ez-np-gradient: linear-gradient(90deg, #93c5fd 0%, #60a5fa 50%, #22d3ee 100%);
+  --ez-np-surface: #ffffff;
+  --ez-np-surface-soft: #f8fafc;
+  --ez-np-surface-raised: #f1f5f9;
+  --ez-np-border: #e2e8f0;
+  --ez-np-border-strong: #cbd5e1;
+  --ez-np-text: #0f172a;
+  --ez-np-text-body: #334155;
+  --ez-np-text-soft: #475569;
+  --ez-np-text-muted: #64748b;
+  background-color: var(--ez-np-surface-soft);
+}
+
+html[data-theme="dark"] .ez-nprogress {
+  --ez-np-accent: #60a5fa;
+  --ez-np-accent-strong: #93c5fd;
+  --ez-np-accent-soft: rgba(37, 99, 235, 0.18);
+  --ez-np-accent-border: rgba(96, 165, 250, 0.35);
+  --ez-np-accent-ring: rgba(96, 165, 250, 0.25);
+  --ez-np-surface: #0f172a;
+  --ez-np-surface-soft: #0b1220;
+  --ez-np-surface-raised: #111c33;
+  --ez-np-border: #1e293b;
+  --ez-np-border-strong: #334155;
+  --ez-np-text: #e2e8f0;
+  --ez-np-text-body: #cbd5e1;
+  --ez-np-text-soft: #cbd5e1;
+  --ez-np-text-muted: #94a3b8;
+  background-color: var(--ez-np-surface-soft);
+}
+
+.ez-nprogress .hidden,
+.ez-nprogress [hidden] {
+  display: none !important;
+}
+
+.ez-nprogress .ez-np-hero-grid {
+  background-image:
+    linear-gradient(to right, #334155 1px, transparent 1px),
+    linear-gradient(to bottom, #334155 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+}
+
+.ez-nprogress .ez-np-glow-blue {
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.45), transparent 68%);
+  filter: blur(12px);
+}
+
+.ez-nprogress .ez-np-glow-cyan {
+  background: radial-gradient(circle at center, rgba(34, 211, 238, 0.3), transparent 68%);
+  filter: blur(12px);
+}
+
+.ez-nprogress .ez-np-gradient-text {
+  display: block;
+  background-image: var(--ez-np-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ez-nprogress .ez-np-toc {
+  border-color: var(--ez-np-border);
+  background-color: var(--ez-np-surface);
+}
+
+.ez-nprogress .ez-np-toc-link {
+  color: var(--ez-np-text-soft);
+}
+
+.ez-nprogress .ez-np-toc-link:hover {
+  background-color: var(--ez-np-surface-raised);
+  color: var(--ez-np-text);
+}
+
+.ez-nprogress .ez-np-toc-link.is-active {
+  background-color: var(--ez-np-accent-soft);
+  color: var(--ez-np-accent-strong);
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .ez-nprogress .ez-np-toc-link.is-active {
+  background-color: color-mix(in srgb, var(--ez-np-accent) 22%, #0f172a);
+  color: color-mix(in srgb, var(--ez-np-accent) 35%, #ffffff);
+}
+
+.ez-nprogress .ez-np-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--ez-np-border);
+  background: linear-gradient(to bottom, var(--ez-np-surface), var(--ez-np-surface-soft));
+}
+
+@media (min-width: 768px) {
+  .ez-nprogress .ez-np-card-head {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1.75rem 2rem;
+  }
+}
+
+.ez-nprogress .ez-np-preview {
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(191, 219, 254, 0.5), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(165, 243, 252, 0.35), transparent 45%),
+    var(--ez-np-surface);
+}
+
+html[data-theme="dark"] .ez-nprogress .ez-np-preview {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.16), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(34, 211, 238, 0.12), transparent 45%),
+    var(--ez-np-surface);
+}
+
+@media (min-width: 768px) {
+  .ez-nprogress .ez-np-preview {
+    padding: 2rem;
+  }
+}
+
+.ez-nprogress .ez-np-info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--ez-np-accent-border);
+  background-color: var(--ez-np-accent-soft);
+  padding: 1.1rem 1.2rem;
+}
+
+.ez-nprogress .ez-np-snippet {
+  margin: 0;
+  overflow-x: auto;
+  border-radius: 0.65rem;
+  background-color: #0f172a;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+.ez-nprogress .ez-np-code-wrap {
+  position: relative;
+  border-radius: 0.75rem;
+  background-color: #0f172a;
+  overflow: hidden;
+}
+
+.ez-nprogress .ez-np-code {
+  margin: 0;
+  overflow-x: auto;
+  padding: 1.15rem 4.5rem 1.15rem 1.25rem;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+}
+
+.ez-nprogress .ez-np-copy-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background-color: rgba(15, 23, 42, 0.85);
+  padding: 0.3rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ez-nprogress .ez-np-copy-btn:hover {
+  border-color: rgba(147, 197, 253, 0.7);
+  background-color: rgba(30, 41, 59, 0.95);
+}
+
+.ez-nprogress .ez-np-copy-btn.is-copied {
+  border-color: rgba(52, 211, 153, 0.65);
+  color: #6ee7b7;
+}
+
+.ez-nprogress .ez-np-demo-card {
+  border-radius: 1rem;
+  border: 1px solid var(--ez-np-border);
+  background-color: var(--ez-np-surface);
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+html[data-theme="dark"] .ez-nprogress .ez-np-demo-card {
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.35);
+}
+
+.ez-nprogress .ez-np-demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .ez-nprogress .ez-np-demo-layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}
+
+.ez-nprogress .ez-np-demo-stage-panel,
+.ez-nprogress .ez-np-demo-control-panel {
+  min-width: 0;
+  border-radius: 0.85rem;
+  border: 1px solid var(--ez-np-border);
+  background-color: var(--ez-np-surface-soft);
+  padding: 1.1rem;
+}
+
+.ez-nprogress .ez-np-group-title {
+  margin: 0 0 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ez-np-text-muted);
+}
+
+.ez-nprogress .ez-np-demo-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.85rem;
+  border: 1px solid var(--ez-np-border-strong);
+  background:
+    radial-gradient(circle at center, rgba(191, 219, 254, 0.35), transparent 65%),
+    var(--ez-np-surface);
+}
+
+html[data-theme="dark"] .ez-nprogress .ez-np-demo-stage {
+  background:
+    radial-gradient(circle at center, rgba(59, 130, 246, 0.18), transparent 65%),
+    var(--ez-np-surface);
+}
+
+.ez-nprogress .ez-np-stage-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--ez-np-border);
+  background-color: var(--ez-np-surface-raised);
+  padding: 0.55rem 0.75rem;
+}
+
+.ez-nprogress .ez-np-stage-dot {
+  display: inline-block;
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 9999px;
+}
+
+.ez-nprogress .ez-np-stage-dot--red {
+  background-color: #f87171;
+}
+
+.ez-nprogress .ez-np-stage-dot--amber {
+  background-color: #fbbf24;
+}
+
+.ez-nprogress .ez-np-stage-dot--green {
+  background-color: #34d399;
+}
+
+.ez-nprogress .ez-np-stage-url {
+  margin-left: 0.4rem;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background-color: var(--ez-np-surface);
+  padding: 0.15rem 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.62rem;
+  color: var(--ez-np-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ez-nprogress .ez-np-stage-body {
+  display: flex;
+  min-height: 10.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.4rem 1rem;
+  text-align: center;
+}
+
+.ez-nprogress .ez-np-stage-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ez-np-text-soft);
+}
+
+.ez-nprogress .ez-np-stage-value {
+  margin: 0.35rem 0 0;
+  font-size: clamp(2rem, 7vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ez-np-accent-strong);
+}
+
+.ez-nprogress .ez-np-stage-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--ez-np-text-muted);
+}
+
+.ez-nprogress .ez-np-status {
+  margin: 0.85rem 0 0;
+  border-radius: 0.7rem;
+  border: 1px solid var(--ez-np-border);
+  background-color: var(--ez-np-surface);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ez-np-text-soft);
+}
+
+.ez-nprogress .ez-np-status.is-playing {
+  border-color: var(--ez-np-accent-border);
+  background-color: var(--ez-np-accent-soft);
+  color: var(--ez-np-accent-strong);
+}
+
+.ez-nprogress .ez-np-status.is-done {
+  border-color: rgba(16, 185, 129, 0.4);
+  background-color: rgba(16, 185, 129, 0.08);
+  color: #047857;
+}
+
+html[data-theme="dark"] .ez-nprogress .ez-np-status.is-done {
+  color: #6ee7b7;
+}
+
+.ez-nprogress .ez-np-status.is-updated {
+  border-color: var(--ez-np-accent-border);
+  background-color: var(--ez-np-accent-soft);
+  color: var(--ez-np-accent-strong);
+}
+
+.ez-nprogress .ez-np-button-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.ez-nprogress .ez-np-play-btn {
+  --ez-np-btn-bg: #2563eb;
+  --ez-np-btn-bg-hover: #1d4ed8;
+  --ez-np-btn-ring: rgba(37, 99, 235, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  background-color: var(--ez-np-btn-bg);
+  padding: 0.7rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -14px rgba(15, 23, 42, 0.55);
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ez-nprogress .ez-np-play-btn:hover {
+  background-color: var(--ez-np-btn-bg-hover);
+  transform: translateY(-1px);
+}
+
+.ez-nprogress .ez-np-play-btn:active {
+  transform: translateY(0);
+}
+
+.ez-nprogress .ez-np-play-btn:focus-visible {
+  outline: 2px solid var(--ez-np-accent);
+  outline-offset: 2px;
+}
+
+.ez-nprogress .ez-np-play-btn--start {
+  --ez-np-btn-bg: #2563eb;
+  --ez-np-btn-bg-hover: #1d4ed8;
+  --ez-np-btn-ring: rgba(37, 99, 235, 0.35);
+}
+
+.ez-nprogress .ez-np-play-btn--done {
+  --ez-np-btn-bg: #059669;
+  --ez-np-btn-bg-hover: #047857;
+  --ez-np-btn-ring: rgba(5, 150, 105, 0.35);
+}
+
+.ez-nprogress .ez-np-play-btn--inc {
+  --ez-np-btn-bg: #d97706;
+  --ez-np-btn-bg-hover: #b45309;
+  --ez-np-btn-ring: rgba(217, 119, 6, 0.35);
+}
+
+.ez-nprogress .ez-np-play-btn--reset {
+  --ez-np-btn-bg: #475569;
+  --ez-np-btn-bg-hover: #334155;
+  --ez-np-btn-ring: rgba(71, 85, 105, 0.35);
+}
+
+.ez-nprogress .ez-np-control-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .ez-nprogress .ez-np-control-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ez-nprogress .ez-np-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ez-nprogress .ez-np-field-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ez-np-text-soft);
+}
+
+.ez-nprogress .ez-np-select {
+  width: 100%;
+  border-radius: 0.65rem;
+  border: 1px solid var(--ez-np-border-strong);
+  background-color: var(--ez-np-surface);
+  padding: 0.55rem 0.65rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ez-np-text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ez-nprogress .ez-np-select:focus {
+  border-color: var(--ez-np-accent);
+  box-shadow: 0 0 0 3px var(--ez-np-accent-ring);
+}
+
+.ez-nprogress .ez-np-output {
+  margin-top: 1.1rem;
+}
+
+.ez-nprogress .ez-np-meta {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ez-np-text-muted);
+}
+
+.ez-nprogress #nprogress .bar {
+  height: 4px;
+  background: var(--ez-np-accent);
+}
+
+.ez-nprogress #nprogress .peg {
+  box-shadow: 0 0 10px var(--ez-np-accent), 0 0 5px var(--ez-np-accent);
+}
+
+.ez-nprogress #nprogress .spinner-icon {
+  border-top-color: var(--ez-np-accent);
+  border-left-color: var(--ez-np-accent);
+}
+
+.ez-nprogress .ez-np-demo-stage #nprogress {
+  z-index: 5;
+}
+
+.ez-nprogress .ez-np-demo-stage #nprogress .spinner {
+  top: 2.65rem;
+  right: 0.65rem;
+}
+
+.ez-nprogress .ez-np-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 70;
+  max-width: min(22rem, calc(100vw - 2rem));
+  margin: 0;
+  border-radius: 0.7rem;
+  border: 1px solid var(--ez-np-accent-border);
+  background-color: var(--ez-np-surface);
+  padding: 0.65rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ez-np-text);
+  box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.4);
+  opacity: 0;
+  transform: translateY(0.75rem);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ez-nprogress .ez-np-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .ez-nprogress .ez-np-demo-card,
+  .ez-nprogress .ez-np-preview,
+  .ez-nprogress .ez-np-demo-stage-panel,
+  .ez-nprogress .ez-np-demo-control-panel {
+    padding: 1rem;
+  }
+
+  .ez-nprogress .ez-np-button-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

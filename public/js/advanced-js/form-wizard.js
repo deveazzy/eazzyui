@@ -1,10 +1,9 @@
 /*
- * @author    [EazZy Project]
- * @copyright Copyright (c) [2025] [EazZy Project]
+ * @author    [EazZy Studio]
+ * @copyright Copyright (c) [2025] [EazZy Studio]
  * @license   https://opensource.org/licenses/MIT MIT License
  */
 
-// import { createIcons, icons } from "/assets/vendor/lucide/lucide.js";
 import PNotify from "/assets/vendor/pnotify/PNotify.js";
 
 PNotify.defaults.delay = 2000;
@@ -17,89 +16,306 @@ PNotify.defaults.stack = {
   push: "top",
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-  //createIcons({ icons });
-  lucide.createIcons();
+const FORM_WIZARD_TEXT = {
+  id: {
+    validation: {
+      required: "Bidang ini wajib diisi.",
+      selectRequired: "Pilihan ini wajib diisi.",
+      agreeRequired: "Anda harus menyetujui ini.",
+      invalidEmail: "Format email tidak valid.",
+    },
+    notify: {
+      stepTitle: "Langkah Belum Selesai",
+      stepText: "Mohon selesaikan langkah sebelumnya terlebih dahulu.",
+      validationTitle: "Validasi Gagal",
+      validationText: "Mohon lengkapi semua bidang wajib di tab ini.",
+      successTitle: "Formulir Selesai!",
+      successText: "Semua data telah berhasil dikumpulkan dan divalidasi.",
+    },
+    summary: {
+      yes: "Ya",
+      no: "Tidak",
+      langId: "Bahasa Indonesia",
+      langEn: "English",
+    },
+  },
+  en: {
+    validation: {
+      required: "This field is required.",
+      selectRequired: "This option is required.",
+      agreeRequired: "You must agree to this.",
+      invalidEmail: "Invalid email format.",
+    },
+    notify: {
+      stepTitle: "Step Not Completed",
+      stepText: "Please complete the previous step first.",
+      validationTitle: "Validation Failed",
+      validationText: "Please complete all required fields in this tab.",
+      successTitle: "Form Completed!",
+      successText: "All data has been successfully collected and validated.",
+    },
+    summary: {
+      yes: "Yes",
+      no: "No",
+      langId: "Indonesian",
+      langEn: "English",
+    },
+  },
+};
 
-  const formWizard = document.getElementById("formWizard");
-  if (!formWizard) return;
+class FormWizardLocale
+{
+  constructor()
+  {
+    this.lang = this.detectLanguage();
+  }
 
-  const accordionItems = formWizard.querySelectorAll(".accordion-item");
-  let currentStep = 1;
+  detectLanguage()
+  {
+    return (document.documentElement.lang || "id").toLowerCase().startsWith("en") ? "en" : "id";
+  }
 
-  /**
-   * Resets the validation state for an input field.
-   * Removes error classes and hides feedback messages.
-   * @param {HTMLElement} inputElement - The input element.
-   */
-  const resetValidationState = (inputElement) => {
-    inputElement.classList.remove("border-red-500");
-    const feedbackElement = inputElement.nextElementSibling;
-    if (feedbackElement && feedbackElement.dataset.validationFeedback) {
+  setLanguage(lang)
+  {
+    this.lang = lang === "en" ? "en" : "id";
+  }
+
+  pack()
+  {
+    return FORM_WIZARD_TEXT[this.lang] || FORM_WIZARD_TEXT.id;
+  }
+
+  validation(key)
+  {
+    const pack = this.pack().validation || {};
+    return Object.prototype.hasOwnProperty.call(pack, key)
+      ? pack[key]
+      : FORM_WIZARD_TEXT.id.validation[key] || key;
+  }
+
+  notify(key)
+  {
+    const pack = this.pack().notify || {};
+    return Object.prototype.hasOwnProperty.call(pack, key)
+      ? pack[key]
+      : FORM_WIZARD_TEXT.id.notify[key] || key;
+  }
+
+  summary(key)
+  {
+    const pack = this.pack().summary || {};
+    return Object.prototype.hasOwnProperty.call(pack, key)
+      ? pack[key]
+      : FORM_WIZARD_TEXT.id.summary[key] || key;
+  }
+}
+
+class FormWizardValidation
+{
+  constructor(formWizard, locale)
+  {
+    this.formWizard = formWizard;
+    this.locale = locale;
+    this.errors = new Map();
+  }
+
+  feedbackFor(inputElement)
+  {
+    if (inputElement.id) {
+      const byRoot = this.formWizard.querySelector(
+        `[data-validation-feedback="${inputElement.id}"]`
+      );
+      if (byRoot) return byRoot;
+    }
+    const next = inputElement.nextElementSibling;
+    if (next && next.dataset && next.dataset.validationFeedback) return next;
+    return null;
+  }
+
+  resetValidationState(inputElement)
+  {
+    inputElement.classList.remove("ez-fw-invalid", "border-red-500");
+    this.errors.delete(inputElement);
+    const feedbackElement = this.feedbackFor(inputElement);
+    if (feedbackElement) {
       feedbackElement.textContent = "";
       feedbackElement.classList.add("hidden");
     }
-  };
+  }
 
-  /**
-   * Sets the validation state for an input field.
-   * Adds error classes and displays feedback messages.
-   * @param {HTMLElement} inputElement - The input element.
-   * @param {string} message - The validation error message.
-   */
-  const setValidationState = (inputElement, message) => {
-    inputElement.classList.add("border-red-500");
-    const feedbackElement = inputElement.nextElementSibling;
-    if (feedbackElement && feedbackElement.dataset.validationFeedback) {
-      feedbackElement.textContent = message;
+  setValidationState(inputElement, code)
+  {
+    inputElement.classList.add("ez-fw-invalid");
+    this.errors.set(inputElement, code);
+    const feedbackElement = this.feedbackFor(inputElement);
+    if (feedbackElement) {
+      feedbackElement.textContent = this.locale.validation(code);
       feedbackElement.classList.remove("hidden");
     }
-  };
+  }
 
-  /**
-   * Validates all required fields within a given container (tab or accordion content).
-   * @param {HTMLElement} container - The DOM element containing the fields to validate.
-   * @returns {boolean} - True if all fields are valid, false otherwise.
-   */
-  const validateFields = (container) => {
+  refreshMessages()
+  {
+    this.errors.forEach((code, inputElement) => {
+      const feedbackElement = this.feedbackFor(inputElement);
+      if (feedbackElement) {
+        feedbackElement.textContent = this.locale.validation(code);
+      }
+    });
+  }
+
+  validateFields(container)
+  {
     let isValid = true;
     const requiredInputs = container.querySelectorAll("[required]");
 
     requiredInputs.forEach((input) => {
-      resetValidationState(input);
+      this.resetValidationState(input);
 
       if (input.type === "checkbox") {
         if (!input.checked) {
-          setValidationState(input, "Anda harus menyetujui ini.");
+          this.setValidationState(input, "agreeRequired");
           isValid = false;
         }
       } else if (input.tagName === "SELECT") {
         if (input.value === "" || input.value === "Pilih Bahasa") {
-          setValidationState(input, "Pilihan ini wajib diisi.");
+          this.setValidationState(input, "selectRequired");
           isValid = false;
         }
       } else if (input.value.trim() === "") {
-        setValidationState(input, "Bidang ini wajib diisi.");
+        this.setValidationState(input, "required");
         isValid = false;
       } else if (
         input.type === "email" &&
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())
       ) {
-        setValidationState(input, "Format email tidak valid.");
+        this.setValidationState(input, "invalidEmail");
         isValid = false;
       }
     });
-    return isValid;
-  };
 
-  /**
-   * Helper function to activate a specific tab within an accordion step.
-   * This function now ONLY handles UI activation, no validation.
-   * @param {HTMLElement} accordionItem - The current accordion item.
-   * @param {number} tabIndexToActivate - The index of the tab button to activate.
-   */
-  const activateTab = (accordionItem, tabIndexToActivate) => {
-    const tabNav = accordionItem.querySelector("nav[data-tab-group]");
+    return isValid;
+  }
+}
+
+class FormWizardSummary
+{
+  constructor(formWizard, locale)
+  {
+    this.formWizard = formWizard;
+    this.locale = locale;
+    this.items = Array.from(formWizard.querySelectorAll(".accordion-item"));
+    this.hasPopulated = false;
+  }
+
+  collectFormData()
+  {
+    const formData = {};
+    this.items.forEach((item) => {
+      const inputs = item.querySelectorAll("input, select, textarea");
+      inputs.forEach((input) => {
+        if (input.type === "checkbox") {
+          formData[input.name] = input.checked;
+        } else if (input.name) {
+          formData[input.name] = input.value.trim();
+        }
+      });
+    });
+    return formData;
+  }
+
+  setSummaryText(id, value)
+  {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  }
+
+  populateSummary()
+  {
+    const data = this.collectFormData();
+    this.setSummaryText(
+      "summary-nama-lengkap",
+      `${data["nama-depan"] || ""} ${data["nama-belakang"] || ""}`
+    );
+    this.setSummaryText("summary-email", data["email"] || "");
+    this.setSummaryText("summary-alamat", data["alamat-jalan"] || "");
+    this.setSummaryText("summary-kota", data["kota"] || "");
+    this.setSummaryText(
+      "summary-bahasa",
+      data["bahasa-preferensi"] === "id"
+        ? this.locale.summary("langId")
+        : data["bahasa-preferensi"] === "en"
+        ? this.locale.summary("langEn")
+        : ""
+    );
+    this.setSummaryText(
+      "summary-email-notif",
+      data["email_notifications"] ? this.locale.summary("yes") : this.locale.summary("no")
+    );
+    this.setSummaryText(
+      "summary-sms-notif",
+      data["sms_notifications"] ? this.locale.summary("yes") : this.locale.summary("no")
+    );
+    this.hasPopulated = true;
+  }
+
+  refresh()
+  {
+    if (this.hasPopulated) this.populateSummary();
+  }
+}
+
+class FormWizardNavigation
+{
+  constructor(formWizard, validation, summary)
+  {
+    this.formWizard = formWizard;
+    this.validation = validation;
+    this.summary = summary;
+    this.items = Array.from(formWizard.querySelectorAll(".accordion-item"));
+    this.currentStep = 1;
+  }
+
+  getItem(step)
+  {
+    return this.formWizard.querySelector(`.accordion-item[data-step="${step}"]`);
+  }
+
+  getCurrentItem()
+  {
+    return this.getItem(this.currentStep);
+  }
+
+  getTabNav(item)
+  {
+    return item ? item.querySelector("nav[data-tab-group]") : null;
+  }
+
+  getTabButtons(item)
+  {
+    const nav = this.getTabNav(item);
+    return nav ? Array.from(nav.querySelectorAll(".tab-button")) : [];
+  }
+
+  getActiveTabButton(item)
+  {
+    return item ? item.querySelector(".tab-button.active") : null;
+  }
+
+  getActiveTabPanel(item)
+  {
+    return item ? item.querySelector(".tab-panel.active") : null;
+  }
+
+  setStep(step)
+  {
+    this.currentStep = step;
+    this.updateWizardUI();
+  }
+
+  activateTab(accordionItem, tabIndexToActivate)
+  {
+    const tabNav = this.getTabNav(accordionItem);
     if (!tabNav) return;
 
     const tabButtons = tabNav.querySelectorAll(".tab-button");
@@ -112,50 +328,46 @@ document.addEventListener("DOMContentLoaded", () => {
       .forEach((panel) => panel.classList.remove("active"));
 
     targetButton.classList.add("active");
-    const targetPanel = document.querySelector(targetButton.dataset.tabTarget);
+    const targetPanel = accordionItem.querySelector(targetButton.dataset.tabTarget);
     if (targetPanel) {
       targetPanel.classList.add("active");
     }
     if (targetButton.dataset.tabTarget === "#step3-tab1") {
-      populateSummary();
+      this.summary.populateSummary();
     }
-    updateWizardUI();
-  };
+    this.updateWizardUI();
+  }
 
-  const updateWizardUI = () => {
-    accordionItems.forEach((item, index) => {
+  updateWizardUI()
+  {
+    this.items.forEach((item) => {
       const header = item.querySelector(".accordion-header");
       const content = item.querySelector(".accordion-content");
-      const chevronIcon = header.querySelector(".lucide-chevron-down");
-      const stepNumber = parseInt(item.dataset.step);
+      const chevronIcon = header.querySelector(".ez-fw-chevron, .lucide-chevron-down");
+      const stepNumber = parseInt(item.dataset.step, 10);
       const prevButton = item.querySelector(".btn-previous");
       const nextSummaryButton = item.querySelector(".btn-next-summary");
       const submitFinalButton = item.querySelector(".btn-submit-final");
       const generalNextButton = item.querySelector(".btn-next");
 
-      if (stepNumber === currentStep) {
+      if (stepNumber === this.currentStep) {
         header.setAttribute("aria-expanded", "true");
         content.classList.remove("hidden");
         chevronIcon?.classList.remove("rotate-0");
         chevronIcon?.classList.add("rotate-180");
         item.classList.add("active");
 
-        const currentTabNav = content.querySelector("nav[data-tab-group]");
+        const currentTabNav = this.getTabNav(item);
         if (currentTabNav) {
-          const tabButtons = currentTabNav.querySelectorAll(".tab-button");
-          const tabPanels = content.querySelectorAll(".tab-panel");
+          const tabButtons = Array.from(currentTabNav.querySelectorAll(".tab-button"));
+          const tabPanels = item.querySelectorAll(".tab-panel");
 
-          let activeTabButton =
-            currentTabNav.querySelector(".tab-button.active");
+          let activeTabButton = currentTabNav.querySelector(".tab-button.active");
           if (!activeTabButton) {
             activeTabButton = tabButtons[0];
             activeTabButton.classList.add("active");
-            const targetPanel = document.querySelector(
-              activeTabButton.dataset.tabTarget
-            );
-            if (targetPanel) {
-              targetPanel.classList.add("active");
-            }
+            const targetPanel = item.querySelector(activeTabButton.dataset.tabTarget);
+            if (targetPanel) targetPanel.classList.add("active");
           }
 
           tabButtons.forEach((btn) => {
@@ -166,44 +378,40 @@ document.addEventListener("DOMContentLoaded", () => {
               "hover:bg-gray-100",
               "hover:text-gray-900"
             );
-            btn
-              .querySelector("i")
-              ?.classList.remove(
-                "text-blue-700",
-                "text-gray-400",
-                "group-hover:text-gray-500"
-              );
+            btn.querySelector("i")?.classList.remove(
+              "text-blue-700",
+              "text-gray-400",
+              "group-hover:text-gray-500"
+            );
 
             if (btn === activeTabButton) {
-              btn.classList.add("text-blue-700", "bg-blue-50");
-              btn.querySelector("i")?.classList.add("text-blue-700");
+              btn.classList.add("active");
             } else {
-              btn.classList.add(
-                "text-gray-600",
-                "hover:bg-gray-100",
-                "hover:text-gray-900"
-              );
-              btn
-                .querySelector("i")
-                ?.classList.add("text-gray-400", "group-hover:text-gray-500");
+              btn.classList.remove("active");
             }
           });
 
-          const activeTabIndex =
-            Array.from(tabButtons).indexOf(activeTabButton);
+          tabPanels.forEach((panel) => {
+            const isTarget = `#${panel.id}` === activeTabButton.dataset.tabTarget;
+            panel.classList.toggle("active", isTarget);
+          });
+
+          const activeTabIndex = tabButtons.indexOf(activeTabButton);
 
           if (prevButton) {
             prevButton.classList.add("inline-flex");
-            if (currentStep === 1 && activeTabIndex === 0) {
+            if (this.currentStep === 1 && activeTabIndex === 0) {
               prevButton.setAttribute("disabled", "true");
+              prevButton.disabled = true;
               prevButton.classList.add("opacity-50", "cursor-not-allowed");
             } else {
               prevButton.removeAttribute("disabled");
+              prevButton.disabled = false;
               prevButton.classList.remove("opacity-50", "cursor-not-allowed");
             }
           }
 
-          if (stepNumber === accordionItems.length) {
+          if (stepNumber === this.items.length) {
             const isActiveTabPersetujuan =
               activeTabButton.dataset.tabTarget === "#step3-tab2";
             const isActiveTabRingkasan =
@@ -221,30 +429,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 submitFinalButton.classList.remove("hidden");
                 submitFinalButton.classList.add("inline-flex");
-
                 submitFinalButton.removeAttribute("disabled");
 
-                const agreeTermsCheckbox =
-                  document.getElementById("agree-terms");
+                const agreeTermsCheckbox = document.getElementById("agree-terms");
                 if (agreeTermsCheckbox) {
                   submitFinalButton.disabled = !agreeTermsCheckbox.checked;
                   if (submitFinalButton.disabled) {
-                    submitFinalButton.classList.add(
-                      "opacity-50",
-                      "cursor-not-allowed"
-                    );
+                    submitFinalButton.classList.add("opacity-50", "cursor-not-allowed");
                   } else {
-                    submitFinalButton.classList.remove(
-                      "opacity-50",
-                      "cursor-not-allowed"
-                    );
+                    submitFinalButton.classList.remove("opacity-50", "cursor-not-allowed");
                   }
                 } else {
                   submitFinalButton.disabled = true;
-                  submitFinalButton.classList.add(
-                    "opacity-50",
-                    "cursor-not-allowed"
-                  );
+                  submitFinalButton.classList.add("opacity-50", "cursor-not-allowed");
                 }
               } else if (isActiveTabRingkasan) {
                 nextSummaryButton.classList.remove("hidden");
@@ -254,10 +451,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 submitFinalButton.classList.remove("inline-flex");
 
                 nextSummaryButton.disabled = false;
-                nextSummaryButton.classList.remove(
-                  "opacity-50",
-                  "cursor-not-allowed"
-                );
+                nextSummaryButton.classList.remove("opacity-50", "cursor-not-allowed");
               }
             }
           } else {
@@ -265,10 +459,7 @@ document.addEventListener("DOMContentLoaded", () => {
               generalNextButton.classList.remove("hidden");
               generalNextButton.classList.add("inline-flex");
               generalNextButton.disabled = false;
-              generalNextButton.classList.remove(
-                "opacity-50",
-                "cursor-not-allowed"
-              );
+              generalNextButton.classList.remove("opacity-50", "cursor-not-allowed");
             }
             if (nextSummaryButton) {
               nextSummaryButton.classList.add("hidden");
@@ -288,78 +479,85 @@ document.addEventListener("DOMContentLoaded", () => {
         item.classList.remove("active");
       }
     });
-  };
+  }
+}
 
-  const collectFormData = () => {
-    const formData = {};
-    accordionItems.forEach((item) => {
-      const inputs = item.querySelectorAll("input, select, textarea");
-      inputs.forEach((input) => {
-        if (input.type === "checkbox") {
-          formData[input.name] = input.checked;
-        } else if (input.name) {
-          formData[input.name] = input.value.trim();
+class FormWizardController
+{
+  constructor()
+  {
+    this.root = document.querySelector(".ez-form-wizard");
+    this.formWizard = document.getElementById("formWizard");
+    this.locale = new FormWizardLocale();
+    this.validation = null;
+    this.summary = null;
+    this.navigation = null;
+    this.ready = false;
+  }
+
+  init()
+  {
+    if (!this.formWizard || this.ready) return;
+
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons();
+    }
+
+    this.validation = new FormWizardValidation(this.formWizard, this.locale);
+    this.summary = new FormWizardSummary(this.formWizard, this.locale);
+    this.navigation = new FormWizardNavigation(
+      this.formWizard,
+      this.validation,
+      this.summary
+    );
+
+    this.bindHeaderEvents();
+    this.bindTabEvents();
+    this.bindActionEvents();
+    this.bindAgreeTermsEvent();
+    this.bindLanguageEvents();
+
+    this.navigation.updateWizardUI();
+    this.ready = true;
+  }
+
+  notifyError(titleKey, textKey)
+  {
+    PNotify.error({
+      title: this.locale.notify(titleKey),
+      text: this.locale.notify(textKey),
+    });
+  }
+
+  bindHeaderEvents()
+  {
+    this.navigation.items.forEach((item) => {
+      const header = item.querySelector(".accordion-header");
+      if (!header) return;
+      header.addEventListener("click", () => {
+        const clickedStep = parseInt(item.dataset.step, 10);
+        if (clickedStep <= this.navigation.currentStep) {
+          this.navigation.setStep(clickedStep);
+        } else {
+          this.notifyError("stepTitle", "stepText");
         }
       });
     });
-    return formData;
-  };
+  }
 
-  const populateSummary = () => {
-    const data = collectFormData();
-    document.getElementById("summary-nama-lengkap").textContent = `${
-      data["nama-depan"] || ""
-    } ${data["nama-belakang"] || ""}`;
-    document.getElementById("summary-email").textContent = data["email"] || "";
-    document.getElementById("summary-alamat").textContent =
-      data["alamat-jalan"] || "";
-    document.getElementById("summary-kota").textContent = data["kota"] || "";
-    document.getElementById("summary-bahasa").textContent =
-      data["bahasa-preferensi"] === "id"
-        ? "Bahasa Indonesia"
-        : data["bahasa-preferensi"] === "en"
-        ? "English"
-        : "";
-    document.getElementById("summary-email-notif").textContent = data[
-      "email_notifications"
-    ]
-      ? "Ya"
-      : "Tidak";
-    document.getElementById("summary-sms-notif").textContent = data[
-      "sms_notifications"
-    ]
-      ? "Ya"
-      : "Tidak";
-  };
+  bindTabEvents()
+  {
+    this.navigation.items.forEach((accordionItem) => {
+      const tabNav = this.navigation.getTabNav(accordionItem);
+      if (!tabNav) return;
 
-  // --- Event Listeners ---
-
-  accordionItems.forEach((item) => {
-    const header = item.querySelector(".accordion-header");
-    header.addEventListener("click", () => {
-      const clickedStep = parseInt(item.dataset.step);
-      if (clickedStep <= currentStep) {
-        currentStep = clickedStep;
-        updateWizardUI();
-      } else {
-        PNotify.error({
-          title: "Langkah Belum Selesai",
-          text: "Mohon selesaikan langkah sebelumnya terlebih dahulu.",
-        });
-      }
-    });
-  });
-
-  accordionItems.forEach((accordionItem) => {
-    const tabNav = accordionItem.querySelector("nav[data-tab-group]");
-    if (tabNav) {
       const tabButtons = tabNav.querySelectorAll(".tab-button");
       tabButtons.forEach((button, index) => {
         button.addEventListener("click", () => {
           const currentActiveTabPanel =
-            accordionItem.querySelector(".tab-panel.active");
+            this.navigation.getActiveTabPanel(accordionItem);
           const activeTabIndex = Array.from(tabButtons).indexOf(
-            accordionItem.querySelector(".tab-button.active")
+            this.navigation.getActiveTabButton(accordionItem)
           );
 
           const isForwardMove = index > activeTabIndex;
@@ -372,132 +570,114 @@ document.addEventListener("DOMContentLoaded", () => {
             !isTargetSummaryTab &&
             !isCurrentSummaryTab &&
             currentActiveTabPanel &&
-            !validateFields(currentActiveTabPanel)
+            !this.validation.validateFields(currentActiveTabPanel)
           ) {
-            PNotify.error({
-              title: "Validasi Gagal",
-              text: "Mohon lengkapi semua bidang wajib di tab ini.",
-            });
+            this.notifyError("validationTitle", "validationText");
             return;
           }
-          activateTab(accordionItem, index);
+          this.navigation.activateTab(accordionItem, index);
         });
       });
-    }
-  });
+    });
+  }
 
-  formWizard.addEventListener("click", (event) => {
-    const target = event.target.closest("button");
-    if (!target) return;
+  bindActionEvents()
+  {
+    this.formWizard.addEventListener("click", (event) => {
+      const target = event.target.closest("button");
+      if (!target) return;
 
-    const currentAccordionItem = formWizard.querySelector(
-      `.accordion-item[data-step="${currentStep}"]`
-    );
-    const currentTabNav = currentAccordionItem.querySelector(
-      "nav[data-tab-group]"
-    );
-    const tabButtons = currentTabNav.querySelectorAll(".tab-button");
-    const activeTabButton = currentTabNav.querySelector(".tab-button.active");
-    const activeTabIndex = Array.from(tabButtons).indexOf(activeTabButton);
-    const currentActiveTabPanel =
-      currentAccordionItem.querySelector(".tab-panel.active");
+      const currentAccordionItem = this.navigation.getCurrentItem();
+      if (!currentAccordionItem) return;
 
-    const isNextButton = target.classList.contains("btn-next");
-    const isNextSummaryButton = target.classList.contains("btn-next-summary");
-    const isPreviousButton = target.classList.contains("btn-previous");
-    const isSubmitButton = target.classList.contains("btn-submit-final");
+      const tabButtons = this.navigation.getTabButtons(currentAccordionItem);
+      const activeTabButton = this.navigation.getActiveTabButton(currentAccordionItem);
+      const activeTabIndex = tabButtons.indexOf(activeTabButton);
+      const currentActiveTabPanel =
+        this.navigation.getActiveTabPanel(currentAccordionItem);
 
-    if (isNextButton || isNextSummaryButton) {
-      if (
-        currentActiveTabPanel.id !== "step3-tab1" &&
-        !validateFields(currentActiveTabPanel)
-      ) {
-        PNotify.error({
-          title: "Validasi Gagal",
-          text: "Mohon lengkapi semua bidang wajib di tab ini.",
-        });
-        return;
-      }
+      const isNextButton = target.classList.contains("btn-next");
+      const isNextSummaryButton = target.classList.contains("btn-next-summary");
+      const isPreviousButton = target.classList.contains("btn-previous");
+      const isSubmitButton = target.classList.contains("btn-submit-final");
 
-      if (activeTabIndex < tabButtons.length - 1) {
-        activateTab(currentAccordionItem, activeTabIndex + 1);
-      } else {
-        if (currentStep < accordionItems.length) {
-          currentStep++;
-          updateWizardUI();
-          const newAccordionItem = formWizard.querySelector(
-            `.accordion-item[data-step="${currentStep}"]`
-          );
-          activateTab(newAccordionItem, 0);
+      if (isNextButton || isNextSummaryButton) {
+        if (
+          currentActiveTabPanel.id !== "step3-tab1" &&
+          !this.validation.validateFields(currentActiveTabPanel)
+        ) {
+          this.notifyError("validationTitle", "validationText");
+          return;
         }
-      }
-    } else if (isPreviousButton) {
-      if (activeTabIndex > 0) {
-        activateTab(currentAccordionItem, activeTabIndex - 1);
-      } else {
-        if (currentStep > 1) {
-          currentStep--;
-          updateWizardUI();
-          const prevAccordionItem = formWizard.querySelector(
-            `.accordion-item[data-step="${currentStep}"]`
-          );
-          const prevTabNav = prevAccordionItem.querySelector(
-            "nav[data-tab-group]"
-          );
-          const prevTabButtons = prevTabNav.querySelectorAll(".tab-button");
-          activateTab(prevAccordionItem, prevTabButtons.length - 1);
-        }
-      }
-    } else if (isSubmitButton) {
-      if (!validateFields(currentActiveTabPanel)) {
-        PNotify.error({
-          title: "Validasi Gagal",
-          text: "Mohon lengkapi semua bidang wajib di tab ini.",
-        });
-        return;
-      }
 
-      populateSummary();
-      PNotify.success({
-        title: "Formulir Selesai!",
-        text: "Semua data telah berhasil dikumpulkan dan divalidasi.",
+        if (activeTabIndex < tabButtons.length - 1) {
+          this.navigation.activateTab(currentAccordionItem, activeTabIndex + 1);
+        } else if (this.navigation.currentStep < this.navigation.items.length) {
+          this.navigation.setStep(this.navigation.currentStep + 1);
+          const newAccordionItem = this.navigation.getCurrentItem();
+          this.navigation.activateTab(newAccordionItem, 0);
+        }
+      } else if (isPreviousButton) {
+        if (activeTabIndex > 0) {
+          this.navigation.activateTab(currentAccordionItem, activeTabIndex - 1);
+        } else if (this.navigation.currentStep > 1) {
+          this.navigation.setStep(this.navigation.currentStep - 1);
+          const prevAccordionItem = this.navigation.getCurrentItem();
+          const prevTabButtons = this.navigation.getTabButtons(prevAccordionItem);
+          this.navigation.activateTab(prevAccordionItem, prevTabButtons.length - 1);
+        }
+      } else if (isSubmitButton) {
+        if (!this.validation.validateFields(currentActiveTabPanel)) {
+          this.notifyError("validationTitle", "validationText");
+          return;
+        }
+
+        this.summary.populateSummary();
+        PNotify.success({
+          title: this.locale.notify("successTitle"),
+          text: this.locale.notify("successText"),
+        });
+        const finalData = this.summary.collectFormData();
+        console.log("Data Formulir Lengkap:", finalData);
+
+        setTimeout(() => {
+          this.resetWizard();
+        }, 1000);
+      }
+    });
+  }
+
+  resetWizard()
+  {
+    this.navigation.setStep(1);
+    this.navigation.items.forEach((item) => {
+      const inputs = item.querySelectorAll("input, select, textarea");
+      inputs.forEach((input) => {
+        if (input.type === "checkbox" || input.type === "radio") {
+          input.checked = false;
+        } else if (input.tagName === "SELECT") {
+          input.value = "";
+        } else {
+          input.value = "";
+        }
+        this.validation.resetValidationState(input);
       });
-      const finalData = collectFormData();
-      console.log("Data Formulir Lengkap:", finalData);
+    });
 
-      setTimeout(() => {
-        currentStep = 1;
-        updateWizardUI();
-        accordionItems.forEach((item) => {
-          const inputs = item.querySelectorAll("input, select, textarea");
-          inputs.forEach((input) => {
-            if (input.type === "checkbox" || input.type === "radio") {
-              input.checked = false;
-            } else if (input.tagName === "SELECT") {
-              input.value = "";
-            } else {
-              input.value = "";
-            }
-            resetValidationState(input);
-          });
-        });
-
-        const firstAccordionItem = formWizard.querySelector(
-          `.accordion-item[data-step="1"]`
-        );
-        activateTab(firstAccordionItem, 0);
-      }, 1000);
+    const firstAccordionItem = this.navigation.getItem(1);
+    if (firstAccordionItem) {
+      this.navigation.activateTab(firstAccordionItem, 0);
     }
-  });
+  }
 
-  const agreeTermsCheckbox = document.getElementById("agree-terms");
-  if (agreeTermsCheckbox) {
+  bindAgreeTermsEvent()
+  {
+    const agreeTermsCheckbox = document.getElementById("agree-terms");
+    if (!agreeTermsCheckbox) return;
     agreeTermsCheckbox.addEventListener("change", () => {
-      const currentAccordionItem = formWizard.querySelector(
-        `.accordion-item[data-step="${currentStep}"]`
-      );
-      const submitButton =
-        currentAccordionItem.querySelector(".btn-submit-final");
+      const currentAccordionItem = this.navigation.getCurrentItem();
+      if (!currentAccordionItem) return;
+      const submitButton = currentAccordionItem.querySelector(".btn-submit-final");
       if (submitButton) {
         submitButton.disabled = !agreeTermsCheckbox.checked;
         if (submitButton.disabled) {
@@ -509,5 +689,33 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  updateWizardUI();
-});
+  bindLanguageEvents()
+  {
+    document.addEventListener("eaz:languagechange", (event) => {
+      const nextLang = event?.detail?.lang;
+      this.locale.setLanguage(
+        nextLang === "en"
+          ? "en"
+          : nextLang === "id"
+          ? "id"
+          : this.locale.detectLanguage()
+      );
+      this.validation.refreshMessages();
+      this.summary.refresh();
+    });
+  }
+}
+
+function initFormWizardPage()
+{
+  if (window.formWizardController) return;
+  const controller = new FormWizardController();
+  window.formWizardController = controller;
+  controller.init();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initFormWizardPage);
+} else {
+  initFormWizardPage();
+}

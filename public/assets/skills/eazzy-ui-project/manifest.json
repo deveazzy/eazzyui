@@ -1,0 +1,953 @@
+{
+  "id": "eazzy-ui-project",
+  "name": "EazZy UI Design System Reference",
+  "version": "2026-12-31.5",
+  "baseUrl": "https://ui.eaz-zy.site",
+  "canonicalReference": "https://ui.eaz-zy.site/dashboard",
+  "designer": "EazZy Studio",
+  "designSystem": {
+    "font": {
+      "family": "Inter",
+      "variable": true,
+      "weights": "100 900",
+      "css": "/css/fonts.css",
+      "file": "/assets/fonts/inter-latin-wght-normal.woff2",
+      "preload": "<link rel=\"preload\" href=\"/assets/fonts/inter-latin-wght-normal.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>"
+    },
+    "tailwind": {
+      "version": "4.1.11",
+      "globalCss": "/css/style.css?v=20261226",
+      "build": "per-page Tailwind v4 CLI with @import \"tailwindcss/theme.css\" layer(theme); @import \"tailwindcss/utilities.css\" layer(utilities); @import \"./custom.css\"; @source \"../pages/...\"; output scoped to .ez-<page>"
+    },
+    "accent": {
+      "base": "#2563eb",
+      "strong": "#1d4ed8",
+      "soft": "#eff6ff",
+      "border": "#bfdbfe",
+      "ring": "rgba(37, 99, 235, 0.2)",
+      "gradient": "linear-gradient(90deg, #60a5fa 0%, #818cf8 50%, #38bdf8 100%)"
+    },
+    "light": {
+      "surface": "#ffffff",
+      "surfaceSoft": "#f8fafc",
+      "surfaceRaised": "#f1f5f9",
+      "border": "#e2e8f0",
+      "borderStrong": "#cbd5e1",
+      "text": "#0f172a",
+      "textBody": "#334155",
+      "textSoft": "#475569",
+      "textMuted": "#64748b"
+    },
+    "dark": {
+      "bg": "#020617",
+      "surface": "#0f172a",
+      "surfaceSoft": "#0b1220",
+      "surfaceRaised": "#111c33",
+      "surfaceHover": "#172033",
+      "border": "#1e293b",
+      "borderStrong": "#334155",
+      "borderHover": "#475569",
+      "text": "#e2e8f0",
+      "textStrong": "#f8fafc",
+      "textSoft": "#cbd5e1",
+      "textMuted": "#94a3b8",
+      "textFaint": "#64748b"
+    },
+    "tones": [
+      "blue",
+      "indigo",
+      "emerald",
+      "green",
+      "sky",
+      "amber",
+      "rose",
+      "violet",
+      "slate"
+    ],
+    "radius": {
+      "hero": "rounded-[2rem]",
+      "panel": "rounded-3xl",
+      "card": "rounded-2xl",
+      "control": "rounded-xl",
+      "chip": "rounded-full"
+    },
+    "storageKeys": {
+      "theme": "eaz-theme",
+      "language": "eaz-lang"
+    },
+    "events": [
+      "eaz:themechange",
+      "eaz:languagechange"
+    ],
+    "i18nAttributes": [
+      "data-i18n",
+      "data-i18n-aria-label",
+      "data-i18n-title",
+      "data-nav-label",
+      "data-lang"
+    ],
+    "iconSystem": {
+      "library": "Lucide",
+      "umd": "/assets/vendor/lucide/umd/lucide.min.js",
+      "init": "window.lucide.createIcons()",
+      "markup": "<i data-lucide=\"icon-name\" class=\"h-4 w-4\" aria-hidden=\"true\"></i>",
+      "rule": "every decorative <i data-lucide> MUST have aria-hidden=\"true\"; init after DOMContentLoaded"
+    }
+  },
+  "baseAssets": {
+    "css": [
+      "/css/fonts.css?v=20261230",
+      "/css/style.css?v=20261226",
+      "/css/ui-header.css?v=20261230-2",
+      "/css/ui-theme.css?v=20261230-13"
+    ],
+    "font": "/assets/fonts/inter-latin-wght-normal.woff2",
+    "images": {
+      "logo": "/assets/images/logo.svg",
+      "logoPng": "/assets/images/logo.png",
+      "logo512": "/assets/images/logo-512.png",
+      "faviconSvg": "/assets/images/logo.svg",
+      "favicon32": "/assets/images/favicon-32x32.png",
+      "favicon16": "/assets/images/favicon-16x16.png",
+      "appleTouch": "/assets/images/apple-touch-icon-180x180.png",
+      "ogImage": "/assets/images/og-home.png",
+      "heroImages": [
+        "/assets/images/hero/hero-1.webp",
+        "/assets/images/hero/hero-2.webp",
+        "/assets/images/hero/hero-3.webp"
+      ]
+    },
+    "js": {
+      "nprogress": "/assets/vendor/nprogress/nprogress.js",
+      "nprogressMin": "/assets/vendor/nprogress/nprogress.min.js",
+      "lucide": "/assets/vendor/lucide/umd/lucide.min.js",
+      "global": "/js/global.js",
+      "header": "/js/header.js",
+      "themeModule": "/js/modules/theme.js",
+      "i18nModule": "/js/modules/i18n.js",
+      "contentTranslator": "/js/modules/content-translator.js",
+      "navigationData": "/js/data/navigation-data.js",
+      "translations": "/js/data/translations.js",
+      "contentTranslations": "/js/data/content-translations.js"
+    },
+    "headerFooterSource": {
+      "layout": "layout/SiteHeader.php + layout/header.php + layout/footer.php",
+      "css": "/css/ui-header.css",
+      "footer": "<footer class=\"ez-footer\"><div class=\"ez-footer__inner\">...</div></footer>"
+    }
+  },
+  "vendor": {
+    "animate": {
+      "css": [
+        "/assets/vendor/animate/animate.min.css"
+      ],
+      "classes": "animate__animated animate__<effect>"
+    },
+    "apexcharts": {
+      "js": [
+        "/assets/vendor/apexcharts/apexcharts.min.js"
+      ],
+      "global": "ApexCharts"
+    },
+    "flatpickr": {
+      "css": [
+        "/assets/vendor/flatpickr/flatpickr.min.css"
+      ],
+      "js": [
+        "/assets/vendor/flatpickr/flatpickr.min.js"
+      ],
+      "global": "flatpickr"
+    },
+    "imagesloaded": {
+      "js": [
+        "/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"
+      ],
+      "global": "imagesLoaded"
+    },
+    "jspdf": {
+      "js": [
+        "/assets/vendor/jspdf/jspdf.umd.min.js"
+      ],
+      "plugins": [
+        "/assets/vendor/jspdf/jspdf.plugin.autotable.min.js"
+      ],
+      "global": "window.jspdf.jsPDF"
+    },
+    "lucide": {
+      "js": [
+        "/assets/vendor/lucide/umd/lucide.min.js"
+      ],
+      "global": "lucide.createIcons()"
+    },
+    "luxon": {
+      "js": [
+        "/assets/vendor/luxon/luxon.min.js"
+      ],
+      "global": "luxon"
+    },
+    "masonry": {
+      "js": [
+        "/assets/vendor/masonry/masonry.pkgd.min.js"
+      ],
+      "global": "Masonry"
+    },
+    "nprogress": {
+      "js": [
+        "/assets/vendor/nprogress/nprogress.js",
+        "/assets/vendor/nprogress/nprogress.min.js"
+      ],
+      "css": [
+        "/assets/vendor/nprogress/nprogress.css"
+      ],
+      "global": "NProgress",
+      "note": "CSS NProgress juga diinline di config/asset-config.php"
+    },
+    "pickr": {
+      "js": [
+        "/assets/vendor/pickr/pickr.min.js",
+        "/assets/vendor/pickr/js/pickr.min.js"
+      ],
+      "css": [
+        "/assets/vendor/pickr/css/classic.min.css"
+      ],
+      "global": "Pickr"
+    },
+    "pnotify": {
+      "js": [
+        "/assets/vendor/pnotify/PNotify.js",
+        "/assets/vendor/pnotify/PNotifyButtons.js"
+      ],
+      "css": [
+        "/assets/vendor/pnotify/PNotifyBrightTheme.css"
+      ],
+      "global": "PNotify",
+      "note": "halaman alerts-and-notifications mengimpor sebagai ESM"
+    },
+    "qr-code-styling": {
+      "js": [
+        "/assets/vendor/qrcode/qr-code-styling.js"
+      ],
+      "global": "QRCodeStyling"
+    },
+    "splide": {
+      "css": [
+        "/assets/vendor/splide/splide.min.css"
+      ],
+      "js": [
+        "/assets/vendor/splide/splide.min.js"
+      ],
+      "global": "Splide"
+    },
+    "tabulator": {
+      "css": [
+        "/assets/vendor/tabulator/tabulator.min.css"
+      ],
+      "js": [
+        "/assets/vendor/tabulator/tabulator.min.js"
+      ],
+      "global": "Tabulator"
+    },
+    "tinymce": {
+      "js": [
+        "/assets/vendor/tinymce/tinymce.min.js",
+        "/assets/vendor/tinymce/js/tinymce/tinymce.min.js"
+      ],
+      "lang": "/assets/vendor/tinymce/langs/id.js",
+      "global": "tinymce",
+      "note": "butuh folder plugins/, themes/, models/, icons/, skins/ di /assets/vendor/tinymce/"
+    },
+    "tom-select": {
+      "js": [
+        "/assets/vendor/tom/js/tom-select.complete.min.js",
+        "/assets/vendor/tom/dist/js/tom-select.complete.min.js"
+      ],
+      "global": "TomSelect"
+    },
+    "xlsx": {
+      "js": [
+        "/assets/vendor/xlxs/xlsx.min.js"
+      ],
+      "global": "XLSX",
+      "note": "nama folder memang xlxs"
+    }
+  },
+  "pages": [
+    {
+      "page": "401",
+      "route": "/401",
+      "source": "pages/content/error-page/401.php",
+      "rootClass": "ez-401",
+      "heroClass": "ez-401-hero",
+      "css": [
+        "/css/ui-401.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/401.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "403",
+      "route": "/403",
+      "source": "pages/content/error-page/403.php",
+      "rootClass": "",
+      "heroClass": "",
+      "css": [
+        "/css/ui-403.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/403.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "500",
+      "route": "/500",
+      "source": "pages/content/error-page/500.php",
+      "rootClass": "",
+      "heroClass": "",
+      "css": [
+        "/css/ui-500.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/500.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "503",
+      "route": "/503",
+      "source": "pages/content/error-page/503.php",
+      "rootClass": "",
+      "heroClass": "",
+      "css": [
+        "/css/ui-503.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/503.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "404",
+      "route": "/404",
+      "source": "pages/content/error-page/404.php",
+      "rootClass": "",
+      "heroClass": "",
+      "css": [
+        "/css/ui-404.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/404.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "home",
+      "route": "/",
+      "source": "pages/content/basic-page/home.php",
+      "rootClass": "ez-home",
+      "heroClass": "",
+      "css": [
+        "/css/ui-v2.css?v=20261230-4"
+      ],
+      "js": "/js/basic-js/home.js",
+      "extraJs": [
+        "/js/sponsors.js"
+      ],
+      "vendors": [
+        "splide/splide.min.js"
+      ]
+    },
+    {
+      "page": "about",
+      "route": "/about",
+      "source": "pages/content/basic-page/about.php",
+      "rootClass": "ez-about",
+      "heroClass": "ez-about-hero",
+      "css": [
+        "/css/ui-about.css?v=20261230-1",
+        "/css/ui-header.css?v=20261230-2",
+        "/css/ui-theme.css?v=20261230-13"
+      ],
+      "js": "/js/basic-js/about.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "atoms",
+      "route": "/atoms",
+      "source": "pages/content/basic-page/atoms.php",
+      "rootClass": "ez-atoms",
+      "heroClass": "ez-atoms-hero",
+      "css": [
+        "/css/ui-atoms.css?v=20261230-2"
+      ],
+      "js": "/js/basic-js/atoms.js",
+      "extraJs": [],
+      "vendors": [
+        "flatpickr/flatpickr.min.js"
+      ]
+    },
+    {
+      "page": "icons",
+      "route": "/icons",
+      "source": "pages/content/vendor-page/icons.php",
+      "rootClass": "ez-icons",
+      "heroClass": "ez-ic-hero",
+      "css": [
+        "/css/ui-icons.css?v=20261230-3"
+      ],
+      "js": "/js/basic-js/icons.js",
+      "extraJs": [],
+      "vendors": [
+        "lucide/umd/lucide.min.js"
+      ]
+    },
+    {
+      "page": "typography",
+      "route": "/typography",
+      "source": "pages/content/basic-page/typography.php",
+      "rootClass": "ez-typography",
+      "heroClass": "ez-typo-hero",
+      "css": [
+        "/css/ui-typography.css?v=20261230-4"
+      ],
+      "js": "/js/basic-js/typography.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "tabs",
+      "route": "/tabs",
+      "source": "pages/content/basic-page/tabs.php",
+      "rootClass": "ez-tabs",
+      "heroClass": "ez-tabs-hero",
+      "css": [
+        "/css/ui-tabs.css?v=20261230-3"
+      ],
+      "js": "/js/basic-js/tabs.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "dashboard",
+      "route": "/dashboard",
+      "source": "pages/content/basic-page/dashboard.php",
+      "rootClass": "ez-dashboard",
+      "heroClass": "ez-db-hero",
+      "css": [
+        "/css/ui-dashboard.css?v=20261231-1"
+      ],
+      "js": "/js/basic-js/dashboard.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "buttons",
+      "route": "/buttons",
+      "source": "pages/content/basic-page/buttons.php",
+      "rootClass": "ez-buttons",
+      "heroClass": "ez-btn-hero",
+      "css": [
+        "/css/ui-buttons.css?v=20261230-9"
+      ],
+      "js": "/js/basic-js/buttons.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "alerts-and-notifications",
+      "route": "/alerts-and-notifications",
+      "source": "pages/content/basic-page/alerts-and-notifications.php",
+      "rootClass": "ez-alerts-and-notifications",
+      "heroClass": "ez-alerts-hero",
+      "css": [
+        "/css/ui-alerts.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/alerts-and-notifications.js",
+      "extraJs": [],
+      "vendors": [
+        "pnotify/PNotify.js"
+      ]
+    },
+    {
+      "page": "tailwind-css",
+      "route": "/tailwind-css",
+      "source": "pages/content/basic-page/tailwind-css.php",
+      "rootClass": "ez-tailwind",
+      "heroClass": "ez-tw-hero",
+      "css": [
+        "/css/ui-tailwind.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/tailwind-css.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "flatpickr",
+      "route": "/flatpickr",
+      "source": "pages/content/vendor-page/flatpickr.php",
+      "rootClass": "ez-flatpickr",
+      "heroClass": "ez-flatpickr-hero",
+      "css": [
+        "/css/ui-flatpickr.css?v=20261230-4"
+      ],
+      "js": "/js/basic-js/flatpickr.js",
+      "extraJs": [],
+      "vendors": [
+        "flatpickr/flatpickr.min.css",
+        "flatpickr/flatpickr.min.js"
+      ]
+    },
+    {
+      "page": "apexcharts",
+      "route": "/apexcharts",
+      "source": "pages/content/vendor-page/apexcharts.php",
+      "rootClass": "ez-apexcharts",
+      "heroClass": "ez-apexcharts-hero",
+      "css": [
+        "/css/ui-apexcharts.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/apexcharts.js",
+      "extraJs": [],
+      "vendors": [
+        "apexcharts/apexcharts.min.js"
+      ]
+    },
+    {
+      "page": "animate-style",
+      "route": "/animate-style",
+      "source": "pages/content/vendor-page/animate-style.php",
+      "rootClass": "ez-animate",
+      "heroClass": "ez-an-hero",
+      "css": [
+        "/css/ui-animate-style.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/animate-style.js",
+      "extraJs": [],
+      "vendors": [
+        "animate/animate.min.css"
+      ]
+    },
+    {
+      "page": "tabulator",
+      "route": "/tabulator",
+      "source": "pages/content/vendor-page/tabulator.php",
+      "rootClass": "ez-tabulator",
+      "heroClass": "ez-tabulator-hero",
+      "css": [
+        "/css/ui-tabulator.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/tabulator.js",
+      "extraJs": [],
+      "vendors": [
+        "luxon/luxon.min.js",
+        "tabulator/tabulator.min.js"
+      ]
+    },
+    {
+      "page": "splide",
+      "route": "/splide",
+      "source": "pages/content/vendor-page/splide.php",
+      "rootClass": "ez-splide",
+      "heroClass": "ez-splide-hero",
+      "css": [
+        "/css/ui-splide.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/splide.js",
+      "extraJs": [],
+      "vendors": [
+        "splide/splide.min.css",
+        "splide/splide.min.js"
+      ]
+    },
+    {
+      "page": "redis-test",
+      "route": "/redis-test",
+      "source": "pages/content/basic-page/redis-test.php",
+      "rootClass": "ez-redis-test",
+      "heroClass": "",
+      "css": [],
+      "js": "/js/basic-js/redis-test.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "modal-form",
+      "route": "/modal-form",
+      "source": "pages/content/basic-page/modal-form.php",
+      "rootClass": "ez-modal",
+      "heroClass": "ez-modal-hero",
+      "css": [
+        "/css/ui-modal.css?v=20261230-5"
+      ],
+      "js": "/js/basic-js/modal-form.js",
+      "extraJs": [],
+      "vendors": [
+        "splide/splide.min.js"
+      ]
+    },
+    {
+      "page": "blank-content",
+      "route": "/blank-content",
+      "source": "",
+      "rootClass": "",
+      "heroClass": "",
+      "css": [],
+      "js": "/js/basic-js/blank-content.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "nprogress",
+      "route": "/nprogress",
+      "source": "pages/content/vendor-page/nprogress.php",
+      "rootClass": "ez-nprogress",
+      "heroClass": "ez-np-hero",
+      "css": [
+        "/css/ui-nprogress.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/nprogress.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "grid",
+      "route": "/grid",
+      "source": "pages/content/basic-page/grid.php",
+      "rootClass": "ez-grid",
+      "heroClass": "ez-grid-hero",
+      "css": [
+        "/css/ui-grid.css?v=20261230-2"
+      ],
+      "js": "/js/basic-js/grid.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "example-table",
+      "route": "/example-table",
+      "source": "pages/content/basic-page/example-table.php",
+      "rootClass": "flex-1",
+      "heroClass": "",
+      "css": [],
+      "js": "/js/basic-js/example-table.js",
+      "extraJs": [],
+      "vendors": [
+        "jspdf/jspdf.plugin.autotable.min.js",
+        "jspdf/jspdf.umd.min.js",
+        "luxon/luxon.min.js",
+        "xlxs/xlsx.min.js"
+      ]
+    },
+    {
+      "page": "advanced-table",
+      "route": "/advanced-table",
+      "source": "pages/content/advanced-page/advanced-table.php",
+      "rootClass": "ez-advanced-table",
+      "heroClass": "ez-at-hero",
+      "css": [
+        "/css/ui-advanced-table.css?v=20261231-1"
+      ],
+      "js": "/js/advanced-js/advanced-table.js",
+      "extraJs": [],
+      "vendors": [
+        "jspdf/jspdf.plugin.autotable.min.js",
+        "jspdf/jspdf.umd.min.js",
+        "luxon/luxon.min.js",
+        "xlxs/xlsx.min.js"
+      ]
+    },
+    {
+      "page": "xlsx",
+      "route": "/xlsx",
+      "source": "pages/content/vendor-page/xlsx.php",
+      "rootClass": "ez-xlsx",
+      "heroClass": "ez-xlsx-hero",
+      "css": [
+        "/css/ui-xlsx.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/xlsx.js",
+      "extraJs": [],
+      "vendors": [
+        "xlxs/xlsx.min.js"
+      ]
+    },
+    {
+      "page": "luxon",
+      "route": "/luxon",
+      "source": "pages/content/vendor-page/luxon.php",
+      "rootClass": "ez-luxon",
+      "heroClass": "ez-luxon-hero",
+      "css": [
+        "/css/ui-luxon.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/luxon.js",
+      "extraJs": [],
+      "vendors": [
+        "luxon/luxon.min.js"
+      ]
+    },
+    {
+      "page": "jspdf",
+      "route": "/jspdf",
+      "source": "pages/content/vendor-page/jspdf.php",
+      "rootClass": "ez-jspdf",
+      "heroClass": "ez-jspdf-hero",
+      "css": [
+        "/css/ui-jspdf.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/jspdf.js",
+      "extraJs": [],
+      "vendors": [
+        "jspdf/jspdf.umd.min.js"
+      ]
+    },
+    {
+      "page": "qr-code-styling",
+      "route": "/qr-code-styling",
+      "source": "pages/content/vendor-page/qr-code-styling.php",
+      "rootClass": "ez-qr-code-styling",
+      "heroClass": "ez-qr-hero",
+      "css": [
+        "/css/ui-qr-code-styling.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/qr-code-styling.js",
+      "extraJs": [],
+      "vendors": [
+        "qrcode/qr-code-styling.js"
+      ]
+    },
+    {
+      "page": "pickr",
+      "route": "/pickr",
+      "source": "pages/content/vendor-page/pickr.php",
+      "rootClass": "ez-pickr",
+      "heroClass": "ez-pk-hero",
+      "css": [
+        "/css/ui-pickr.css?v=20261230-3"
+      ],
+      "js": "/js/basic-js/pickr.js",
+      "extraJs": [],
+      "vendors": [
+        "pickr/css/classic.min.css",
+        "pickr/pickr.min.js"
+      ]
+    },
+    {
+      "page": "login",
+      "route": "/login",
+      "source": "pages/content/advanced-page/login.php",
+      "rootClass": "ez-login",
+      "heroClass": "ez-lg-hero",
+      "css": [
+        "/css/ui-login.css?v=20261231-2"
+      ],
+      "js": "/js/advanced-js/login.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "form-wizard",
+      "route": "/form-wizard",
+      "source": "pages/content/advanced-page/form-wizard.php",
+      "rootClass": "ez-form-wizard",
+      "heroClass": "ez-fw-hero",
+      "css": [
+        "/css/ui-form-wizard.css?v=20261231-2"
+      ],
+      "js": "/js/advanced-js/form-wizard.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "accordions",
+      "route": "/accordions",
+      "source": "pages/content/basic-page/accordions.php",
+      "rootClass": "ez-accordions",
+      "heroClass": "ez-accordions-hero",
+      "css": [
+        "/css/ui-accordions.css?v=20261230-3"
+      ],
+      "js": "/js/basic-js/accordions.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "sponsors",
+      "route": "/sponsors",
+      "source": "pages/content/sponsors-page/sponsors.php",
+      "rootClass": "ez-sponsors",
+      "heroClass": "ez-sponsors-hero",
+      "css": [
+        "/css/ui-sponsors.css?v=20261230-4"
+      ],
+      "js": "/js/basic-js/sponsors.js",
+      "extraJs": [
+        "/js/sponsors.js"
+      ],
+      "vendors": [
+        "splide/splide.min.js"
+      ]
+    },
+    {
+      "page": "tinymce",
+      "route": "/tinymce",
+      "source": "pages/content/vendor-page/tinymce.php",
+      "rootClass": "ez-tinymce",
+      "heroClass": "ez-tm-hero",
+      "css": [
+        "/css/ui-tinymce.css?v=20261230-3"
+      ],
+      "js": "/js/basic-js/tinymce.js",
+      "extraJs": [],
+      "vendors": [
+        "tinymce/langs/id.js",
+        "tinymce/tinymce.min.js"
+      ]
+    },
+    {
+      "page": "timeline",
+      "route": "/timeline",
+      "source": "pages/content/basic-page/timeline.php",
+      "rootClass": "ez-timeline",
+      "heroClass": "ez-tl-hero",
+      "css": [
+        "/css/ui-timeline.css?v=20261230-2"
+      ],
+      "js": "/js/basic-js/timeline.js",
+      "extraJs": [],
+      "vendors": []
+    },
+    {
+      "page": "gallery",
+      "route": "/gallery",
+      "source": "pages/content/advanced-page/gallery.php",
+      "rootClass": "ez-gallery",
+      "heroClass": "ez-gl-hero",
+      "css": [
+        "/css/ui-gallery.css?v=20261231-3"
+      ],
+      "js": "/js/advanced-js/gallery.js",
+      "extraJs": [],
+      "vendors": [
+        "imagesloaded/imagesloaded.pkgd.min.js",
+        "masonry/masonry.pkgd.min.js",
+        "splide/splide.min.js"
+      ]
+    },
+    {
+      "page": "masonry",
+      "route": "/masonry",
+      "source": "pages/content/vendor-page/masonry.php",
+      "rootClass": "ez-masonry",
+      "heroClass": "ez-ms-hero",
+      "css": [
+        "/css/ui-masonry.css?v=20261230-4"
+      ],
+      "js": "/js/basic-js/masonry.js",
+      "extraJs": [],
+      "vendors": [
+        "masonry/masonry.pkgd.min.js"
+      ]
+    },
+    {
+      "page": "imagesloaded",
+      "route": "/imagesloaded",
+      "source": "pages/content/vendor-page/imagesloaded.php",
+      "rootClass": "ez-imagesloaded",
+      "heroClass": "ez-il-hero",
+      "css": [
+        "/css/ui-imagesloaded.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/imagesloaded.js",
+      "extraJs": [],
+      "vendors": [
+        "imagesloaded/imagesloaded.pkgd.min.js"
+      ]
+    },
+    {
+      "page": "hero-sections",
+      "route": "/hero-sections",
+      "source": "pages/content/basic-page/hero-sections.php",
+      "rootClass": "ez-hero",
+      "heroClass": "ez-hero-hero",
+      "css": [
+        "/css/ui-hero.css?v=20261230-4"
+      ],
+      "js": "/js/basic-js/hero-sections.js",
+      "extraJs": [],
+      "vendors": [
+        "imagesloaded/imagesloaded.pkgd.min.js",
+        "splide/splide.min.js"
+      ]
+    },
+    {
+      "page": "tom-select",
+      "route": "/tom-select",
+      "source": "pages/content/vendor-page/tom-select.php",
+      "rootClass": "ez-tom-select",
+      "heroClass": "",
+      "css": [
+        "/css/ui-tom-select.css?v=20261230-1"
+      ],
+      "js": "/js/basic-js/tom-select.js",
+      "extraJs": [],
+      "vendors": [
+        "tom/js/tom-select.complete.min.js"
+      ]
+    },
+    {
+      "page": "profile",
+      "route": "/profile",
+      "source": "pages/content/advanced-page/profile.php",
+      "rootClass": "ez-profile",
+      "heroClass": "ez-pf-hero",
+      "css": [
+        "/css/ui-profile.css?v=20261230-1"
+      ],
+      "js": "/js/advanced-js/profile.js",
+      "extraJs": [],
+      "vendors": [
+        "imagesloaded/imagesloaded.pkgd.min.js",
+        "masonry/masonry.pkgd.min.js",
+        "splide/splide.min.js",
+        "tinymce/tinymce.min.js"
+      ]
+    }
+  ],
+  "references": [
+    "PANDUAN-PEMULA.md",
+    "references/design-system.md",
+    "references/components.md",
+    "references/assets-manifest.md",
+    "references/pages-index.md",
+    "references/page-structures.md",
+    "references/new-project.md",
+    "references/project-map.md",
+    "references/workflows.md",
+    "references/verification.md"
+  ],
+  "templates": [
+    "templates/page-starter.php",
+    "templates/index-skeleton.php",
+    "templates/input.css",
+    "templates/custom.css",
+    "templates/app.js",
+    "templates/pages/dashboard.php",
+    "templates/pages/profile.php",
+    "templates/pages/table.php",
+    "templates/pages/form-login.php",
+    "templates/pages/README.md",
+    "templates/layout/SiteHeader.php",
+    "templates/layout/header.php",
+    "templates/layout/footer.php",
+    "templates/layout/sidebar-left.php",
+    "templates/layout/README.md"
+  ],
+  "scripts": [
+    "scripts/scope-css.py",
+    "scripts/pull-assets.sh",
+    "scripts/pull-page.sh"
+  ],
+  "examples": [
+    "examples/index.html",
+    "examples/starter.css"
+  ]
+}

@@ -1,0 +1,133 @@
+.ez-error-page {
+  flex: 1 1 0%;
+  min-width: 0;
+  background-color: #f8fafc;
+}
+
+.ez-error-page .hidden,
+.ez-error-page [hidden] {
+  display: none !important;
+}
+
+.ez-error-grid {
+  background-image:
+    linear-gradient(to right, #1e293b 1px, transparent 1px),
+    linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+}
+
+.ez-error-glow {
+  background: radial-gradient(circle at center, currentColor, transparent 68%);
+  opacity: 0.38;
+  filter: blur(12px);
+}
+
+.ez-error-gradient-text {
+  background-image: linear-gradient(
+    90deg,
+    #f8fafc 0%,
+    currentColor 42%,
+    color-mix(in srgb, currentColor 70%, #ffffff) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ez-error-page button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.ez-error-page a:focus-visible,
+.ez-error-page button:focus-visible,
+.ez-error-page input:focus-visible {
+  outline: 2px solid #94a3b8;
+  outline-offset: 3px;
+}
+
+.ez-error-copy-btn.is-copied {
+  border-color: #10b981;
+  background-color: #059669;
+  color: #ffffff;
+}
+
+.ez-error-back-btn:disabled,
+.ez-error-copy-btn:disabled,
+.ez-error-reload-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ez-error-reload-btn[aria-busy="true"] svg {
+  animation: ez-error-spin 0.9s linear infinite;
+}
+
+.ez-error-toast-region {
+  position: fixed;
+  top: 5.5rem;
+  right: 1rem;
+  z-index: 1300;
+  display: flex;
+  width: min(22rem, calc(100vw - 2rem));
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.ez-error-toast {
+  margin: 0;
+  border-left: 4px solid #64748b;
+  border-radius: 0.875rem;
+  background-color: #0f172a;
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #f8fafc;
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.55);
+  pointer-events: auto;
+  animation: ez-error-toast-in 0.25s ease-out;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ez-error-toast.is-success {
+  border-left-color: #10b981;
+}
+
+.ez-error-toast.is-error {
+  border-left-color: #ef4444;
+}
+
+.ez-error-toast.is-leaving {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+@keyframes ez-error-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ez-error-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ez-error-page *,
+  .ez-error-page *::before,
+  .ez-error-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

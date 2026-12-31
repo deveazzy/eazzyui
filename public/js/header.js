@@ -1,414 +1,552 @@
-/*
- * @author    [EazZy Project]
- * @copyright Copyright (c) [2025] [EazZy Project]
- * @license   https://opensource.org/licenses/MIT MIT License
- */
+import { globalNavigationData } from "./data/navigation-data.js?v=20261231-1";
+import { translations } from "./data/translations.js?v=20261231-1";
+import { I18n } from "./modules/i18n.js?v=20261231-06";
+import { ThemeManager } from "./modules/theme.js?v=20261230-1";
 
-// import { createIcons, icons } from "/assets/vendor/lucide/lucide.js";
-import { globalNavigationData } from "./data/navigation-data.js";
+class HeaderNavigation {
+  constructor({ header, desktopContainer, megaMenu, mobileMenu, menuButton, data, i18n }) {
+    this.header = header;
+    this.desktopContainer = desktopContainer;
+    this.megaMenu = megaMenu;
+    this.mobileMenu = mobileMenu;
+    this.menuButton = menuButton;
+    this.data = data;
+    this.i18n = i18n;
+    this.componentsTrigger = null;
+    this.categoryControls = [];
+    this.megaPanels = [];
+    this.megaHideTimer = null;
+    this.menuOpenedByHover = false;
+  }
 
-let componentsTriggerLink = null;
+  init() {
+    if (!this.header) return this;
 
-document.addEventListener("DOMContentLoaded", () => {
-  const header = document.querySelector("header");
-  const sentinel = document.getElementById("header-sentinel");
-  const desktopNavContainer = document.getElementById("desktop-nav-container");
-  const megaMenu = document.getElementById("mega-menu");
-  const megaMenuCategories = document.getElementById("mega-menu-category-list");
-  const megaMenuContentPanel = document.getElementById(
-    "mega-menu-content-panel"
-  );
-  const mobileMenu = document.getElementById("mobile-menu");
-  const mobileNavContainer = document.getElementById("mobile-nav-container");
-  const menuBtn = document.getElementById("menu-btn");
+    this.renderDesktop();
+    this.renderMegaMenu();
+    this.renderMobile();
+    this.bindMegaMenu();
+    this.bindMobileMenu();
+    this.bindGlobalEvents();
+    this.syncMenuButtonLabel();
+    return this;
+  }
 
-  const createNavLink = (item, isMobile = false, level = 0) => {
-    const link = document.createElement("a");
-    let href = "";
+  normalizePath(pathname) {
+    const trimmed = pathname.replace(/\/+$/, "");
+    return trimmed || "/";
+  }
 
-    if (item.page === "home") {
-      href = "/";
-    } else if (item.page) {
+  buildHref(item) {
+    if (item.disabled) return "#";
+    if (item.page === "home") return "/";
+
+    let href = "#";
+    if (item.page) {
       href = item.layout ? `/${item.page}/${item.layout}` : `/${item.page}`;
-    } else {
-      href = "#";
     }
-
-    if (item.hash) {
+    if (item.page && item.hash) {
       href += item.hash;
     }
+    return href;
+  }
 
-    link.href = item.disabled ? "#" : href;
+  isActiveHref(href) {
+    if (!href || href === "#") return false;
+    const target = new URL(href, window.location.origin);
+    const samePath =
+      this.normalizePath(target.pathname) === this.normalizePath(window.location.pathname);
+    if (!samePath) return false;
+    if (target.hash) return target.hash === window.location.hash;
+    return true;
+  }
 
-    let textSizeClass = "";
-    if (isMobile) {
-      if (level === 0) {
-        textSizeClass = "text-lg text-gray-800";
-      } else if (level === 1) {
-        textSizeClass = "text-md text-gray-600";
-      } else {
-        textSizeClass = "text-sm text-gray-500";
+  collectionHasPath(items, pathname) {
+    return items.some((item) => {
+      if (item.page) {
+        const href = this.buildHref(item);
+        if (href !== "#") {
+          const targetPath = this.normalizePath(new URL(href, window.location.origin).pathname);
+          if (targetPath === pathname) return true;
+        }
       }
-      link.className = `mobile-link ${textSizeClass} block hover:text-blue-600 w-full p-2 rounded-md ${
-        item.disabled ? "opacity-50 cursor-not-allowed" : ""
-      }`;
+      return item.children ? this.collectionHasPath(item.children, pathname) : false;
+    });
+  }
+
+  setActiveState(element, active) {
+    element.classList.toggle("is-active", active);
+    if (active) {
+      element.setAttribute("aria-current", "page");
     } else {
-      textSizeClass = "text-gray-600";
-      link.className = `${textSizeClass} hover:text-blue-600 w-full p-2 rounded-md ${
-        item.disabled ? "opacity-50 cursor-not-allowed" : ""
-      }`;
+      element.removeAttribute("aria-current");
     }
+  }
 
-    link.textContent = item.label;
+  setDisabledState(element, disabled) {
+    if (!disabled) return;
+    element.classList.add("is-disabled");
+    element.setAttribute("aria-disabled", "true");
+    element.addEventListener("click", (event) => event.preventDefault());
+  }
 
-    if (item.disabled) {
-      link.addEventListener("click", (e) => e.preventDefault());
-    }
+  createLabelSpan(label, attributes = {}) {
+    const span = document.createElement("span");
+    span.dataset.navLabel = label;
+    span.textContent = this.i18n.label(label);
+    Object.entries(attributes).forEach(([name, value]) => span.setAttribute(name, value));
+    return span;
+  }
+
+  createIcon(name, className) {
+    const icon = document.createElement("i");
+    icon.dataset.lucide = name;
+    icon.className = className;
+    icon.setAttribute("aria-hidden", "true");
+    return icon;
+  }
+
+  renderDesktop() {
+    if (!this.desktopContainer) return;
+    this.desktopContainer.innerHTML = "";
+
+    this.data.forEach((item) => {
+      if (item.id === "components" && item.children) {
+        this.desktopContainer.appendChild(this.createComponentsTrigger(item));
+        return;
+      }
+      this.desktopContainer.appendChild(this.createDesktopLink(item));
+    });
+  }
+
+  createDesktopLink(item) {
+    const link = document.createElement("a");
+    link.href = this.buildHref(item);
+    link.className = "ez-header__link";
+    link.dataset.navLabel = item.label;
+    link.textContent = this.i18n.label(item.label);
+    this.setActiveState(link, this.isActiveHref(link.href));
+    this.setDisabledState(link, Boolean(item.disabled));
     return link;
-  };
+  }
 
-  const renderDesktopNav = () => {
-    if (!desktopNavContainer) return;
+  createComponentsTrigger(item) {
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "ez-header__link header-components-menu";
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-controls", "mega-menu");
+    trigger.appendChild(this.createLabelSpan(item.label));
+    trigger.appendChild(this.createIcon("chevron-down", "ez-header__icon ez-header__caret"));
 
-    desktopNavContainer.innerHTML = "";
+    const path = this.normalizePath(window.location.pathname);
+    this.setActiveState(trigger, this.collectionHasPath(item.children || [], path));
+    this.componentsTrigger = trigger;
+    return trigger;
+  }
 
-    globalNavigationData.forEach((item) => {
-      if (item.id === "components") {
-        const triggerLink = document.createElement("a");
-        triggerLink.href = "#";
-        triggerLink.className =
-          "flex items-center gap-1 text-gray-600 hover:text-blue-600 header-components-menu";
-        triggerLink.innerHTML = `<span>${item.label}</span><i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300"></i>`;
+  groupItems(items) {
+    return items.reduce((groups, item) => {
+      const groupName = item.group || "Lain-lain";
+      if (!groups[groupName]) groups[groupName] = [];
+      groups[groupName].push(item);
+      return groups;
+    }, {});
+  }
 
-        desktopNavContainer.appendChild(triggerLink);
-        componentsTriggerLink = triggerLink;
+  renderMegaMenu() {
+    if (!this.megaMenu) return;
+    const categoryList = document.getElementById("mega-menu-category-list");
+    const contentPanel = document.getElementById("mega-menu-content-panel");
+    if (!categoryList || !contentPanel) return;
+
+    const components = this.data.find((item) => item.id === "components");
+    const categories = components?.children || [];
+    categoryList.innerHTML = "";
+    contentPanel.innerHTML = "";
+    this.categoryControls = [];
+    this.megaPanels = [];
+
+    categories.forEach((category) => {
+      const listItem = document.createElement("li");
+      const control = this.createCategoryControl(category);
+      listItem.appendChild(control);
+      categoryList.appendChild(listItem);
+      this.categoryControls.push(control);
+
+      const panel = document.createElement("div");
+      panel.id = `${category.id}-content`;
+      panel.className = "ez-header__mega-panel-content";
+      panel.dataset.menuPanel = category.id;
+      this.fillMegaPanel(panel, category);
+      contentPanel.appendChild(panel);
+      this.megaPanels.push(panel);
+    });
+
+    if (categories.length) {
+      const activeCategory = this.findActiveCategory(categories);
+      this.setActiveCategory(activeCategory);
+    }
+  }
+
+  createCategoryControl(category) {
+    const href = this.buildHref(category);
+    const control = href === "#" ? document.createElement("button") : document.createElement("a");
+    if (control.tagName === "BUTTON") {
+      control.type = "button";
+    } else {
+      control.href = href;
+    }
+    control.className = "ez-header__mega-cat";
+    control.dataset.menuTarget = category.id;
+    control.setAttribute("aria-controls", `${category.id}-content`);
+    control.appendChild(this.createLabelSpan(category.label));
+    control.appendChild(this.createIcon("arrow-right", "ez-header__icon"));
+    return control;
+  }
+
+  fillMegaPanel(panel, category) {
+    if (!category.children) {
+      const empty = document.createElement("p");
+      empty.className = "ez-header__mega-empty";
+      empty.appendChild(this.createLabelSpan(category.label));
+      panel.appendChild(empty);
+      return;
+    }
+
+    const grouped = this.groupItems(category.children);
+    Object.entries(grouped).forEach(([groupName, items]) => {
+      const column = document.createElement("div");
+      column.className = "ez-header__mega-column";
+
+      const heading = document.createElement("p");
+      heading.className = "ez-header__mega-group";
+      heading.dataset.navLabel = groupName;
+      heading.textContent = this.i18n.label(groupName);
+      column.appendChild(heading);
+
+      const links = document.createElement("div");
+      links.className = "ez-header__mega-links";
+      items.forEach((item) => links.appendChild(this.createMegaLink(item)));
+      column.appendChild(links);
+      panel.appendChild(column);
+    });
+  }
+
+  createMegaLink(item) {
+    const link = document.createElement("a");
+    link.href = this.buildHref(item);
+    link.className = "ez-header__mega-link";
+    link.appendChild(this.createLabelSpan(item.label));
+    this.setActiveState(link, this.isActiveHref(link.href));
+    this.setDisabledState(link, Boolean(item.disabled));
+    return link;
+  }
+
+  findActiveCategory(categories) {
+    const path = this.normalizePath(window.location.pathname);
+    const active = categories.find(
+      (category) => category.children && this.collectionHasPath(category.children, path)
+    );
+    return (active || categories[0])?.id;
+  }
+
+  setActiveCategory(categoryId) {
+    this.categoryControls.forEach((control) => {
+      const active = control.dataset.menuTarget === categoryId;
+      control.classList.toggle("is-active", active);
+      control.setAttribute("aria-current", active ? "true" : "false");
+    });
+    this.megaPanels.forEach((panel) => {
+      panel.classList.toggle("is-active", panel.dataset.menuPanel === categoryId);
+    });
+  }
+
+  openMegaMenu() {
+    if (!this.megaMenu || !this.componentsTrigger) return;
+    clearTimeout(this.megaHideTimer);
+    this.closeMobileMenu();
+    this.megaMenu.classList.add("is-open");
+    this.megaMenu.setAttribute("aria-hidden", "false");
+    this.componentsTrigger.setAttribute("aria-expanded", "true");
+    this.componentsTrigger.classList.add("is-expanded");
+    this.header.classList.add("is-mega-open");
+  }
+
+  closeMegaMenu({ immediate = false, restoreFocus = false } = {}) {
+    if (!this.megaMenu || !this.componentsTrigger) return;
+    clearTimeout(this.megaHideTimer);
+    const close = () => {
+      this.megaMenu.classList.remove("is-open");
+      this.megaMenu.setAttribute("aria-hidden", "true");
+      this.componentsTrigger.setAttribute("aria-expanded", "false");
+      this.componentsTrigger.classList.remove("is-expanded");
+      this.header.classList.remove("is-mega-open");
+    };
+    if (immediate) {
+      close();
+    } else {
+      this.megaHideTimer = setTimeout(close, 140);
+    }
+    if (restoreFocus) this.componentsTrigger.focus();
+  }
+
+  bindMegaMenu() {
+    if (!this.megaMenu || !this.componentsTrigger) return;
+    const trigger = this.componentsTrigger;
+
+    trigger.addEventListener("mouseenter", () => {
+      this.menuOpenedByHover = true;
+      this.openMegaMenu();
+    });
+    trigger.addEventListener("mouseleave", () => this.closeMegaMenu());
+    trigger.addEventListener("click", () => {
+      if (this.menuOpenedByHover) {
+        this.menuOpenedByHover = false;
+        this.openMegaMenu();
+        return;
+      }
+      const isOpen = this.megaMenu.classList.contains("is-open");
+      if (isOpen) {
+        this.closeMegaMenu({ immediate: true });
       } else {
-        desktopNavContainer.appendChild(createNavLink(item));
+        this.openMegaMenu();
       }
     });
-  };
 
-  const renderMegaMenu = () => {
-    if (!megaMenuCategories || !megaMenuContentPanel) return;
+    this.megaMenu.addEventListener("mouseenter", () => clearTimeout(this.megaHideTimer));
+    this.megaMenu.addEventListener("mouseleave", () => this.closeMegaMenu());
 
-    megaMenuCategories.innerHTML =
-      '<h3 class="font-bold text-gray-800 mb-4">Kategori</h3><ul id="mega-menu-category-list-ul" class="space-y-2"></ul>';
-    megaMenuContentPanel.innerHTML = "";
-
-    const categoryListUl = document.getElementById(
-      "mega-menu-category-list-ul"
-    );
-    if (!categoryListUl) return;
-
-    const componentsItem = globalNavigationData.find(
-      (item) => item.id === "components"
-    );
-    if (componentsItem && componentsItem.children) {
-      componentsItem.children.forEach((category, index) => {
-        const li = document.createElement("li");
-        const link = document.createElement("a");
-
-        let href = "";
-        if (category.page === "home") {
-          href = "/";
-        } else if (category.page) {
-          href = category.layout
-            ? `/${category.page}/${category.layout}`
-            : `/${category.page}`;
+    this.categoryControls.forEach((control) => {
+      const activate = () => this.setActiveCategory(control.dataset.menuTarget);
+      control.addEventListener("mouseenter", activate);
+      control.addEventListener("focus", activate);
+      control.addEventListener("click", () => {
+        activate();
+        if (control.tagName === "BUTTON") {
+          this.componentsTrigger.focus();
         } else {
-          href = "#";
+          this.closeMegaMenu({ immediate: true });
         }
-        if (category.hash) {
-          href += category.hash;
+      });
+    });
+
+    this.megaMenu.querySelectorAll(".ez-header__mega-link").forEach((link) => {
+      link.addEventListener("click", () => this.closeMegaMenu({ immediate: true }));
+    });
+  }
+
+  createMobileLeaf(item, level) {
+    const link = document.createElement("a");
+    link.href = this.buildHref(item);
+    link.className = `ez-header__mobile-link mobile-link ez-header__mobile-link--level-${level}`;
+    link.dataset.navLabel = item.label;
+    link.textContent = this.i18n.label(item.label);
+    this.setActiveState(link, this.isActiveHref(link.href));
+    this.setDisabledState(link, Boolean(item.disabled));
+    return link;
+  }
+
+  createMobileChevronToggle(item, panelId, level, extraClass = "") {
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.id = `mobile-${item.id}-trigger`;
+    toggle.className = `ez-header__mobile-link ez-header__mobile-trigger ez-header__mobile-link--level-${level} ${extraClass}`.trim();
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", panelId);
+    toggle.appendChild(this.createLabelSpan(item.label));
+    toggle.appendChild(this.createIcon("chevron-down", "ez-header__icon ez-header__mobile-chevron"));
+    return toggle;
+  }
+
+  renderMobile(items = this.data, parent = document.getElementById("mobile-nav-container"), level = 0) {
+    if (!parent) return;
+    parent.innerHTML = "";
+
+    items.forEach((item) => {
+      if (!item.children) {
+        parent.appendChild(this.createMobileLeaf(item, level));
+        return;
+      }
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "ez-header__mobile-item";
+      const panel = document.createElement("div");
+      panel.id = `mobile-${item.id}-panel`;
+      panel.className = "ez-header__mobile-panel";
+
+      let toggle;
+      if (item.page && !item.disabled) {
+        const row = document.createElement("div");
+        row.className = "ez-header__mobile-row";
+        const link = this.createMobileLeaf(item, level);
+        link.classList.add("ez-header__mobile-link--parent");
+        row.appendChild(link);
+        toggle = this.createMobileChevronToggle(item, panel.id, level, "ez-header__mobile-toggle");
+        toggle.replaceChildren(this.createIcon("chevron-down", "ez-header__icon ez-header__mobile-chevron"));
+        toggle.setAttribute("aria-label", this.i18n.label(item.label));
+        row.appendChild(toggle);
+        wrapper.appendChild(row);
+      } else {
+        toggle = this.createMobileChevronToggle(item, panel.id, level);
+        wrapper.appendChild(toggle);
+      }
+
+      wrapper.appendChild(panel);
+      parent.appendChild(wrapper);
+      this.renderMobile(item.children, panel, level + 1);
+
+      toggle.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
+        event.stopPropagation();
+        const isOpen = panel.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        toggle.classList.toggle("is-expanded", isOpen);
+      });
+    });
+  }
+
+  syncMenuButtonLabel() {
+    if (!this.menuButton) return;
+    const isOpen = this.menuButton.getAttribute("aria-expanded") === "true";
+    const key = isOpen ? "header.menuClose" : "header.menuOpen";
+    const fallback = isOpen ? "Tutup menu navigasi" : "Buka menu navigasi";
+    this.menuButton.setAttribute("aria-label", this.i18n.t(key, fallback));
+  }
+
+  toggleMobileMenu(forceOpen) {
+    if (!this.mobileMenu || !this.menuButton) return;
+    const isOpen =
+      typeof forceOpen === "boolean"
+        ? forceOpen
+        : !this.mobileMenu.classList.contains("is-open");
+
+    this.mobileMenu.classList.toggle("is-open", isOpen);
+    this.mobileMenu.setAttribute("aria-hidden", isOpen ? "false" : "true");
+    this.menuButton.classList.toggle("is-open", isOpen);
+    this.menuButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    this.syncMenuButtonLabel();
+    if (isOpen) this.closeMegaMenu({ immediate: true });
+  }
+
+  closeMobileMenu() {
+    this.toggleMobileMenu(false);
+  }
+
+  bindMobileMenu() {
+    if (!this.mobileMenu || !this.menuButton) return;
+
+    this.menuButton.addEventListener("click", () => this.toggleMobileMenu());
+
+    const nav = document.getElementById("mobile-nav-container");
+    if (nav) {
+      nav.addEventListener("click", (event) => {
+        const link = event.target.closest("a");
+        if (link && !link.classList.contains("is-disabled")) {
+          this.closeMobileMenu();
         }
-
-        link.href = category.disabled ? "#" : href;
-        link.className = `mega-menu-trigger flex items-center justify-between p-2 rounded-lg text-gray-600 hover:bg-blue-50 font-medium ${
-          category.disabled ? "opacity-50 cursor-not-allowed" : ""
-        } ${index === 0 ? "bg-blue-50" : ""}`;
-        link.setAttribute("data-menu-target", category.id);
-        link.innerHTML = `${category.label} <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
-
-        if (category.disabled) {
-          link.addEventListener("click", (e) => e.preventDefault());
-        }
-
-        li.appendChild(link);
-        categoryListUl.appendChild(li);
-
-        const contentDiv = document.createElement("div");
-        contentDiv.id = `${category.id}-content`;
-
-        const initialVisibilityClass = index === 0 ? "" : "hidden";
-        const layoutClass = category.children
-          ? "grid grid-cols-3 gap-8"
-          : "flex flex-col space-y-2";
-        contentDiv.className = `mega-menu-content ${initialVisibilityClass} ${layoutClass}`;
-
-        if (category.children) {
-          const groupedItems = {};
-          category.children.forEach((subItem) => {
-            const groupName = subItem.group || "Lain-lain";
-            if (!groupedItems[groupName]) {
-              groupedItems[groupName] = [];
-            }
-            groupedItems[groupName].push(subItem);
-          });
-
-          for (const groupName in groupedItems) {
-            const colDiv = document.createElement("div");
-            colDiv.innerHTML = `<h4 class="font-semibold text-gray-500 mb-3">${groupName}</h4>`;
-            groupedItems[groupName].forEach((subItem) => {
-              const subLink = document.createElement("a");
-              let subHref = "";
-              if (subItem.page === "home") {
-                subHref = "/";
-              } else if (subItem.page) {
-                subHref = subItem.layout
-                  ? `/${subItem.page}/${subItem.layout}`
-                  : `/${subItem.page}`;
-              } else {
-                subHref = "#";
-              }
-              if (subItem.hash) {
-                subHref += subItem.hash;
-              }
-
-              subLink.href = subItem.disabled ? "#" : subHref;
-              subLink.className = `mega-menu-link block p-2 rounded-lg hover:bg-gray-100 ${
-                subItem.disabled ? "opacity-50 cursor-not-allowed" : ""
-              }`;
-              subLink.textContent = subItem.label;
-              if (subItem.disabled) {
-                subLink.addEventListener("click", (e) => e.preventDefault());
-              }
-              colDiv.appendChild(subLink);
-            });
-            contentDiv.appendChild(colDiv);
-          }
-        } else {
-          const p = document.createElement("p");
-          p.className = "text-gray-600";
-          p.textContent = `Segera hadir: ${category.label.replace(
-            " (soon)",
-            ""
-          )} ...`;
-          contentDiv.appendChild(p);
-        }
-        megaMenuContentPanel.appendChild(contentDiv);
       });
     }
-  };
+  }
 
-  const setupMegaMenuListeners = () => {
-    if (!componentsTriggerLink || !megaMenu) return;
+  bindGlobalEvents() {
+    document.addEventListener("pointerdown", (event) => {
+      if (this.mobileMenu?.classList.contains("is-open") && !this.header.contains(event.target)) {
+        this.closeMobileMenu();
+      }
+      if (this.megaMenu?.classList.contains("is-open") && !this.header.contains(event.target)) {
+        this.closeMegaMenu({ immediate: true });
+      }
+    });
 
-    let menuHideTimeout;
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (this.mobileMenu?.classList.contains("is-open")) {
+        this.closeMobileMenu();
+        this.menuButton?.focus();
+      } else if (this.megaMenu?.classList.contains("is-open")) {
+        this.closeMegaMenu({ immediate: true, restoreFocus: true });
+      }
+    });
 
-    const showMenu = () => {
-      clearTimeout(menuHideTimeout);
-      megaMenu.classList.remove("hidden");
-      setTimeout(() => {
-        megaMenu.classList.remove(
-          "opacity-0",
-          "-translate-y-4",
-          "pointer-events-none"
-        );
-        componentsTriggerLink.classList.add("is-expanded");
-      }, 10);
-    };
+    document.addEventListener("eaz:languagechange", () => {
+      this.syncMenuButtonLabel();
+    });
 
-    const hideMenu = () => {
-      menuHideTimeout = setTimeout(() => {
-        megaMenu.classList.add(
-          "opacity-0",
-          "-translate-y-4",
-          "pointer-events-none"
-        );
-        setTimeout(() => {
-          megaMenu.classList.add("hidden");
-          componentsTriggerLink.classList.remove("is-expanded");
-        }, 300);
-      }, 300);
-    };
+    if (window.matchMedia) {
+      const desktopQuery = window.matchMedia("(min-width: 768px)");
+      const handleChange = (event) => {
+        if (event.matches) {
+          this.closeMobileMenu();
+        } else {
+          this.closeMegaMenu({ immediate: true });
+        }
+      };
+      if (desktopQuery.addEventListener) {
+        desktopQuery.addEventListener("change", handleChange);
+      } else if (desktopQuery.addListener) {
+        desktopQuery.addListener(handleChange);
+      }
+    }
+  }
+}
 
-    componentsTriggerLink.addEventListener("mouseenter", showMenu);
-    megaMenu.addEventListener("mouseenter", () =>
-      clearTimeout(menuHideTimeout)
+class StickyHeader {
+  constructor(header, sentinel) {
+    this.header = header;
+    this.sentinel = sentinel;
+  }
+
+  init() {
+    if (!this.header || !this.sentinel || !("IntersectionObserver" in window)) return this;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        this.header.classList.toggle("header-sticky", !entry.isIntersecting);
+      },
+      { root: null, threshold: 0 }
     );
-    componentsTriggerLink.addEventListener("mouseleave", hideMenu);
-    megaMenu.addEventListener("mouseleave", hideMenu);
+    observer.observe(this.sentinel);
+    return this;
+  }
+}
 
-    const triggers = document.querySelectorAll("#mega-menu .mega-menu-trigger");
-    const contents = document.querySelectorAll("#mega-menu .mega-menu-content");
-    const links = document.querySelectorAll(".mega-menu-link");
+class HeaderController {
+  init() {
+    const header = document.querySelector(".ez-header");
+    if (!header) return this;
 
-    triggers.forEach((trigger) => {
-      trigger.addEventListener("mouseenter", () => {
-        triggers.forEach((t) => t.classList.remove("bg-blue-50"));
-        contents.forEach((c) => c.classList.add("hidden"));
+    this.i18n = new I18n({ translations }).init();
+    this.theme = new ThemeManager({
+      i18n: this.i18n,
+      toggleButton: document.getElementById("theme-toggle"),
+    }).init();
 
-        trigger.classList.add("bg-blue-50");
-        const targetId = trigger.getAttribute("data-menu-target");
-        const targetContent = document.getElementById(targetId + "-content");
-        if (targetContent) {
-          targetContent.classList.remove("hidden");
-        }
-      });
-    });
+    this.navigation = new HeaderNavigation({
+      header,
+      desktopContainer: document.getElementById("desktop-nav-container"),
+      megaMenu: document.getElementById("mega-menu"),
+      mobileMenu: document.getElementById("mobile-menu"),
+      menuButton: document.getElementById("menu-btn"),
+      data: globalNavigationData,
+      i18n: this.i18n,
+    }).init();
 
-    links.forEach((link) => {
-      link.addEventListener("click", () => {
-        megaMenu.classList.add(
-          "opacity-0",
-          "-translate-y-4",
-          "pointer-events-none"
-        );
-        setTimeout(() => megaMenu.classList.add("hidden"), 300);
-      });
-    });
-  };
-
-  const renderMobileNav = (menuItems, parentElement, level = 0) => {
-    if (!parentElement) return;
-
-    menuItems.forEach((item) => {
-      if (item.children) {
-        const wrapperDiv = document.createElement("div");
-        wrapperDiv.className = "w-full";
-
-        const button = document.createElement("button");
-        button.id = `mobile-${item.id}-trigger`;
-
-        let buttonTextSizeClass = "";
-        if (level === 0) {
-          buttonTextSizeClass = "text-lg text-gray-800";
-        } else if (level === 1) {
-          buttonTextSizeClass = "text-md text-gray-600";
-        } else {
-          buttonTextSizeClass = "text-sm text-gray-500";
-        }
-        button.className = `flex justify-between items-center w-full p-2 rounded-md transition-colors duration-200 ${buttonTextSizeClass} hover:text-blue-600`;
-
-        if (item.page && !item.disabled) {
-          const link = document.createElement("a");
-          let subHref = "";
-          if (item.page === "home") {
-            subHref = "/";
-          } else if (item.page) {
-            subHref = item.layout
-              ? `/${item.page}/${item.layout}`
-              : `/${item.page}`;
-          } else {
-            subHref = "#";
-          }
-          if (item.hash) {
-            subHref += item.hash;
-          }
-          link.href = item.disabled ? "#" : subHref;
-
-          link.className = "grow text-left";
-          link.textContent = item.label;
-          button.appendChild(link);
-        } else {
-          const span = document.createElement("span");
-          span.textContent = item.label;
-          button.appendChild(span);
-        }
-
-        if (item.disabled) {
-          button.classList.add("opacity-50", "cursor-not-allowed");
-          button.addEventListener("click", (e) => e.preventDefault());
-        }
-
-        const chevronIcon = document.createElement("i");
-        chevronIcon.setAttribute("data-lucide", "chevron-down");
-        chevronIcon.className = "w-5 h-5 transition-transform duration-300";
-        button.appendChild(chevronIcon);
-
-        const panelDiv = document.createElement("div");
-        panelDiv.id = `mobile-${item.id}-panel`;
-        panelDiv.className = `hidden mt-1 space-y-1 pl-4 border-l-2 border-gray-200`;
-
-        wrapperDiv.appendChild(button);
-        wrapperDiv.appendChild(panelDiv);
-        parentElement.appendChild(wrapperDiv);
-
-        renderMobileNav(item.children, panelDiv, level + 1);
-
-        button.addEventListener("click", (e) => {
-          if (e.target.closest("a") !== null) return;
-          e.stopPropagation();
-          panelDiv.classList.toggle("hidden");
-          const actualChevron = button.querySelector(
-            'svg[data-lucide="chevron-down"]'
-          );
-          if (actualChevron) {
-            actualChevron.classList.toggle("rotate-180");
-          }
-        });
-      } else {
-        const link = createNavLink(item, true, level);
-        parentElement.appendChild(link);
-      }
-    });
-  };
-
-  if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener("click", () => {
-      const isHidden = mobileMenu.classList.toggle("hidden");
-
-      menuBtn.innerHTML = isHidden
-        ? '<i data-lucide="menu" class="h-6 w-6"></i>'
-        : '<i data-lucide="x" class="h-6 w-6"></i>';
-      //createIcons({ icons });
-      lucide.createIcons();
-    });
+    new StickyHeader(header, document.getElementById("header-sentinel")).init();
+    this.refreshIcons();
+    return this;
   }
 
-  const closeMobileMenu = () => {
-    if (mobileMenu) {
-      mobileMenu.classList.add("hidden");
-    }
-    if (menuBtn) {
-      menuBtn.innerHTML = '<i data-lucide="menu" class="h-6 w-6"></i>';
-      //createIcons({ icons });
-      lucide.createIcons();
-    }
-  };
-
-  if (mobileNavContainer) {
-    mobileNavContainer.addEventListener("click", (e) => {
-      if (e.target.classList.contains("mobile-link")) {
-        closeMobileMenu();
-      }
-    });
-  }
-
-  if (header && sentinel) {
-    const observerCallback = (entries) => {
-      const entry = entries[0];
-      if (!entry.isIntersecting) {
-        header.classList.add("header-sticky");
-      } else {
-        header.classList.remove("header-sticky");
-      }
+  refreshIcons() {
+    const run = () => {
+      if (window.lucide?.createIcons) window.lucide.createIcons();
     };
-
-    const headerObserver = new IntersectionObserver(observerCallback, {
-      root: null,
-      threshold: 0,
-    });
-
-    headerObserver.observe(sentinel);
+    if (window.lucide?.createIcons) {
+      run();
+    } else {
+      window.addEventListener("load", run, { once: true });
+    }
   }
+}
 
-  renderDesktopNav();
-  renderMegaMenu();
-  if (mobileNavContainer) {
-    renderMobileNav(globalNavigationData, mobileNavContainer);
-  }
-  //createIcons({ icons });
-  lucide.createIcons();
-  setupMegaMenuListeners();
-});
+document.addEventListener("DOMContentLoaded", () => new HeaderController().init());

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contoh Halaman EazZy UI</title>
+  <meta name="description" content="Contoh halaman minimal memakai EazZy UI dari ui.eaz-zy.site.">
+  <link rel="icon" type="image/svg+xml" href="https://ui.eaz-zy.site/assets/images/logo.svg">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- Anti-FOUC: pasang tema & bahasa sebelum halaman dirender -->
+  <script>
+  (function () {
+    var root = document.documentElement, theme = "light", lang = "id";
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      var st = localStorage.getItem("eaz-theme"), sl = localStorage.getItem("eaz-lang");
+      if (st === "dark" || st === "light") theme = st;
+      else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+      if (q === "en" || q === "id") lang = q;
+      else if (sl === "en" || sl === "id") lang = sl;
+    } catch (e) {}
+    root.setAttribute("data-theme", theme);
+    root.classList.toggle("dark", theme === "dark");
+    root.setAttribute("lang", lang);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#020617" : "#ffffff");
+  })();
+  </script>
+
+  <!-- Aset dasar EazZy UI (diambil langsung dari ui.eaz-zy.site) -->
+  <link rel="preload" href="https://ui.eaz-zy.site/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://ui.eaz-zy.site/css/fonts.css">
+  <link rel="stylesheet" href="https://ui.eaz-zy.site/css/style.css">
+  <link rel="stylesheet" href="https://ui.eaz-zy.site/assets/skills/eazzy-ui-project/examples/starter.css">
+  <link rel="stylesheet" href="https://ui.eaz-zy.site/css/ui-theme.css">
+
+  <style>
+    /* CSS halaman — selalu di-scope ke root .ez-starter */
+    .ez-starter {
+      --ez-st-accent: #2563eb;
+      --ez-st-accent-strong: #1d4ed8;
+      --ez-st-accent-soft: #eff6ff;
+      --ez-st-accent-border: #bfdbfe;
+      --ez-st-gradient: linear-gradient(90deg, #60a5fa 0%, #818cf8 50%, #38bdf8 100%);
+      --ez-st-surface: #ffffff;
+      --ez-st-surface-soft: #f8fafc;
+      --ez-st-border: #e2e8f0;
+      --ez-st-text: #0f172a;
+      --ez-st-text-body: #334155;
+      --ez-st-text-soft: #475569;
+      --ez-st-text-muted: #64748b;
+    }
+    html[data-theme="dark"] .ez-starter {
+      --ez-st-accent: #60a5fa;
+      --ez-st-accent-strong: #93c5fd;
+      --ez-st-accent-soft: rgba(37, 99, 235, 0.2);
+      --ez-st-accent-border: rgba(96, 165, 250, 0.35);
+      --ez-st-surface: #0f172a;
+      --ez-st-surface-soft: #0b1220;
+      --ez-st-border: #1e293b;
+      --ez-st-text: #e2e8f0;
+      --ez-st-text-body: #cbd5e1;
+      --ez-st-text-soft: #cbd5e1;
+      --ez-st-text-muted: #94a3b8;
+    }
+    .ez-starter .ez-st-hero-grid {
+      background-image:
+        linear-gradient(to right, #334155 1px, transparent 1px),
+        linear-gradient(to bottom, #334155 1px, transparent 1px);
+      background-size: 3rem 3rem;
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+    }
+    .ez-starter .ez-st-glow-blue {
+      background: radial-gradient(circle at center, rgba(59, 130, 246, 0.45), transparent 68%);
+      filter: blur(12px);
+    }
+    .ez-starter .ez-st-glow-violet {
+      background: radial-gradient(circle at center, rgba(129, 140, 248, 0.35), transparent 68%);
+      filter: blur(12px);
+    }
+    .ez-starter .ez-st-gradient-text {
+      display: inline-block;
+      background-image: var(--ez-st-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .ez-starter .ez-st-hero-stat {
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .ez-starter .ez-st-hero-stat:hover {
+      border-color: rgba(96, 165, 250, 0.35);
+      background-color: rgba(255, 255, 255, 0.09);
+    }
+    .ez-starter .ez-st-section-head { display: flex; align-items: center; gap: 0.85rem; }
+    .ez-starter .ez-st-section-title {
+      margin: 0; flex-shrink: 0; font-size: 0.76rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ez-st-text-muted);
+    }
+    .ez-starter .ez-st-section-line { display: block; height: 1px; flex: 1; background: var(--ez-st-border); }
+    .ez-starter .ez-st-panel { border-color: var(--ez-st-border); background-color: var(--ez-st-surface); }
+    .ez-starter .ez-st-panel-head { border-color: var(--ez-st-border); }
+    .ez-starter .ez-st-feature {
+      border: 1px solid var(--ez-st-border); border-radius: 1rem;
+      background-color: var(--ez-st-surface); padding: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ez-starter .ez-st-feature:hover {
+      transform: translateY(-2px); border-color: var(--ez-st-accent-border);
+      box-shadow: 0 10px 25px -12px rgba(37, 99, 235, 0.35);
+    }
+    .ez-starter .ez-st-feature-title { margin-top: 0.9rem; font-weight: 700; color: var(--ez-st-text); }
+    .ez-starter .ez-st-feature-text { margin-top: 0.35rem; font-size: 0.85rem; line-height: 1.6; color: var(--ez-st-text-soft); }
+    .ez-starter .ez-st-input {
+      width: 100%; border: 1px solid var(--ez-st-border); border-radius: 0.75rem;
+      background: var(--ez-st-surface); color: var(--ez-st-text);
+      padding: 0.65rem 0.9rem; font-size: 0.875rem;
+    }
+    .ez-starter .ez-st-input:focus {
+      outline: none; border-color: var(--ez-st-accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+    .ez-topbar { border-bottom: 1px solid var(--ez-st-border); background: var(--ez-st-surface); }
+    .ez-theme-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2.5rem; height: 2.5rem; border-radius: 0.75rem;
+      border: 1px solid var(--ez-st-border); color: var(--ez-st-text-body);
+      background: transparent; cursor: pointer;
+    }
+    .ez-theme-btn:hover { background: var(--ez-st-accent-soft); color: var(--ez-st-accent-strong); }
+    .ez-starter .ez-icon-sun { display: none; }
+    html[data-theme="dark"] .ez-starter .ez-icon-sun { display: block; }
+    html[data-theme="dark"] .ez-starter .ez-icon-moon { display: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50">
+  <div class="ez-starter flex min-h-screen flex-col">
+    <!-- Header sederhana -->
+    <header class="ez-topbar sticky top-0 z-30">
+      <div class="container mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <a href="#" class="inline-flex items-center gap-2 font-bold text-slate-900" style="color: var(--ez-st-text)">
+          <img src="https://ui.eaz-zy.site/assets/images/logo.svg" alt="" width="32" height="32">
+          <span>Proyek Saya</span>
+        </a>
+        <button id="theme-toggle" type="button" class="ez-theme-btn" aria-label="Ganti mode terang/gelap" title="Ganti mode terang/gelap">
+          <i data-lucide="moon" class="ez-icon-moon h-5 w-5" aria-hidden="true"></i>
+          <i data-lucide="sun" class="ez-icon-sun h-5 w-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Konten utama -->
+    <main class="flex-1">
+      <div class="container mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6 md:pt-10 lg:px-8">
+        <!-- HERO -->
+        <header class="ez-st-hero relative overflow-hidden rounded-[2rem] border border-slate-800/80 bg-slate-950 text-white shadow-2xl shadow-slate-900/15">
+          <div class="ez-st-hero-grid pointer-events-none absolute inset-0 opacity-25"></div>
+          <div class="ez-st-glow-blue pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full"></div>
+          <div class="ez-st-glow-violet pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full"></div>
+
+          <div class="relative z-10 px-6 py-9 sm:px-10 md:py-12 lg:px-12">
+            <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-slate-400 sm:text-sm">
+              <a href="#" class="transition-colors hover:text-white">Beranda</a>
+              <i data-lucide="chevron-right" class="h-3.5 w-3.5" aria-hidden="true"></i>
+              <span class="text-slate-200">Contoh Halaman</span>
+            </nav>
+
+            <div class="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+              <div class="max-w-3xl">
+                <p class="inline-flex items-center gap-2 rounded-full border border-blue-400/25 bg-blue-400/10 px-4 py-1.5 text-xs font-medium text-blue-200">
+                  <span class="flex h-2 w-2 rounded-full bg-blue-400"></span>
+                  EazZy UI &bull; Halaman Contoh
+                </p>
+
+                <div class="mt-5 flex items-start gap-4">
+                  <span class="ez-st-hero-icon hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-500/20 text-blue-300 ring-1 ring-blue-400/30 sm:flex">
+                    <i data-lucide="layout-grid" class="h-7 w-7" aria-hidden="true"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+                      <span class="ez-st-gradient-text">Mulai dengan EazZy UI</span>
+                    </h1>
+                    <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                      Halaman ini adalah contoh nyata: cukup HTML biasa, tanpa instalasi framework, memakai font, warna, dan ikon EazZy UI.
+                    </p>
+                  </div>
+                </div>
+
+                <ul class="mt-6 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+                  <li class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+                    <i data-lucide="layout-dashboard" class="h-3.5 w-3.5 text-blue-300" aria-hidden="true"></i> Konsisten
+                  </li>
+                  <li class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+                    <i data-lucide="monitor-smartphone" class="h-3.5 w-3.5 text-indigo-300" aria-hidden="true"></i> Responsif
+                  </li>
+                  <li class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+                    <i data-lucide="moon-star" class="h-3.5 w-3.5 text-sky-300" aria-hidden="true"></i> Mode Gelap
+                  </li>
+                </ul>
+
+                <div class="mt-7 flex flex-wrap gap-3">
+                  <a href="#fitur" class="inline-flex items-center gap-2 rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-colors hover:bg-blue-400">
+                    <i data-lucide="arrow-down" class="h-4 w-4" aria-hidden="true"></i> Lihat Fitur
+                  </a>
+                  <a href="#kontak" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-100 transition-colors hover:bg-white/10">
+                    <i data-lucide="book-open" class="h-4 w-4" aria-hidden="true"></i> Formulir
+                  </a>
+                </div>
+              </div>
+
+              <dl class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:w-[26rem]">
+                <div class="ez-st-hero-stat rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <dt class="text-[0.7rem] font-medium uppercase tracking-wide text-slate-400">Font</dt>
+                  <dd class="mt-1.5 text-xl font-extrabold text-white">Inter</dd>
+                </div>
+                <div class="ez-st-hero-stat rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <dt class="text-[0.7rem] font-medium uppercase tracking-wide text-slate-400">Ikon</dt>
+                  <dd class="mt-1.5 text-xl font-extrabold text-white">Lucide</dd>
+                </div>
+                <div class="ez-st-hero-stat rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <dt class="text-[0.7rem] font-medium uppercase tracking-wide text-slate-400">CSS</dt>
+                  <dd class="mt-1.5 text-xl font-extrabold text-white">Tailwind</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </header>
+
+        <!-- FITUR -->
+        <section id="fitur" aria-labelledby="heading-fitur" class="mt-10 scroll-mt-28">
+          <div class="ez-st-section-head">
+            <h2 id="heading-fitur" class="ez-st-section-title">Fitur</h2>
+            <span class="ez-st-section-line" aria-hidden="true"></span>
+          </div>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed" style="color: var(--ez-st-text-soft)">
+            Contoh grid kartu fitur. Salin blok ini dari <code>references/components.md</code> lalu ganti teks dan ikonnya.
+          </p>
+
+          <ul class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <li class="ez-st-feature">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
+                <i data-lucide="palette" class="h-5 w-5" aria-hidden="true"></i>
+              </span>
+              <h3 class="ez-st-feature-title">Warna Konsisten</h3>
+              <p class="ez-st-feature-text">Token warna biru EazZy UI dan palet tone yang sama dengan dashboard.</p>
+            </li>
+            <li class="ez-st-feature">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+                <i data-lucide="monitor-smartphone" class="h-5 w-5" aria-hidden="true"></i>
+              </span>
+              <h3 class="ez-st-feature-title">Responsif</h3>
+              <p class="ez-st-feature-text">Tampil rapi dari ponsel sampai desktop lewat utilitas Tailwind.</p>
+            </li>
+            <li class="ez-st-feature">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+                <i data-lucide="accessibility" class="h-5 w-5" aria-hidden="true"></i>
+              </span>
+              <h3 class="ez-st-feature-title">Aksesibel</h3>
+              <p class="ez-st-feature-text">Markup semantik, atribut ARIA, dan ikon dekoratif diberi aria-hidden.</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- PANEL + FORM -->
+        <section id="kontak" aria-labelledby="heading-kontak" class="mt-10 scroll-mt-28">
+          <div class="ez-st-panel rounded-3xl border shadow-xl">
+            <div class="ez-st-panel-head border-b p-5 sm:p-6">
+              <div class="ez-st-section-head">
+                <h2 id="heading-kontak" class="ez-st-section-title">Konten Utama</h2>
+                <span class="ez-st-section-line" aria-hidden="true"></span>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed" style="color: var(--ez-st-text-soft)">
+                Panel contoh dengan formulir. Ganti isinya sesuai kebutuhan proyek Anda.
+              </p>
+            </div>
+            <div class="p-5 sm:p-6">
+              <form id="demo-form" class="space-y-4" novalidate>
+                <div>
+                  <label for="demo-nama" class="mb-1.5 block text-sm font-medium" style="color: var(--ez-st-text-body)">Nama</label>
+                  <input id="demo-nama" name="nama" type="text" autocomplete="name" placeholder="Nama lengkap" class="ez-st-input">
+                </div>
+                <div>
+                  <label for="demo-pesan" class="mb-1.5 block text-sm font-medium" style="color: var(--ez-st-text-body)">Pesan</label>
+                  <textarea id="demo-pesan" name="pesan" rows="3" placeholder="Tulis pesan..." class="ez-st-input"></textarea>
+                </div>
+                <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700">
+                  <i data-lucide="send" class="h-4 w-4" aria-hidden="true"></i> Kirim
+                </button>
+                <p id="demo-status" role="status" aria-live="polite" class="text-xs" style="color: var(--ez-st-text-muted)"></p>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <p class="mt-8 flex items-start justify-center gap-2 border-t pt-5 text-center text-xs" style="border-color: var(--ez-st-border); color: var(--ez-st-text-muted)">
+          <i data-lucide="info" class="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true"></i>
+          <span>Contoh halaman EazZy UI — lihat PANDUAN-PEMULA.md untuk penjelasan langkah demi langkah.</span>
+        </p>
+      </div>
+    </main>
+
+    <footer class="ez-footer">
+      <div class="container mx-auto flex max-w-7xl items-center justify-between px-4 py-5 text-xs sm:px-6 lg:px-8" style="color: var(--ez-st-text-muted)">
+        <span>&copy; 2026 Proyek Saya</span>
+        <a href="https://ui.eaz-zy.site" class="hover:underline">Dibuat dengan EazZy UI</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Ikon Lucide -->
+  <script src="https://ui.eaz-zy.site/assets/vendor/lucide/umd/lucide.min.js" defer></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+
+    // Toggle tema terang/gelap — key & atribut sama dengan EazZy UI
+    var KEY = "eaz-theme";
+    var btn = document.getElementById("theme-toggle");
+    function applyTheme(theme) {
+      var dark = theme === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.classList.toggle("dark", dark);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#020617" : "#ffffff");
+      if (btn) {
+        btn.setAttribute("aria-pressed", dark ? "true" : "false");
+        btn.setAttribute("aria-label", dark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+      }
+    }
+    try { applyTheme(localStorage.getItem(KEY) || "light"); } catch (e) {}
+    if (btn) {
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+      });
+    }
+
+    // Contoh interaksi form (demo)
+    var form = document.getElementById("demo-form");
+    var status = document.getElementById("demo-status");
+    if (form && status) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        status.textContent = "Formulir berhasil dikirim (demo).";
+      });
+    }
+  });
+  </script>
+</body>
+</html>

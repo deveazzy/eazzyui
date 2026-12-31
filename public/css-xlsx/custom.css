@@ -1,0 +1,639 @@
+.ez-xlsx {
+  background-color: #f8fafc;
+}
+
+.ez-xlsx .hidden,
+.ez-xlsx [hidden] {
+  display: none !important;
+}
+
+.ez-xlsx .ez-xlsx-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ez-xlsx .ez-xlsx-cursor-pointer {
+  cursor: pointer;
+}
+
+.ez-xlsx .ez-xlsx-hero-grid {
+  background-image:
+    linear-gradient(to right, #334155 1px, transparent 1px),
+    linear-gradient(to bottom, #334155 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+}
+
+.ez-xlsx .ez-xlsx-glow-teal {
+  background: radial-gradient(circle at center, rgba(20, 184, 166, 0.42), transparent 68%);
+  filter: blur(12px);
+}
+
+.ez-xlsx .ez-xlsx-glow-cyan {
+  background: radial-gradient(circle at center, rgba(34, 211, 238, 0.32), transparent 68%);
+  filter: blur(12px);
+}
+
+.ez-xlsx .ez-xlsx-gradient-text {
+  background-image: linear-gradient(90deg, #5eead4 0%, #67e8f9 50%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ez-xlsx .ez-xlsx-toc-link.is-active {
+  background-color: #f0fdfa;
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.ez-xlsx .ez-xlsx-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(to bottom, #ffffff, #f8fafc);
+}
+
+@media (min-width: 768px) {
+  .ez-xlsx .ez-xlsx-card-head {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1.75rem 2rem;
+  }
+}
+
+.ez-xlsx .ez-xlsx-preview {
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 0% 0%, #ccfbf166, transparent 45%),
+    radial-gradient(circle at 100% 100%, #cffafe66, transparent 45%),
+    #ffffff;
+}
+
+@media (min-width: 768px) {
+  .ez-xlsx .ez-xlsx-preview {
+    padding: 2rem;
+  }
+}
+
+.ez-xlsx .ez-xlsx-demo-card {
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.ez-xlsx .ez-xlsx-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .ez-xlsx .ez-xlsx-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ez-xlsx .ez-xlsx-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.ez-xlsx .ez-xlsx-toolbar--export {
+  margin-top: 1rem;
+  margin-bottom: 0;
+  padding-top: 1rem;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.ez-xlsx .ez-xlsx-toolbar .ez-xlsx-meta {
+  margin-bottom: 0;
+  margin-left: auto;
+}
+
+.ez-xlsx .ez-xlsx-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ez-xlsx .ez-xlsx-field--sheet {
+  flex: 0 1 14rem;
+  min-width: 11rem;
+}
+
+.ez-xlsx .ez-xlsx-field-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.ez-xlsx .ez-xlsx-input {
+  width: 100%;
+  border-radius: 0.65rem;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #0f172a;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ez-xlsx .ez-xlsx-input::placeholder {
+  color: #94a3b8;
+}
+
+.ez-xlsx .ez-xlsx-input:focus {
+  outline: none;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.ez-xlsx .ez-xlsx-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ez-xlsx .ez-xlsx-input--mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.ez-xlsx .ez-xlsx-textarea {
+  min-height: 10.5rem;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.ez-xlsx .ez-xlsx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.7rem;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ez-xlsx .ez-xlsx-btn:hover:not(:disabled) {
+  border-color: #94a3b8;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.ez-xlsx .ez-xlsx-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ez-xlsx .ez-xlsx-btn.is-sm {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.ez-xlsx .ez-xlsx-btn.is-primary {
+  border-color: #0d9488;
+  background-color: #0d9488;
+  color: #ffffff;
+  box-shadow: 0 6px 16px -6px rgba(13, 148, 136, 0.55);
+}
+
+.ez-xlsx .ez-xlsx-btn.is-primary:hover:not(:disabled) {
+  border-color: #0f766e;
+  background-color: #0f766e;
+  color: #ffffff;
+}
+
+.ez-xlsx .ez-xlsx-btn.is-danger {
+  border-color: rgba(239, 68, 68, 0.35);
+  background-color: rgba(239, 68, 68, 0.08);
+  color: #b91c1c;
+}
+
+.ez-xlsx .ez-xlsx-btn.is-danger:hover:not(:disabled) {
+  border-color: rgba(239, 68, 68, 0.45);
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+
+.ez-xlsx .ez-xlsx-meta {
+  margin-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.ez-xlsx .ez-xlsx-meta.is-error {
+  color: #dc2626;
+}
+
+.ez-xlsx .ez-xlsx-status-inline {
+  font-size: 0.75rem;
+  color: #0f766e;
+}
+
+.ez-xlsx .ez-xlsx-strong {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.ez-xlsx .ez-xlsx-subhead {
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.ez-xlsx .ez-xlsx-dropzone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 1rem;
+  border: 2px dashed #99f6e4;
+  background-color: #f0fdfa;
+  padding: 1.25rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  .ez-xlsx .ez-xlsx-dropzone {
+    flex-wrap: nowrap;
+  }
+}
+
+.ez-xlsx .ez-xlsx-dropzone.is-dragover {
+  border-color: #0d9488;
+  background-color: #ccfbf1;
+  box-shadow: inset 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+.ez-xlsx .ez-xlsx-sheet-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 0.875rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+.ez-xlsx .ez-xlsx-sheet-wrap:has(> .ez-xlsx-empty) {
+  border-style: dashed;
+  background-color: #f8fafc;
+}
+
+.ez-xlsx .ez-xlsx-empty {
+  margin: 0;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.ez-xlsx .ez-xlsx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  color: #334155;
+}
+
+.ez-xlsx .ez-xlsx-table th {
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #f1f5f9;
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.ez-xlsx .ez-xlsx-table td {
+  border-bottom: 1px solid #f1f5f9;
+  padding: 0.55rem 0.75rem;
+  vertical-align: middle;
+}
+
+.ez-xlsx .ez-xlsx-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.ez-xlsx .ez-xlsx-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ez-xlsx #write-table {
+  min-width: 640px;
+}
+
+.ez-xlsx #write-table td {
+  padding: 0.35rem;
+}
+
+.ez-xlsx .ez-xlsx-cell-input {
+  width: 100%;
+  min-width: 6.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #0f172a;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ez-xlsx .ez-xlsx-cell-input:focus {
+  outline: none;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.18);
+}
+
+.ez-xlsx .ez-xlsx-cell-input--number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ez-xlsx .ez-xlsx-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f1f5f9;
+  padding: 0.25rem;
+}
+
+.ez-xlsx .ez-xlsx-tab {
+  border: 0;
+  border-radius: 0.55rem;
+  background-color: transparent;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ez-xlsx .ez-xlsx-tab:hover {
+  color: #0f172a;
+}
+
+.ez-xlsx .ez-xlsx-tab.is-active {
+  background-color: #ffffff;
+  color: #0f766e;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+}
+
+.ez-xlsx .ez-xlsx-formula-output {
+  min-height: 11rem;
+  max-height: 20rem;
+  margin: 0;
+  overflow: auto;
+  border-radius: 0.75rem;
+  border: 1px solid #1e293b;
+  background-color: #020617;
+  padding: 0.9rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.75rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.ez-xlsx .ez-xlsx-json-output {
+  min-height: 14rem;
+}
+
+.ez-xlsx .ez-xlsx-api-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .ez-xlsx .ez-xlsx-api-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ez-xlsx .ez-xlsx-api-item {
+  min-width: 0;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  padding: 0.75rem 0.875rem;
+}
+
+.ez-xlsx .ez-xlsx-api-item dt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #0f766e;
+}
+
+.ez-xlsx .ez-xlsx-api-item dd {
+  margin: 0.35rem 0 0;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  color: #0f172a;
+}
+
+.ez-xlsx .ez-xlsx-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: #334155;
+  cursor: pointer;
+}
+
+.ez-xlsx .ez-xlsx-check input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #0d9488;
+}
+
+.ez-xlsx .ez-xlsx-code-wrap {
+  position: relative;
+  overflow-x: auto;
+  border-top: 1px solid #1e293b;
+  background-color: #020617;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .ez-xlsx .ez-xlsx-code-wrap {
+    padding: 1.5rem 2rem 1.75rem;
+  }
+}
+
+.ez-xlsx .ez-xlsx-code {
+  margin: 0;
+  padding-top: 1.85rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+  white-space: pre;
+  tab-size: 2;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ez-xlsx .ez-xlsx-copy-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 0.375rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ez-xlsx .ez-xlsx-copy-btn:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.ez-xlsx .ez-xlsx-copy-btn.is-copied {
+  border-color: #2dd4bf;
+  background-color: #0d9488;
+  color: #ffffff;
+}
+
+.ez-xlsx .ez-xlsx-toast-region {
+  position: fixed;
+  top: 5.5rem;
+  right: 1rem;
+  z-index: 1300;
+  display: flex;
+  width: min(22rem, calc(100vw - 2rem));
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.ez-xlsx .ez-xlsx-toast {
+  margin: 0;
+  border-left: 4px solid #14b8a6;
+  border-radius: 0.875rem;
+  background-color: #0f172a;
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #f8fafc;
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.55);
+  pointer-events: auto;
+  animation: ez-xlsx-toast-in 0.25s ease-out;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ez-xlsx .ez-xlsx-toast.is-success {
+  border-left-color: #10b981;
+}
+
+.ez-xlsx .ez-xlsx-toast.is-error {
+  border-left-color: #ef4444;
+}
+
+.ez-xlsx .ez-xlsx-toast.is-leaving {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+@keyframes ez-xlsx-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ez-xlsx .ez-xlsx-toc-link:focus-visible,
+.ez-xlsx .ez-xlsx-copy-btn:focus-visible,
+.ez-xlsx .ez-xlsx-btn:focus-visible,
+.ez-xlsx .ez-xlsx-tab:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .ez-xlsx .ez-xlsx-card-head {
+    padding: 1.25rem;
+  }
+
+  .ez-xlsx .ez-xlsx-preview {
+    padding: 1.125rem;
+  }
+
+  .ez-xlsx .ez-xlsx-demo-card {
+    padding: 1.125rem;
+  }
+
+  .ez-xlsx .ez-xlsx-toolbar {
+    align-items: stretch;
+  }
+
+  .ez-xlsx .ez-xlsx-toolbar .ez-xlsx-meta {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .ez-xlsx .ez-xlsx-field,
+  .ez-xlsx .ez-xlsx-field--sheet {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .ez-xlsx .ez-xlsx-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ez-xlsx *,
+  .ez-xlsx *::before,
+  .ez-xlsx *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

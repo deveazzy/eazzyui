@@ -4,7 +4,7 @@
         <!-- Header Halaman -->
         <div class="flex flex-col md:flex-row items-center md:space-x-4 mb-8 md:mb-12 text-center md:text-left">
             <div class="bg-blue-100 text-blue-600 p-4 rounded-full mb-4 md:mb-0">
-                <i data-lucide="table-2" class="w-10 h-10 md:w-12 md:h-12"></i>
+                <i aria-hidden="true" data-lucide="table-2" class="w-10 h-10 md:w-12 md:h-12"></i>
             </div>
             <div>
                 <h1 class="text-4xl md:text-4xl font-bold text-gray-800 leading-tight">
@@ -16,7 +16,6 @@
         <section class="mb-10 md:mb-12">
             <h2 class="text-2xl md:text-3xl font-bold text-gray-700 border-b-2 border-blue-200 pb-3 mb-6">Fitur yang Didemonstrasikan</h2>
             <ul class="list-disc list-inside space-y-2 text-gray-600 leading-relaxed text-base md:text-lg">
-                <li><strong>Column Groups:</strong> Kolom dikelompokkan dalam header yang dapat diperluas.</li>
                 <li><strong>Frozen Columns:</strong> Beberapa kolom akan tetap terlihat saat tabel digulir secara horizontal.</li>
                 <li><strong>Nested Data Trees (Hierarki 3 Level):</strong> Data ditampilkan dalam struktur pohon yang dapat diperluas/dilipat.</li>
                 <li><strong>Custom Formatters:</strong> Contoh pemformatan sel kustom.</li>
@@ -34,22 +33,22 @@
                 <!-- Tombol Print dikomentari sesuai permintaan -->
                 <?php /* ?>
                 <button id="print-btn" class="bg-gray-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-gray-600 transition-colors flex items-center gap-2">
-                    <i data-lucide="printer" class="w-5 h-5"></i> Print
+                    <i aria-hidden="true" data-lucide="printer" class="w-5 h-5"></i> Print
                 </button>
                 <?php */ ?>
 
                 <!-- Grup Tombol Export dengan Ikon dan Tooltip -->
                 <div class="inline-flex shadow-sm rounded-lg border border-gray-300 overflow-hidden">
                     <button id="export-csv-btn" class="px-4 py-2 text-sm font-medium text-green-700 bg-white hover:bg-gray-100 transition-colors relative group" title="Export CSV">
-                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                        <i aria-hidden="true" data-lucide="file-text" class="w-5 h-5"></i>
                         <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-gray-800 text-white text-xs rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Export CSV</span>
                     </button>
                     <button id="export-xlsx-btn" class="px-4 py-2 text-sm font-medium text-purple-700 bg-white border-l border-r border-gray-300 hover:bg-gray-100 transition-colors relative group" title="Export XLSX">
-                        <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                        <i aria-hidden="true" data-lucide="file-spreadsheet" class="w-5 h-5"></i>
                         <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-gray-800 text-white text-xs rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Export XLSX</span>
                     </button>
                     <button id="export-pdf-btn" class="px-4 py-2 text-sm font-medium text-red-700 bg-white hover:bg-gray-100 transition-colors relative group" title="Export PDF">
-                        <i data-lucide="file-type" class="w-5 h-5"></i>
+                        <i aria-hidden="true" data-lucide="file-type" class="w-5 h-5"></i>
                         <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-gray-800 text-white text-xs rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Export PDF</span>
                     </button>
                 </div>
@@ -72,7 +71,7 @@
             <div class="flex justify-between items-center border-b border-gray-200 pb-3 mb-5">
                 <h3 class="text-lg font-semibold text-gray-900" id="popup-title">Aksi untuk Item</h3>
                 <button id="close-popup-btn" class="text-gray-400 hover:text-gray-700 rounded-full p-1 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                    <i aria-hidden="true" data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <div class="space-y-3" id="popup-actions"></div>
@@ -85,4 +84,3 @@
 <script src="/assets/vendor/luxon/luxon.min.js" defer></script>
 <script src="/assets/vendor/jspdf/jspdf.umd.min.js"></script>
 <script src="/assets/vendor/jspdf/jspdf.plugin.autotable.min.js"></script>
-<script src="/js/buttons.js" type="module" defer></script>

@@ -1,0 +1,830 @@
+.ez-jspdf {
+  background-color: #f8fafc;
+}
+
+.ez-jspdf .hidden,
+.ez-jspdf [hidden] {
+  display: none !important;
+}
+
+.ez-jspdf .ez-jspdf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ez-jspdf .ez-jspdf-hero-grid {
+  background-image:
+    linear-gradient(to right, #334155 1px, transparent 1px),
+    linear-gradient(to bottom, #334155 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+}
+
+.ez-jspdf .ez-jspdf-glow-rose {
+  background: radial-gradient(circle at center, rgba(244, 63, 94, 0.42), transparent 68%);
+  filter: blur(12px);
+}
+
+.ez-jspdf .ez-jspdf-glow-orange {
+  background: radial-gradient(circle at center, rgba(251, 146, 60, 0.32), transparent 68%);
+  filter: blur(12px);
+}
+
+.ez-jspdf .ez-jspdf-gradient-text {
+  background-image: linear-gradient(90deg, #fda4af 0%, #fb923c 50%, #fcd34d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ez-jspdf .ez-jspdf-toc-link.is-active {
+  background-color: #fff1f2;
+  color: #be123c;
+  font-weight: 600;
+}
+
+.ez-jspdf .ez-jspdf-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(to bottom, #ffffff, #f8fafc);
+}
+
+@media (min-width: 768px) {
+  .ez-jspdf .ez-jspdf-card-head {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1.75rem 2rem;
+  }
+}
+
+.ez-jspdf .ez-jspdf-preview {
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 0% 0%, #ffe4e666, transparent 45%),
+    radial-gradient(circle at 100% 100%, #ffedd566, transparent 45%),
+    #ffffff;
+}
+
+@media (min-width: 768px) {
+  .ez-jspdf .ez-jspdf-preview {
+    padding: 2rem;
+  }
+}
+
+.ez-jspdf .ez-jspdf-demo-card {
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.ez-jspdf .ez-jspdf-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .ez-jspdf .ez-jspdf-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ez-jspdf .ez-jspdf-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.ez-jspdf .ez-jspdf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.ez-jspdf .ez-jspdf-toolbar .ez-jspdf-meta {
+  margin: 0 0 0 auto;
+}
+
+.ez-jspdf .ez-jspdf-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ez-jspdf .ez-jspdf-field--tax {
+  flex: 0 1 7.5rem;
+  min-width: 6rem;
+}
+
+.ez-jspdf .ez-jspdf-field--api {
+  flex: 1 1 14rem;
+  min-width: min(100%, 12rem);
+}
+
+.ez-jspdf .ez-jspdf-field-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.ez-jspdf .ez-jspdf-input {
+  width: 100%;
+  border-radius: 0.65rem;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #0f172a;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ez-jspdf .ez-jspdf-input::placeholder {
+  color: #94a3b8;
+}
+
+.ez-jspdf .ez-jspdf-input:focus {
+  outline: none;
+  border-color: #e11d48;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16);
+}
+
+.ez-jspdf .ez-jspdf-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ez-jspdf .ez-jspdf-textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.ez-jspdf .ez-jspdf-color-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ez-jspdf .ez-jspdf-color {
+  width: 2.5rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 0.55rem;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  padding: 0.15rem;
+  cursor: pointer;
+}
+
+.ez-jspdf .ez-jspdf-color-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.75rem;
+  color: #475569;
+}
+
+.ez-jspdf .ez-jspdf-range-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ez-jspdf .ez-jspdf-range {
+  width: 100%;
+  min-width: 0;
+  accent-color: #e11d48;
+  cursor: pointer;
+}
+
+.ez-jspdf .ez-jspdf-output {
+  min-width: 3rem;
+  border-radius: 0.45rem;
+  background-color: #fff1f2;
+  padding: 0.2rem 0.45rem;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #be123c;
+  white-space: nowrap;
+}
+
+.ez-jspdf .ez-jspdf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.7rem;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ez-jspdf .ez-jspdf-btn:hover:not(:disabled) {
+  border-color: #94a3b8;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.ez-jspdf .ez-jspdf-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ez-jspdf .ez-jspdf-btn.is-sm {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.ez-jspdf .ez-jspdf-btn.is-primary {
+  border-color: #e11d48;
+  background-color: #e11d48;
+  color: #ffffff;
+  box-shadow: 0 6px 16px -6px rgba(225, 29, 72, 0.55);
+}
+
+.ez-jspdf .ez-jspdf-btn.is-primary:hover:not(:disabled) {
+  border-color: #be123c;
+  background-color: #be123c;
+  color: #ffffff;
+}
+
+.ez-jspdf .ez-jspdf-btn.is-active {
+  border-color: #fda4af;
+  background-color: #fff1f2;
+  color: #be123c;
+}
+
+.ez-jspdf .ez-jspdf-btn.is-danger {
+  border-color: rgba(239, 68, 68, 0.35);
+  background-color: rgba(239, 68, 68, 0.08);
+  color: #b91c1c;
+}
+
+.ez-jspdf .ez-jspdf-btn.is-danger:hover:not(:disabled) {
+  border-color: rgba(239, 68, 68, 0.45);
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+
+.ez-jspdf .ez-jspdf-meta {
+  margin-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.ez-jspdf .ez-jspdf-meta.is-error {
+  color: #dc2626;
+}
+
+.ez-jspdf .ez-jspdf-meta--count {
+  font-weight: 600;
+  color: #475569;
+}
+
+.ez-jspdf .ez-jspdf-info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid #fecdd3;
+  background-color: #fff1f2;
+  padding: 0.8rem 1rem;
+}
+
+.ez-jspdf .ez-jspdf-info-box .ez-jspdf-meta {
+  margin: 0;
+  color: #9f1239;
+}
+
+.ez-jspdf .ez-jspdf-paper {
+  margin-bottom: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.35);
+}
+
+.ez-jspdf .ez-jspdf-paper--center {
+  display: flex;
+  min-height: 8.5rem;
+  align-items: center;
+}
+
+.ez-jspdf .ez-jspdf-paper-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ez-jspdf .ez-jspdf-paper-rule {
+  display: block;
+  width: 3.25rem;
+  height: 0.25rem;
+  margin: 0.6rem 0 0.75rem;
+  border-radius: 9999px;
+  background-color: #e11d48;
+}
+
+.ez-jspdf .ez-jspdf-paper-text {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: #334155;
+  overflow-wrap: anywhere;
+}
+
+.ez-jspdf .ez-jspdf-shape-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  min-height: 8rem;
+  margin-bottom: 1rem;
+  border-radius: 0.85rem;
+  border: 1px dashed #cbd5e1;
+  background-color: #f8fafc;
+  padding: 1.25rem;
+  --ez-pdf-shape-fill: #e11d48;
+  --ez-pdf-shape-stroke: #0f172a;
+  --ez-pdf-shape-line: 2px;
+}
+
+.ez-jspdf .ez-jspdf-shape {
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: var(--ez-pdf-shape-fill);
+  border: var(--ez-pdf-shape-line) solid var(--ez-pdf-shape-stroke);
+}
+
+.ez-jspdf .ez-jspdf-shape--rect {
+  width: 4.5rem;
+  height: 3rem;
+}
+
+.ez-jspdf .ez-jspdf-shape--round {
+  width: 4.5rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+}
+
+.ez-jspdf .ez-jspdf-shape--circle {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+}
+
+.ez-jspdf .ez-jspdf-shape--line {
+  width: 5rem;
+  height: 0;
+  border: 0;
+  border-top: var(--ez-pdf-shape-line) solid var(--ez-pdf-shape-stroke);
+  background-color: transparent;
+}
+
+.ez-jspdf .ez-jspdf-image-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 9rem;
+  margin-bottom: 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  padding: 1rem;
+}
+
+.ez-jspdf .ez-jspdf-image {
+  max-width: 100%;
+  max-height: 11rem;
+  width: auto;
+  height: auto;
+  border-radius: 0.5rem;
+  object-fit: contain;
+}
+
+.ez-jspdf .ez-jspdf-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  border-radius: 0.875rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+.ez-jspdf .ez-jspdf-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  color: #334155;
+}
+
+.ez-jspdf .ez-jspdf-table th {
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #f1f5f9;
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.ez-jspdf .ez-jspdf-table td {
+  border-bottom: 1px solid #f1f5f9;
+  padding: 0.45rem 0.6rem;
+  vertical-align: middle;
+}
+
+.ez-jspdf .ez-jspdf-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.ez-jspdf .ez-jspdf-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ez-jspdf .ez-jspdf-table-input {
+  padding: 0.375rem 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.ez-jspdf .ez-jspdf-table-input--number {
+  max-width: 7.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ez-jspdf .ez-jspdf-row-subtotal {
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ez-jspdf .ez-jspdf-row-remove {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(225, 29, 72, 0.25);
+  background-color: #fff1f2;
+  color: #be123c;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ez-jspdf .ez-jspdf-row-remove:hover {
+  border-color: rgba(225, 29, 72, 0.45);
+  background-color: #ffe4e6;
+  color: #9f1239;
+}
+
+.ez-jspdf .ez-jspdf-totals {
+  width: 100%;
+  max-width: 22rem;
+  margin: 0 0 1rem auto;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 0.75rem;
+}
+
+.ez-jspdf .ez-jspdf-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0;
+  font-size: 0.8125rem;
+  color: #475569;
+}
+
+.ez-jspdf .ez-jspdf-total-row dd {
+  margin: 0;
+  font-weight: 600;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.ez-jspdf .ez-jspdf-total-row--grand {
+  margin-top: 0.35rem;
+  border-top: 2px solid #fda4af;
+  padding-top: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #be123c;
+}
+
+.ez-jspdf .ez-jspdf-total-row--grand dd {
+  font-size: 0.95rem;
+  color: #be123c;
+}
+
+.ez-jspdf .ez-jspdf-outline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .ez-jspdf .ez-jspdf-outline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ez-jspdf .ez-jspdf-outline li {
+  border-left: 3px solid #fda4af;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background-color: #fff1f2;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.75rem;
+  color: #9f1239;
+}
+
+.ez-jspdf .ez-jspdf-check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.ez-jspdf .ez-jspdf-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: #334155;
+  cursor: pointer;
+}
+
+.ez-jspdf .ez-jspdf-check input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #e11d48;
+}
+
+.ez-jspdf .ez-jspdf-api-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .ez-jspdf .ez-jspdf-api-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ez-jspdf .ez-jspdf-api-item {
+  min-width: 0;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  padding: 0.75rem 0.875rem;
+}
+
+.ez-jspdf .ez-jspdf-api-item dt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #be123c;
+}
+
+.ez-jspdf .ez-jspdf-api-item dd {
+  margin: 0.35rem 0 0;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  color: #0f172a;
+}
+
+.ez-jspdf .ez-jspdf-json-output {
+  min-height: 12rem;
+  max-height: 24rem;
+  margin: 0;
+  overflow: auto;
+  border-radius: 0.75rem;
+  border: 1px solid #1e293b;
+  background-color: #020617;
+  padding: 0.9rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.75rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.ez-jspdf .ez-jspdf-theme-preview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.ez-jspdf .ez-jspdf-swatch {
+  display: block;
+  height: 3rem;
+  border-radius: 0.65rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+.ez-jspdf .ez-jspdf-theme-preview[data-palette="corporate"] .ez-jspdf-swatch--bg,
+.ez-jspdf .ez-jspdf-theme-preview[data-palette="minimal"] .ez-jspdf-swatch--bg {
+  background-color: #ffffff;
+}
+
+.ez-jspdf .ez-jspdf-theme-preview[data-palette="corporate"] .ez-jspdf-swatch--primary {
+  background-color: #be123c;
+}
+
+.ez-jspdf .ez-jspdf-theme-preview[data-palette="corporate"] .ez-jspdf-swatch--accent {
+  background-color: #f59e0b;
+}
+
+.ez-jspdf .ez-jspdf-theme-preview[data-palette="corporate"] .ez-jspdf-swatch--text,
+.ez-jspdf .ez-jspdf-theme-preview[data-palette="minimal"] .ez-jspdf-swatch--text,
+.ez-jspdf .ez-jspdf-theme-preview[data-palette="minimal"] .ez-jspdf-swatch--primary {
+  background-color: #0f172a;
+}
+
+.ez-jspdf .ez-jspdf-theme-preview[data-palette="dark"] .ez-jspdf-swatch--bg {
+  background-color: #0f172a;
+}
+
+.ez-jspdf .ez-jspdf-theme-preview[data-palette="dark"] .ez-jspdf-swatch--primary {
+  background-color: #f43f5e;
+}
+
+.ez-jspdf .ez-jspdf-theme-preview[data-palette="dark"] .ez-jspdf-swatch--accent {
+  background-color: #fbbf24;
+}
+
+.ez-jspdf .ez-jspdf-theme-preview[data-palette="dark"] .ez-jspdf-swatch--text {
+  background-color: #f8fafc;
+}
+
+.ez-jspdf .ez-jspdf-theme-preview[data-palette="minimal"] .ez-jspdf-swatch--accent {
+  background-color: #64748b;
+}
+
+.ez-jspdf .ez-jspdf-code-wrap {
+  position: relative;
+  overflow-x: auto;
+  border-top: 1px solid #1e293b;
+  background-color: #020617;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .ez-jspdf .ez-jspdf-code-wrap {
+    padding: 1.5rem 2rem 1.75rem;
+  }
+}
+
+.ez-jspdf .ez-jspdf-code {
+  margin: 0;
+  padding-top: 1.85rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+  white-space: pre;
+  tab-size: 2;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ez-jspdf .ez-jspdf-copy-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 0.375rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ez-jspdf .ez-jspdf-copy-btn:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.ez-jspdf .ez-jspdf-copy-btn.is-copied {
+  border-color: #fb7185;
+  background-color: #be123c;
+  color: #ffffff;
+}
+
+.ez-jspdf .ez-jspdf-toast-region {
+  position: fixed;
+  top: 5.5rem;
+  right: 1rem;
+  z-index: 1300;
+  display: flex;
+  width: min(22rem, calc(100vw - 2rem));
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.ez-jspdf .ez-jspdf-toast {
+  margin: 0;
+  border-left: 4px solid #e11d48;
+  border-radius: 0.875rem;
+  background-color: #0f172a;
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #f8fafc;
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.55);
+  pointer-events: auto;
+  animation: ez-jspdf-toast-in 0.25s ease-out;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ez-jspdf .ez-jspdf-toast.is-success {
+  border-left-color: #10b981;
+}
+
+.ez-jspdf .ez-jspdf-toast.is-error {
+  border-left-color: #ef4444;
+}
+
+.ez-jspdf .ez-jspdf-toast.is-leaving {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+@keyframes ez-jspdf-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .ez-jspdf .ez-jspdf-toast-region {
+    right: 0.5rem;
+    width: calc(100vw - 1rem);
+  }
+}
+
+.ez-jspdf .ez-jspdf-btn:focus-visible,
+.ez-jspdf .ez-jspdf-copy-btn:focus-visible,
+.ez-jspdf .ez-jspdf-row-remove:focus-visible,
+.ez-jspdf .ez-jspdf-toc-link:focus-visible {
+  outline: 2px solid #fb7185;
+  outline-offset: 2px;
+}
+
+.ez-jspdf .ez-jspdf-code-wrap,
+.ez-jspdf .ez-jspdf-json-output {
+  scrollbar-width: thin;
+  scrollbar-color: #475569 #0b1220;
+}

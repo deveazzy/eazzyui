@@ -1,0 +1,350 @@
+.ez-apexcharts {
+  background-color: #f8fafc;
+}
+
+.ez-apexcharts .hidden,
+.ez-apexcharts [hidden] {
+  display: none !important;
+}
+
+.ez-apexcharts .ez-apexcharts-hero-grid {
+  background-image:
+    linear-gradient(to right, #334155 1px, transparent 1px),
+    linear-gradient(to bottom, #334155 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+}
+
+.ez-apexcharts .ez-apexcharts-glow-blue {
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.42), transparent 68%);
+  filter: blur(12px);
+}
+
+.ez-apexcharts .ez-apexcharts-glow-cyan {
+  background: radial-gradient(circle at center, rgba(34, 211, 238, 0.32), transparent 68%);
+  filter: blur(12px);
+}
+
+.ez-apexcharts .ez-apexcharts-gradient-text {
+  background-image: linear-gradient(90deg, #7dd3fc 0%, #93c5fd 45%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ez-apexcharts .ez-apexcharts-toc-link.is-active {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.ez-apexcharts .ez-apexcharts-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(to bottom, #ffffff, #f8fafc);
+}
+
+@media (min-width: 768px) {
+  .ez-apexcharts .ez-apexcharts-card-head {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1.75rem 2rem;
+  }
+}
+
+.ez-apexcharts .ez-apexcharts-preview {
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 0% 0%, #dbeafe66, transparent 45%),
+    radial-gradient(circle at 100% 100%, #cffafe66, transparent 45%),
+    #ffffff;
+}
+
+@media (min-width: 768px) {
+  .ez-apexcharts .ez-apexcharts-preview {
+    padding: 2rem;
+  }
+}
+
+.ez-apexcharts .ez-apexcharts-demo-card {
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.ez-apexcharts .ez-apexcharts-grid-2,
+.ez-apexcharts .ez-apexcharts-grid-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .ez-apexcharts .ez-apexcharts-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ez-apexcharts .ez-apexcharts-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ez-apexcharts .ez-apexcharts-grid-3 > :last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+
+.ez-apexcharts .ez-apexcharts-chart-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border-radius: 0.875rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  padding: 1rem;
+}
+
+.ez-apexcharts .ez-apexcharts-chart-card figcaption {
+  min-height: 3.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.ez-apexcharts .ez-apexcharts-chart-card figcaption h3 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f172a;
+}
+
+.ez-apexcharts .ez-apexcharts-chart-card figcaption p {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.ez-apexcharts .ez-apexcharts-chart {
+  width: 100%;
+  min-width: 0;
+  min-height: 240px;
+}
+
+.ez-apexcharts .ez-apexcharts-chart .apexcharts-canvas {
+  margin: 0 auto;
+}
+
+.ez-apexcharts .ez-apexcharts-chart .apexcharts-tooltip,
+.ez-apexcharts .ez-apexcharts-chart .apexcharts-xaxistooltip,
+.ez-apexcharts .ez-apexcharts-chart .apexcharts-menu {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 0.75rem;
+}
+
+.ez-apexcharts .ez-apexcharts-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.ez-apexcharts .ez-apexcharts-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.7rem;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ez-apexcharts .ez-apexcharts-btn:hover:not(:disabled) {
+  border-color: #94a3b8;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.ez-apexcharts .ez-apexcharts-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ez-apexcharts .ez-apexcharts-btn.is-sm {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.ez-apexcharts .ez-apexcharts-meta {
+  margin-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  color: #64748b;
+}
+
+.ez-apexcharts .ez-apexcharts-code-wrap {
+  position: relative;
+  overflow-x: auto;
+  border-top: 1px solid #1e293b;
+  background-color: #020617;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .ez-apexcharts .ez-apexcharts-code-wrap {
+    padding: 1.5rem 2rem 1.75rem;
+  }
+}
+
+.ez-apexcharts .ez-apexcharts-code {
+  margin: 0;
+  padding-top: 1.85rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+  white-space: pre;
+  tab-size: 2;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ez-apexcharts .ez-apexcharts-copy-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 0.375rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ez-apexcharts .ez-apexcharts-copy-btn:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.ez-apexcharts .ez-apexcharts-copy-btn.is-copied {
+  background-color: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.ez-apexcharts .ez-apexcharts-toast-region {
+  position: fixed;
+  top: 5.5rem;
+  right: 1rem;
+  z-index: 1300;
+  display: flex;
+  width: min(22rem, calc(100vw - 2rem));
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.ez-apexcharts .ez-apexcharts-toast {
+  margin: 0;
+  border-left: 4px solid #3b82f6;
+  border-radius: 0.875rem;
+  background-color: #0f172a;
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #f8fafc;
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.55);
+  pointer-events: auto;
+  animation: ez-apexcharts-toast-in 0.25s ease-out;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ez-apexcharts .ez-apexcharts-toast.is-success {
+  border-left-color: #10b981;
+}
+
+.ez-apexcharts .ez-apexcharts-toast.is-error {
+  border-left-color: #ef4444;
+}
+
+.ez-apexcharts .ez-apexcharts-toast.is-leaving {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+@keyframes ez-apexcharts-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ez-apexcharts .ez-apexcharts-toc-link:focus-visible,
+.ez-apexcharts .ez-apexcharts-copy-btn:focus-visible,
+.ez-apexcharts .ez-apexcharts-btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .ez-apexcharts .ez-apexcharts-card-head {
+    padding: 1.25rem;
+  }
+
+  .ez-apexcharts .ez-apexcharts-preview {
+    padding: 1.125rem;
+  }
+
+  .ez-apexcharts .ez-apexcharts-demo-card {
+    padding: 1.125rem;
+  }
+
+  .ez-apexcharts .ez-apexcharts-chart-card {
+    padding: 0.875rem;
+  }
+
+  .ez-apexcharts .ez-apexcharts-chart-card figcaption {
+    min-height: 0;
+  }
+
+  .ez-apexcharts .ez-apexcharts-toolbar {
+    align-items: stretch;
+  }
+
+  .ez-apexcharts .ez-apexcharts-meta {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ez-apexcharts *,
+  .ez-apexcharts *::before,
+  .ez-apexcharts *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

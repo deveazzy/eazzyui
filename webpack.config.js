@@ -1,20 +1,20 @@
 const path = require("path");
 
-module.exports = (env) => {
+module.exports = (env = {}) => {
+  const isProduction =
+    env.production === true ||
+    env.production === "true" ||
+    process.env.NODE_ENV === "production";
+
   return {
-    mode: "development",
-    // Titik masuk: file JS utama yang juga mengimpor CSS
+    mode: isProduction ? "production" : "development",
     entry: {
-      main: "/opt/eazzy-docker/www/mirror/src/js/main.js",
+      main: path.resolve(__dirname, "src/js/main.js"),
     },
     output: {
-      // Nama file akan memiliki hash untuk cache busting
       filename: "[name].bundle.js",
-      // Simpan semua aset di folder ini
-      path: path.resolve(
-        __dirname,
-        "/opt/eazzy-docker/www/mirror/public/assets/dist"
-      ),
+      path: path.resolve(__dirname, "public/assets/dist"),
+      clean: true,
     },
     module: {
       rules: [

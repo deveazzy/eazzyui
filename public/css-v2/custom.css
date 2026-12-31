@@ -1,0 +1,165 @@
+/* ============================================================
+   EazZy UI v2 — custom layer untuk halaman home (bertahap)
+   Dimuat setelah /css/style.css. Tidak mengubah CSS lama.
+   ============================================================ */
+
+/* Hero: grid + glow background */
+.ez-hero-grid {
+  background-image:
+    linear-gradient(to right, #1e293b 1px, transparent 1px),
+    linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%);
+}
+
+.ez-hero-glow-blue {
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.38), transparent 68%);
+  filter: blur(12px);
+}
+
+.ez-hero-glow-violet {
+  background: radial-gradient(circle at center, rgba(139, 92, 246, 0.32), transparent 68%);
+  filter: blur(12px);
+}
+
+/* Gradient text */
+.ez-gradient-text {
+  background-image: linear-gradient(90deg, #60a5fa 0%, #a5b4fc 45%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Pola titik untuk preview kartu showcase */
+.ez-showcase-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Animasi halus */
+@keyframes ez-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.ez-float { animation: ez-float 6s ease-in-out infinite; }
+.ez-float-delay { animation-delay: 1.8s; }
+
+@keyframes ez-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ez-fade-up { animation: ez-fade-up 0.7s ease-out both; }
+.ez-fade-up-delay { animation: ez-fade-up 0.7s ease-out 0.15s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ez-float,
+  .ez-float-delay,
+  .ez-fade-up,
+  .ez-fade-up-delay {
+    animation: none !important;
+  }
+}
+
+/* Kartu showcase: pastikan anchor tidak bergaris bawah */
+.ez-home a { text-decoration: none; }
+
+/* Slider Ekosistem: panah navigasi kecil berbentuk pill di bawah slide */
+.ez-home #vendorSupportSlider {
+  padding-bottom: 2.75rem;
+}
+
+.ez-home #vendorSupportSlider .splide__arrows {
+  position: absolute;
+  right: auto;
+  bottom: 0.25rem;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 2;
+  transform: translateX(-50%);
+}
+
+.ez-home #vendorSupportSlider .splide__arrow {
+  position: static;
+  top: auto;
+  right: auto;
+  left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid #bfdbfe;
+  border-radius: 9999px;
+  background: #eff6ff;
+  color: #2563eb;
+  box-shadow: 0 4px 12px -6px rgba(37, 99, 235, 0.35);
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.ez-home #vendorSupportSlider .splide__arrow svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: currentColor;
+}
+
+.ez-home #vendorSupportSlider .splide__arrow--prev svg {
+  transform: scaleX(-1);
+}
+
+.ez-home #vendorSupportSlider .splide__arrow:hover:not(:disabled),
+.ez-home #vendorSupportSlider .splide__arrow:focus-visible {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.65);
+}
+
+.ez-home #vendorSupportSlider .splide__arrow:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ez-home #vendorSupportSlider .splide__arrow:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+}
+
+.ez-home #vendorSupportSlider .splide__arrow:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+.ez-home #vendorSupportSlider .splide__arrow:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+html[data-theme="dark"] .ez-home #vendorSupportSlider .splide__arrow {
+  border-color: #334155;
+  background: #0f172a;
+  color: #cbd5e1;
+  box-shadow: 0 4px 12px -6px rgba(2, 6, 23, 0.8);
+}
+
+html[data-theme="dark"] .ez-home #vendorSupportSlider .splide__arrow:hover:not(:disabled),
+html[data-theme="dark"] .ez-home #vendorSupportSlider .splide__arrow:focus-visible {
+  border-color: #60a5fa;
+  background: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 6px 16px -6px rgba(59, 130, 246, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ez-home #vendorSupportSlider .splide__arrow {
+    transition: none;
+  }
+}

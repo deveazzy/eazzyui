@@ -1,0 +1,7 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./custom.css";
+
+@source "../pages/content/basic-page/alerts-and-notifications.php";
+@source "../js/basic-js/alerts-and-notifications.js";
+@source "../pages/content/basic-page/partials/HeadAssetsGuide.php";

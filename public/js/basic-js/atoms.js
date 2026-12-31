@@ -1,6 +1,6 @@
 /*
- * @author    [EazZy Project]
- * @copyright Copyright (c) [2025] [EazZy Project]
+ * @author    [EazZy Studio]
+ * @copyright Copyright (c) [2025] [EazZy Studio]
  * @license   https://opensource.org/licenses/MIT MIT License
  */
 // import { createIcons, icons } from "/assets/vendor/lucide/lucide.js";
